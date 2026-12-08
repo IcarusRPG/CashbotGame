@@ -3,7 +3,7 @@
 Jogo web casual da CashCash: ache o Cashbot verdadeiro no meio da multidão e dos robôs parecidos.
 HTML + CSS + JavaScript puro (ES modules), Canvas 2D, sem build. Mobile-first.
 
-Publicado em: https://icarusrpg.github.io/CashbotGame/ (depois do passo a passo abaixo).
+Publicado em: https://game.icarusrpg.com.br/CashbotGame/ (o GitHub Pages da conta IcarusRPG usa esse domínio próprio; icarusrpg.github.io/CashbotGame redireciona para lá).
 
 ## Rodar localmente
 
@@ -53,7 +53,7 @@ Depois, no GitHub:
 2. Em **Build and deployment → Source**, escolha **Deploy from a branch**.
 3. Em **Branch**, escolha `main` e a pasta `/ (root)` → **Save**.
 4. Espere 1 a 2 minutos (a aba **Actions** mostra o "pages build and deployment" ficando verde).
-5. Abra https://icarusrpg.github.io/CashbotGame/.
+5. Abra https://game.icarusrpg.com.br/CashbotGame/ (o domínio próprio da conta).
 
 Para atualizar depois de mudar algo:
 
