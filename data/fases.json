@@ -1,0 +1,115 @@
+{
+  "cta": {
+    "texto": "Faz um Cash Cash aí!",
+    "link": ""
+  },
+  "fases": [
+    {
+      "numero": 1,
+      "cena": "escritorio",
+      "multidao": 25,
+      "iscas": {
+        "concorrencia": 3
+      },
+      "escalaCashbot": 1.0,
+      "visivelMin": 1.0,
+      "tempo": 90,
+      "poses": [
+        "acenando",
+        "lupa",
+        "coracao"
+      ],
+      "iscasPertoDoCashbot": 0
+    },
+    {
+      "numero": 2,
+      "cena": "praca",
+      "multidao": 45,
+      "iscas": {
+        "concorrencia": 3,
+        "colorido": 3
+      },
+      "escalaCashbot": 0.9,
+      "visivelMin": 1.0,
+      "tempo": 90,
+      "poses": [
+        "pipoca",
+        "lado",
+        "placa"
+      ],
+      "iscasPertoDoCashbot": 0
+    },
+    {
+      "numero": 3,
+      "cena": "praia",
+      "multidao": 70,
+      "iscas": {
+        "colorido": 10
+      },
+      "escalaCashbot": 0.8,
+      "visivelMin": 0.8,
+      "tempo": 90,
+      "poses": [
+        "sentado",
+        "dormindo",
+        "acenando"
+      ],
+      "iscasPertoDoCashbot": 0.3
+    },
+    {
+      "numero": 4,
+      "cena": "estadio",
+      "multidao": 100,
+      "iscas": {
+        "colorido": 7,
+        "quase": 7
+      },
+      "escalaCashbot": 0.7,
+      "visivelMin": 0.7,
+      "tempo": 100,
+      "poses": [
+        "pipoca",
+        "costas_olhando",
+        "placa"
+      ],
+      "iscasPertoDoCashbot": 0.4
+    },
+    {
+      "numero": 5,
+      "cena": "junina",
+      "multidao": 130,
+      "iscas": {
+        "quase": 8,
+        "colorido": 5,
+        "fantasia": 5
+      },
+      "escalaCashbot": 0.65,
+      "visivelMin": 0.55,
+      "tempo": 110,
+      "poses": [
+        "espiando",
+        "lado",
+        "coracao"
+      ],
+      "iscasPertoDoCashbot": 0.5
+    },
+    {
+      "numero": 6,
+      "cena": "rodoviaria",
+      "multidao": 160,
+      "iscas": {
+        "quase": 12,
+        "fantasia": 10
+      },
+      "escalaCashbot": 0.6,
+      "visivelMin": 0.45,
+      "tempo": 120,
+      "poses": [
+        "sentado",
+        "dormindo",
+        "espiando"
+      ],
+      "iscasPertoDoCashbot": 0.6
+    }
+  ]
+}

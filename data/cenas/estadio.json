@@ -1,0 +1,166 @@
+{
+  "id": "estadio",
+  "nome": "Estádio",
+  "fundo": "assets/cenarios/estadio_fundo.webp",
+  "musica": "assets/audio/musica_estadio.mp3",
+  "multidao": {
+    "estadio": 1
+  },
+  "horizonteY": 520,
+  "escalaLonge": 0.3,
+  "escalaPerto": 0.6,
+  "frente": [
+    {
+      "img": "assets/cenarios/frente_estadio_01.webp",
+      "x": 700,
+      "y": 1850,
+      "escala": 0.456
+    },
+    {
+      "img": "assets/cenarios/frente_estadio_02.webp",
+      "x": 2900,
+      "y": 1900,
+      "escala": 0.486
+    },
+    {
+      "img": "assets/cenarios/frente_estadio_03.webp",
+      "x": 1900,
+      "y": 1700,
+      "escala": 0.215
+    },
+    {
+      "img": "assets/cenarios/frente_estadio_04.webp",
+      "x": 3450,
+      "y": 1950,
+      "escala": 0.565
+    },
+    {
+      "img": "assets/cenarios/frente_estadio_05.webp",
+      "x": 1300,
+      "y": 1780,
+      "escala": 0.189
+    },
+    {
+      "img": "assets/cenarios/frente_estadio_06.webp",
+      "x": 2300,
+      "y": 1960,
+      "escala": 0.226
+    }
+  ],
+  "zonas": [
+    {
+      "poligono": [
+        [
+          0,
+          560
+        ],
+        [
+          3637,
+          560
+        ],
+        [
+          3637,
+          800
+        ],
+        [
+          0,
+          800
+        ]
+      ]
+    },
+    {
+      "poligono": [
+        [
+          80,
+          980
+        ],
+        [
+          3560,
+          980
+        ],
+        [
+          3560,
+          1480
+        ],
+        [
+          2100,
+          1480
+        ],
+        [
+          2100,
+          1330
+        ],
+        [
+          1550,
+          1330
+        ],
+        [
+          1550,
+          1480
+        ],
+        [
+          80,
+          1480
+        ]
+      ]
+    },
+    {
+      "poligono": [
+        [
+          0,
+          1640
+        ],
+        [
+          3637,
+          1640
+        ],
+        [
+          3637,
+          2000
+        ],
+        [
+          0,
+          2000
+        ]
+      ]
+    }
+  ],
+  "esconderijos": [
+    {
+      "x": 700,
+      "y": 1810,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 2900,
+      "y": 1860,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 1900,
+      "y": 1660,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 3450,
+      "y": 1910,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 1300,
+      "y": 1740,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 2300,
+      "y": 1920,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    }
+  ]
+}

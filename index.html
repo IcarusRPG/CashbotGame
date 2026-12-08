@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1E9E3A">
+  <title>Cadê o CashBot?</title>
+  <meta name="description" content="Ache o Cashbot verdadeiro no meio da multidão antes que o tempo acabe! 6 fases, de graça, direto no navegador.">
+  <!-- Prévia do link (WhatsApp, Instagram, Facebook, LinkedIn). WhatsApp exige URL absoluta na imagem:
+       se o endereço do jogo mudar, troque os dois "https://icarusrpg.github.io/CashbotGame/" abaixo. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="CashCash">
+  <meta property="og:title" content="Cadê o CashBot?">
+  <meta property="og:description" content="Ache o Cashbot no meio da galera antes que o tempo acabe! Quantas estrelas você faz?">
+  <meta property="og:url" content="https://icarusrpg.github.io/CashbotGame/">
+  <meta property="og:image" content="https://icarusrpg.github.io/CashbotGame/assets/ui/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cadê o CashBot? — o robô da CashCash acenando">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/ui/favicon.png">
+  <link rel="apple-touch-icon" href="assets/ui/icone-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cadê o CashBot?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <canvas id="palco" aria-label="Cena do jogo"></canvas>
+
+  <!-- 1. Abertura -->
+  <section class="tela tela--abertura" id="tela-abertura" hidden>
+    <button class="botao-icone botao-icone--canto" id="abertura-som" aria-label="Som"></button>
+    <div class="abertura__topo">
+      <h1 class="titulo-jogo">Cadê o <span>CashBot?</span></h1>
+      <p class="abertura__sub">Ache o Cashbot verdadeiro no meio da galera!</p>
+    </div>
+    <div class="abertura__acoes">
+      <button class="botao botao--grande" id="abertura-jogar">Jogar</button>
+      <button class="botao botao--claro" id="abertura-como">Como jogar</button>
+    </div>
+  </section>
+
+  <!-- 2. Seleção de fases -->
+  <section class="tela tela--fases" id="tela-fases" hidden>
+    <header class="fases__topo">
+      <button class="botao-icone" id="fases-voltar" aria-label="Voltar"></button>
+      <h2 class="fases__titulo">Escolha a fase</h2>
+      <div class="fases__total"><img src="assets/ui/icone_estrela.webp" alt=""><span id="fases-total">0/18</span></div>
+    </header>
+    <div class="fases__grade" id="fases-grade"></div>
+  </section>
+
+  <!-- Carregando -->
+  <div id="carregando" class="carregando">
+    <div class="titulo-jogo titulo-jogo--pequeno">Cadê o <span>CashBot?</span></div>
+    <div class="barra"><div class="barra__cheio" id="barra"></div></div>
+    <div class="carregando__texto" id="carregando-texto">Carregando…</div>
+  </div>
+
+  <!-- 3. Briefing -->
+  <section class="modal" id="tela-briefing" hidden>
+    <div class="cartao">
+      <div class="cartao__sobre" id="briefing-fase">Fase 1 · Escritório</div>
+      <h2 class="cartao__titulo">Ache este Cashbot!</h2>
+      <div class="briefing__pose"><img id="briefing-img" alt="O Cashbot que você precisa achar"></div>
+      <ul class="briefing__regras">
+        <li><img src="assets/ui/icone_cronometro.webp" alt=""><span id="briefing-tempo">90 segundos</span></li>
+        <li><img src="assets/ui/icone_estrela.webp" alt=""><span id="briefing-meta">3 estrelas até 36 s</span></li>
+        <li><img src="assets/ui/icone_lupa.webp" alt=""><span>Errou o toque? Perde 3 s</span></li>
+      </ul>
+      <button class="botao botao--grande" id="briefing-comecar">Começar</button>
+      <button class="botao botao--link" id="briefing-voltar">Voltar às fases</button>
+    </div>
+  </section>
+
+  <!-- 4. HUD -->
+  <div class="hud" id="hud" hidden>
+    <button class="botao-icone" id="hud-pausa" aria-label="Pausar"></button>
+    <div class="hud__tempo" id="hud-tempo-caixa">
+      <img src="assets/ui/icone_cronometro.webp" alt="">
+      <span id="hud-tempo">1:30</span>
+      <span class="hud__penalidade" id="hud-penalidade">−3</span>
+    </div>
+    <button class="hud__dica" id="hud-dica" aria-label="Usar dica">
+      <img src="assets/ui/icone_dica.webp" alt="">
+      <span class="hud__contador" id="hud-dicas">3</span>
+    </button>
+  </div>
+  <div class="zoom" id="controles-zoom" hidden>
+    <button class="botao-icone" id="zoom-mais" aria-label="Aproximar"></button>
+    <button class="botao-icone" id="zoom-menos" aria-label="Afastar"></button>
+  </div>
+
+  <!-- 5. Pausa -->
+  <section class="modal" id="tela-pausa" hidden>
+    <div class="cartao">
+      <h2 class="cartao__titulo">Pausado</h2>
+      <button class="botao botao--grande" id="pausa-continuar">Continuar</button>
+      <button class="botao botao--claro" id="pausa-reiniciar">Reiniciar fase</button>
+      <div class="volumes">
+        <label class="volume"><span>Música</span><input type="range" min="0" max="1" step="0.05" id="vol-musica"></label>
+        <label class="volume"><span>Efeitos</span><input type="range" min="0" max="1" step="0.05" id="vol-efeitos"></label>
+        <button class="botao-icone botao-icone--pequeno" id="pausa-som" aria-label="Som"></button>
+      </div>
+      <button class="botao botao--link" id="pausa-sair">Sair para as fases</button>
+    </div>
+  </section>
+
+  <!-- 6. Resultado -->
+  <section class="modal modal--baixo" id="tela-resultado" hidden>
+    <div class="cartao">
+      <h2 class="cartao__titulo" id="resultado-titulo">Achou o Cashbot!</h2>
+      <div class="estrelas" id="resultado-estrelas"></div>
+      <p class="resultado__tempo" id="resultado-tempo"></p>
+      <p class="resultado__recorde" id="resultado-recorde"></p>
+      <button class="botao botao--grande" id="resultado-proxima">Próxima fase</button>
+      <div class="cartao__linha">
+        <button class="botao botao--claro" id="resultado-denovo">Jogar de novo</button>
+        <button class="botao botao--claro" id="resultado-compartilhar">
+          <span class="botao__icone" id="icone-compartilhar"></span>Compartilhar
+        </button>
+      </div>
+      <button class="botao botao--link" id="resultado-fases">Ver fases</button>
+    </div>
+  </section>
+
+  <!-- 7. Final -->
+  <section class="tela tela--final" id="tela-final" hidden>
+    <div class="cartao cartao--final">
+      <h2 class="cartao__titulo">Você achou o Cashbot em todas as fases!</h2>
+      <div class="final__estrelas"><img src="assets/ui/icone_estrela.webp" alt=""><span id="final-estrelas">0/18</span></div>
+      <p class="final__cta" id="final-cta-texto"></p>
+      <a class="botao botao--grande" id="final-cta" target="_blank" rel="noopener"></a>
+      <div class="cartao__linha">
+        <button class="botao botao--claro" id="final-compartilhar">Compartilhar</button>
+        <button class="botao botao--claro" id="final-fases">Ver fases</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como jogar -->
+  <section class="modal" id="tela-como" hidden>
+    <div class="cartao">
+      <h2 class="cartao__titulo">Como jogar</h2>
+      <ol class="como">
+        <li><img src="assets/ui/icone_lupa.webp" alt=""><span>Veja qual Cashbot está escondido. Cuidado com os robôs parecidos!</span></li>
+        <li><span class="como__gesto">🤏</span><span>Arraste para olhar a cena e use a pinça (ou a roda do mouse) para dar zoom.</span></li>
+        <li><img src="assets/ui/icone_cronometro.webp" alt=""><span>Toque nele antes do tempo acabar. Errou? Perde 3 segundos.</span></li>
+        <li><img src="assets/ui/icone_dica.webp" alt=""><span>Travou? Use uma dica (3 por fase), mas aí vale no máximo 2 estrelas.</span></li>
+      </ol>
+      <button class="botao botao--grande" id="como-ok">Entendi!</button>
+    </div>
+  </section>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+  <div class="depuracao" id="depuracao"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

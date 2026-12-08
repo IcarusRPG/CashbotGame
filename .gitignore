@@ -1,0 +1,4 @@
+tools/.cache_assets.json
+tools/revisao/
+__pycache__/
+*.pyc

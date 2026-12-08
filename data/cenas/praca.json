@@ -1,0 +1,106 @@
+{
+  "id": "praca",
+  "nome": "Praça da Cidade",
+  "fundo": "assets/cenarios/praca_fundo.webp",
+  "musica": "assets/audio/musica_cidade_praia.mp3",
+  "multidao": {
+    "cidade": 1
+  },
+  "horizonteY": 980,
+  "escalaLonge": 0.45,
+  "escalaPerto": 0.8,
+  "frente": [
+    {
+      "img": "assets/cenarios/frente_praca_01.webp",
+      "x": 900,
+      "y": 1350,
+      "escala": 0.477
+    },
+    {
+      "img": "assets/cenarios/frente_praca_02.webp",
+      "x": 2700,
+      "y": 1250,
+      "escala": 0.541
+    },
+    {
+      "img": "assets/cenarios/frente_praca_03.webp",
+      "x": 1800,
+      "y": 1700,
+      "escala": 0.289
+    },
+    {
+      "img": "assets/cenarios/frente_praca_04.webp",
+      "x": 3200,
+      "y": 1500,
+      "escala": 0.258
+    }
+  ],
+  "zonas": [
+    {
+      "poligono": [
+        [
+          200,
+          1100
+        ],
+        [
+          1300,
+          1000
+        ],
+        [
+          2400,
+          1000
+        ],
+        [
+          2900,
+          1080
+        ],
+        [
+          3637,
+          1150
+        ],
+        [
+          3637,
+          2048
+        ],
+        [
+          700,
+          2048
+        ],
+        [
+          600,
+          1750
+        ],
+        [
+          200,
+          1400
+        ]
+      ]
+    }
+  ],
+  "esconderijos": [
+    {
+      "x": 900,
+      "y": 1310,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 2700,
+      "y": 1210,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 1800,
+      "y": 1660,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 3200,
+      "y": 1460,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    }
+  ]
+}

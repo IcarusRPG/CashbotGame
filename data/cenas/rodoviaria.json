@@ -1,0 +1,131 @@
+{
+  "id": "rodoviaria",
+  "nome": "Rodoviária",
+  "fundo": "assets/cenarios/rodoviaria_fundo.webp",
+  "musica": "assets/audio/musica_rodoviaria.mp3",
+  "multidao": {
+    "rodoviaria": 0.7,
+    "cidade": 0.3
+  },
+  "horizonteY": 850,
+  "escalaLonge": 0.42,
+  "escalaPerto": 0.85,
+  "frente": [
+    {
+      "img": "assets/cenarios/frente_rodoviaria_01.webp",
+      "x": 1700,
+      "y": 1500,
+      "escala": 0.399
+    },
+    {
+      "img": "assets/cenarios/frente_rodoviaria_02.webp",
+      "x": 2200,
+      "y": 1350,
+      "escala": 0.596
+    },
+    {
+      "img": "assets/cenarios/frente_rodoviaria_03.webp",
+      "x": 1300,
+      "y": 1900,
+      "escala": 0.318
+    },
+    {
+      "img": "assets/cenarios/frente_rodoviaria_04.webp",
+      "x": 2900,
+      "y": 1150,
+      "escala": 0.527
+    },
+    {
+      "img": "assets/cenarios/frente_rodoviaria_05.webp",
+      "x": 900,
+      "y": 1750,
+      "escala": 0.297
+    }
+  ],
+  "zonas": [
+    {
+      "poligono": [
+        [
+          200,
+          1050
+        ],
+        [
+          900,
+          880
+        ],
+        [
+          2600,
+          850
+        ],
+        [
+          3637,
+          1120
+        ],
+        [
+          3637,
+          1260
+        ],
+        [
+          2850,
+          1300
+        ],
+        [
+          2750,
+          1550
+        ],
+        [
+          2950,
+          2048
+        ],
+        [
+          650,
+          2048
+        ],
+        [
+          880,
+          1600
+        ],
+        [
+          560,
+          1340
+        ],
+        [
+          150,
+          1260
+        ]
+      ]
+    }
+  ],
+  "esconderijos": [
+    {
+      "x": 1700,
+      "y": 1460,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 2200,
+      "y": 1310,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 1300,
+      "y": 1860,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 2900,
+      "y": 1110,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    },
+    {
+      "x": 900,
+      "y": 1710,
+      "tipo": "atras",
+      "oclusaoMax": 0.6
+    }
+  ]
+}
