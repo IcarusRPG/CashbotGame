@@ -3,6 +3,10 @@
 Jogo web casual da CashCash: ache o Cashbot verdadeiro no meio da multidão e dos robôs parecidos.
 HTML + CSS + JavaScript puro (ES modules), Canvas 2D, sem build. Mobile-first.
 
+**Versão DEMO v2:** 3 mapas jogáveis (Escritório, Cidade, Praia), cada um em Fácil, Normal e
+Difícil (27 estrelas no total). Estádio, Festa Junina e Rodoviária aparecem com cadeado
+("Liberado na próxima versão"). Só músicas instrumentais.
+
 Publicado em: https://game.icarusrpg.com.br/CashbotGame/ (o GitHub Pages da conta IcarusRPG usa esse domínio próprio; icarusrpg.github.io/CashbotGame redireciona para lá).
 
 ## Rodar localmente
@@ -23,13 +27,15 @@ Atalhos de teste na URL:
 
 | URL | O que faz |
 |---|---|
-| `?fase=3` | vai direto para a fase 3 (ignora o cadeado) |
-| `?fase=3&seed=abc` | mesma cena sempre (o Cashbot no mesmo lugar) |
+| `?mapa=praia&dif=dificil` | vai direto para a Praia no Difícil (`dif`: `facil`, `normal`, `dificil`) |
+| `?mapa=praia&dif=dificil&seed=abc` | mesma cena sempre (o Cashbot no mesmo lugar) |
+| `?zerar=1` | apaga recordes, estrelas e preferências desta versão |
 | `?ver=1` | desenha as zonas e o retângulo do Cashbot |
 | `?debug=1` | mostra zoom, quadros por segundo e a semente |
 | `?editor=1&cena=praia` | editor de zonas (ver abaixo) |
 
-Para zerar o progresso: no console do navegador, `localStorage.removeItem("cadeCashbot.v1")`.
+O progresso fica no `localStorage` com chaves `cashbot_demo_v2_*` (recordes por mapa e dificuldade,
+mapas concluídos, última dificuldade e volume). Para zerar: abra com `?zerar=1`.
 
 > O `http.server` do Python não aceita pular para o meio de um áudio. Não atrapalha o jogo,
 > mas o loop das músicas só dá para conferir esperando a faixa acabar. No GitHub Pages isso funciona normal.
@@ -42,7 +48,7 @@ O repositório é https://github.com/IcarusRPG/CashbotGame. Na primeira vez, den
 git init
 git branch -M main
 git add .
-git commit -m "Cadê o CashBot? v1"
+git commit -m "Cadê o CashBot? demo v2"
 git remote add origin https://github.com/IcarusRPG/CashbotGame.git
 git push -u origin main
 ```
@@ -71,18 +77,34 @@ Notas:
   repositório), troque esses dois endereços.
 - O WhatsApp guarda a prévia por um tempo. Para conferir na hora, cole o link em
   https://www.opengraph.xyz/ ou mande com `?v=2` no fim para forçar uma prévia nova.
-- O jogo pesa cerca de 28 MB no total, mas cada fase baixa só o que usa (~3 a 5 MB com a música).
+- O jogo pesa cerca de 17 MB no total, mas cada partida baixa só o que usa (~3 a 5 MB com a música).
 
 ## Configurar
 
-- **Fases** (`data/fases.json`): tamanho da multidão, iscas, tempo, poses, tamanho do Cashbot e
-  `visivelMin` (quanto dele precisa aparecer). Tempo para 3 estrelas = 40% do tempo da fase.
-- **Chamada da tela final** (`data/fases.json` → `cta`): `texto`, `link` e, se quiser, `botao`
+- **Mapas e dificuldades** (`data/mapas.json`): para cada mapa jogável, a cena, a música, as poses
+  do Cashbot e, por dificuldade, `pessoas`, `impostores`, `tipos` de impostor, `visivelMin`
+  (quanto do Cashbot precisa aparecer), `dicas`, `tempo` e `impostoresPerto` (fração dos impostores
+  sorteada perto do Cashbot). Tempo para 3 estrelas = 40% do tempo. Mapas em `bloqueados` aparecem
+  com cadeado. `desbloqueioProgressivo: true` faria cada mapa abrir só depois do anterior.
+- **Chamada da tela final** (`data/mapas.json` → `cta`): `texto`, `link` e `botao`
   (texto do botão). Com `link` vazio o botão não aparece.
-- **Cenas** (`data/cenas/*.json`): perspectiva, objetos da frente, zonas e esconderijos.
-  Edite pelo editor: `?editor=1&cena=praia`, ajuste, clique em **Copiar JSON** e cole no arquivo.
-- **Música da tela final:** ponha `tema_faz_um_cashcash.mp3` na pasta `music` e rode o script de
-  assets; o jogo passa a usar sozinho (até lá, toca a música do menu).
+- **Cenas** (`data/cenas/*.json`): calibração de tamanho, cor do mapa (`grade`), objetos da frente,
+  zonas e esconderijos. As cenas dos mapas da próxima versão ficam em `data/cenas/proxima_versao/`.
+- **Repetição de pessoas:** cada pessoa aparece no máximo 2× por cena (3× se o mapa tem menos de 20
+  pessoas diferentes), com as cópias espelhadas e afastadas. Se faltar variedade, a multidão é
+  reduzida e o console avisa (ex.: Praia Difícil pede 60, cabem 48).
+
+### Editor de cenas (`?editor=1&cena=praia`)
+
+- **Calibração:** segure **C** e clique na cabeça e depois no pé de um adulto desenhado no fundo.
+  Faça pelo menos 2 pontos (um longe, um perto); o jogo interpola a altura entre eles. Arraste o pé
+  para mover o ponto, a cabeça para mudar a altura; o bonequinho fantasma mostra o resultado.
+- **Zonas:** cliques no vazio criam vértices, **Enter** fecha, **Alt + clique** na borda insere vértice.
+- **Esconderijos:** **H + clique**. **Objetos de frente:** escolha na lista e **F + clique**;
+  a roda do mouse sobre o objeto muda o tamanho.
+- **Cor do mapa:** brilho, saturação, tint e força (aplicados em todas as pessoas e robôs).
+- **Pré-visualizar** monta a cena com a dificuldade escolhida; **Copiar JSON** / **Baixar JSON**
+  e substitua `data/cenas/<cena>.json`. O rascunho fica no navegador até **Descartar**.
 
 ## Assets
 
@@ -112,13 +134,14 @@ js/camera.js            zoom, arrasto, pinça, inércia
 js/cena.js              monta a cena (multidão, iscas, Cashbot, oclusão)
 js/jogo.js              partida: tempo, toques, dicas, estrelas
 js/audio.js             músicas com crossfade, jingles e bipes (Web Audio)
-js/progresso.js         fases, recordes e volume no localStorage
+js/mapas.js             lê data/mapas.json e monta a configuração de cada partida
+js/progresso.js         recordes por mapa/dificuldade e volume no localStorage
 js/editor.js            editor de zonas (?editor=1)
 js/rng.js, icones.js    sorteio com semente, ícones SVG
-data/                   fases.json e cenas/*.json
+data/                   mapas.json e cenas/*.json
 assets/                 gerado pelo script
 tools/                  script de assets e card de compartilhamento
 ```
 
-O resultado de cada partida (`window.jogo.ultimoResultado`) é um objeto simples com fase, semente,
+O resultado de cada partida (`window.jogo.ultimoResultado`) é um objeto simples com mapa, dificuldade, semente,
 tempo, estrelas e posição do Cashbot: está pronto para um ranking ou um "desafio do dia" no futuro.

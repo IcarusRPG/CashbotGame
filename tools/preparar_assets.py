@@ -33,9 +33,21 @@ except Exception:
 # --------------------------------------------------------------------------
 # Parâmetros (ajuste aqui)
 # --------------------------------------------------------------------------
-VERSAO = 4                      # mude para invalidar o cache inteiro
+VERSAO = 5                      # mude para invalidar o cache inteiro (5 = Demo v2)
 
 ALTURA_PERSONAGEM = 512         # Cashbot, iscas, pessoas (px)
+# Altura relativa no jogo (a cena multiplica pela altura de um adulto calibrada no editor)
+ALTURA_REL = {"adulto": 1.0, "crianca": 0.65, "cashbot": 0.75, "impostor": 0.75}
+# Recortes de pessoas que são crianças (id do manifest). Marque olhando tools/revisao/.
+CRIANCAS: set[str] = {"pessoa_cidade_b_06", "pessoa_cidade_c_01", "pessoa_praia_a_03",
+                      "pessoa_praia_a_08", "pessoa_praia_b_06"}
+# Busto = pessoa sem pés: altura < BUSTO_RAZAO × largura, ou base do alfa larga e reta.
+BUSTO_RAZAO = 1.6
+BUSTO_BASE_RETA = 0.50          # fração da base opaca que, sozinha, denuncia corte reto
+BUSTO_BASE_LARGA = 0.25         # base mínima para a regra da proporção valer
+# Alfa existente: zera o "brilho" fraco em volta dos recortes e come 1 px de franja
+LIMIAR_ALFA = 24
+EROSAO_FRANJA = 1
 ESCALA_FRENTE = 2.0             # objetos de frente: mesma ampliação dos fundos (~941 -> 2048)
 ALTURA_MAX_FRENTE = 900
 ALTURA_FUNDO = 2048
@@ -48,14 +60,16 @@ QUALIDADE_WEBP_FUNDO = 82
 MIN_COMPONENTE_FOLHA = 0.02     # descarta pedaços < 2% do maior (confete, sombra solta)
 MIN_COMPONENTE_AVULSO = 0.003   # em imagens de um personagem só (preserva o "zZ" etc.)
 MIN_LASCA = 0.15                # célula dividida pela grade: descarta lascas < 15% do pedaço principal
-JUNTAR_FRENTE_PX = 3           # objetos de frente: une pedaços a até N px (guarda-sol + cadeira etc.)
+# objetos de frente: une pedaços a até N px, por mapa (guarda-sol + cadeira na praia).
+# 0 = só junta o que encosta (na cidade a árvore e o carrinho de pipoca quase se tocam).
+JUNTAR_FRENTE_PX = {"praia": 3}
 
 # "existente": usa o alfa que já vem na imagem; "minimo": min(alfa existente, máscara rembg)
 MODO_ALFA_EXISTENTE = "existente"
 MODELO_REMBG = "isnet-general-use"
 
-JINGLE_INICIO = 0.0             # s
-JINGLE_DURACAO = 4.0            # s
+JINGLE_INICIO = 0.0             # s: de onde o jingle começa na faixa original
+JINGLE_DURACAO = 4.0            # s: quanto dura (as faixas originais têm ~160 s)
 JINGLE_FADE = 0.4               # s
 # Corte das músicas (s). 0 = inteira. A fase mais longa tem 120 s e o audio.js
 # faz crossfade no loop, então 125 s basta. Cortar economiza peso (meta < 25 MB).
@@ -86,36 +100,32 @@ REF = {
 }
 ARTE_RETRATO = "Arte_Camiseta_2_idnemf.png"
 
-# Folhas 4x2: arquivo -> (pasta destino, prefixo do id, grupo, tipo, tema)
-FOLHAS = {
-    ("iscas", "iscas_cinza.png"): ("iscas", "isca_cinza", "isca", "concorrencia", None),
-    ("iscas", "iscas_cores_1.png"): ("iscas", "isca_cores1", "isca", "colorido", None),
-    ("iscas", "iscas_cores_2.png"): ("iscas", "isca_cores2", "isca", "colorido", None),
-    ("iscas", "iscas_quase.png"): ("iscas", "isca_quase", "isca", "quase", None),
-    ("multidão", "pessoas_cidade_1.png"): ("multidao", "pessoa_cidade1", "pessoa", "pessoa", "cidade"),
-    ("multidão", "pessoas_cidade_2.png"): ("multidao", "pessoa_cidade2", "pessoa", "pessoa", "cidade"),
-    ("multidão", "pessoas_escritorio.png"): ("multidao", "pessoa_escritorio", "pessoa", "pessoa", "escritorio"),
-    ("multidão", "pessoas_estadio.png"): ("multidao", "pessoa_estadio", "pessoa", "pessoa", "estadio"),
-    ("multidão", "pessoas_junina.png"): ("multidao", "pessoa_junina", "pessoa", "pessoa", "junina"),
-    ("multidão", "pessoas_praia.png"): ("multidao", "pessoa_praia", "pessoa", "pessoa", "praia"),
-    ("multidão", "pessoas_rodoviaria.png"): ("multidao", "pessoa_rodoviaria", "pessoa", "pessoa", "rodoviaria"),
-    ("multidão", "fantasias_robo.png"): ("multidao", "fantasia_robo", "isca", "fantasia", None),
+# Impostores, folhas 4x2: (pasta, arquivo) -> (prefixo do id, tipo de impostor).
+# Se existir img/iscas/v2/ com o mesmo nome de arquivo, ela tem preferência.
+IMPOSTORES = {
+    ("iscas", "iscas_cinza.png"): ("isca_cinza", "concorrencia"),
+    ("iscas", "iscas_cores_1.png"): ("isca_cores1", "colorido"),
+    ("iscas", "iscas_cores_2.png"): ("isca_cores2", "colorido"),
+    ("iscas", "iscas_quase.png"): ("isca_quase", "quase"),
+    ("multidão", "fantasias_robo.png"): ("fantasia_robo", "fantasia"),
 }
 
-# Cenários: id -> (fundo, frente)
-CENARIOS = {
-    "escritorio": ("escritorio_fundo.png", "escritorio_frente.png"),
-    "praca": ("praca_fundo.png", "praca_frente.png"),
-    "praia": ("praia_fundo.png", "praia_frente.png"),
-    "estadio": ("estadio_fundo.png", "estadio_frente.png"),
-    "junina": ("junina_fundo.png", "junina_frente.png"),
-    "rodoviaria": ("rodoviaria_fundo.png", "terminal_frente.png"),
+# Mapas jogáveis da demo: id -> fundo, objetos de frente (sem extensão) e prefixo das folhas de pessoas.
+# Pessoas: img/multidão/v2/<prefixo>_<letra>.png (a, b, c...): uma folha nova entra sozinha.
+MAPAS = {
+    "escritorio": {"fundo": "escritorio_fundo.png", "frente": "escritorio_frente", "pessoas": "pessoas_escritorio"},
+    "cidade": {"fundo": "praca_fundo.png", "frente": "praca_frente", "pessoas": "pessoas_cidade"},
+    "praia": {"fundo": "praia_fundo.png", "frente": "praia_frente", "pessoas": "pessoas_praia"},
 }
+# Mapas bloqueados: só a miniatura do cartão (cinza e desfocada)
+BLOQUEADOS = {"estadio": "estadio_fundo.png", "junina": "junina_fundo.png", "rodoviaria": "rodoviaria_fundo.png"}
+OBJETOS_FRENTE_ESPERADOS = 6
+DESFOQUE_BLOQUEADO = 6          # px, na miniatura de 640 px
 
-MUSICAS = ["musica_menu", "musica_escritorio", "musica_cidade_praia", "musica_estadio",
-           "musica_junina", "musica_rodoviaria", "musica_tempo_acabando"]
+# Só faixas instrumentais. Estádio, junina e rodoviária ficam fora da demo;
+# nenhuma música com letra (tema_faz_um_cashcash etc.) entra no build.
+MUSICAS = ["musica_menu", "musica_escritorio", "musica_cidade_praia", "musica_tempo_acabando"]
 JINGLES = ["jingle_vitoria", "jingle_derrota"]
-OPCIONAIS_AUDIO = ["tema_faz_um_cashcash"]
 
 VERDE_MARCA = (30, 158, 58)
 VERDE_ESCURO = (16, 104, 40)
@@ -217,7 +227,13 @@ def mascara_fallback(rgb: np.ndarray) -> np.ndarray:
 
 
 def tem_alfa_real(arr: np.ndarray) -> bool:
-    return arr.shape[2] == 4 and (arr[..., 3] < 10).mean() > 0.05
+    """PNG com alfa de verdade: a borda da imagem é transparente.
+    Borda opaca (fundo branco ou xadrez desenhado) cai no rembg."""
+    if arr.shape[2] != 4:
+        return False
+    a = arr[..., 3]
+    borda = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+    return (borda < 10).mean() > 0.6
 
 
 def calcular_alfa(arr: np.ndarray) -> tuple[np.ndarray, str]:
@@ -226,7 +242,9 @@ def calcular_alfa(arr: np.ndarray) -> tuple[np.ndarray, str]:
     if tem_alfa_real(arr):
         a = arr[..., 3].copy()
         a[a >= 250] = 255
-        a[a < 4] = 0
+        a[a < LIMIAR_ALFA] = 0
+        if EROSAO_FRANJA:
+            a[~ndi.binary_erosion(a > 0, iterations=EROSAO_FRANJA)] = 0
         if MODO_ALFA_EXISTENTE == "minimo":
             m = mascara_rembg(rgb)
             if m is not None:
@@ -310,7 +328,33 @@ def finalizar_sprite(rgba: np.ndarray, destino: Path, *, altura=None, escala=Non
     return info
 
 
-def fatiar(arr: np.ndarray, alfa: np.ndarray, grade: tuple[int, int] | None):
+def eh_busto(rgba: np.ndarray) -> str | None:
+    """Pessoa sem pés: devolve o motivo, ou None se for corpo inteiro."""
+    a = rgba[..., 3] > 128
+    ys, xs = np.where(a)
+    if len(ys) == 0:
+        return "vazio"
+    h, w = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
+    # largura opaca das 3 últimas linhas (pés = pedaços estreitos; busto = corte largo)
+    base = a[max(ys.min(), ys.max() - 2):ys.max() + 1, xs.min():xs.max() + 1].any(axis=0).mean()
+    if base > BUSTO_BASE_RETA:
+        return f"base reta ({base:.0%} da largura opaca embaixo)"
+    # Proporção sozinha dá falso positivo (cadeira de rodas, casal, cachorro, correndo):
+    # só conta quando a base também é larga.
+    if h < BUSTO_RAZAO * w and base > BUSTO_BASE_LARGA:
+        return f"altura {h} < {BUSTO_RAZAO} × largura {w} e base larga ({base:.0%})"
+    return None
+
+
+def aviso_metodo(nome: str, metodo: str) -> list[str]:
+    if metodo == "rembg":
+        return [f"{nome}: borda opaca, transparência feita pelo rembg (conferir na revisão)"]
+    if "REVISAR" in metodo:
+        return [f"{nome}: máscara por fallback, revisar"]
+    return []
+
+
+def fatiar(arr: np.ndarray, alfa: np.ndarray, grade: tuple[int, int] | None, juntar_px: int = 0):
     """Separa a folha em sprites. Devolve (lista de RGBA, avisos).
     grade=(colunas, linhas): agrupa componentes por célula; se dois personagens
     vierem colados, corta pela grade. grade=None: componentes livres em 2 faixas."""
@@ -320,8 +364,8 @@ def fatiar(arr: np.ndarray, alfa: np.ndarray, grade: tuple[int, int] | None):
     rgba[..., 3] = alfa
 
     if grade is None:
-        alfa_f = filtrar_pequenos(alfa, MIN_COMPONENTE_FOLHA, juntar_px=JUNTAR_FRENTE_PX)
-        lab, n, tam = componentes(alfa_f, juntar_px=JUNTAR_FRENTE_PX)
+        alfa_f = filtrar_pequenos(alfa, MIN_COMPONENTE_FOLHA, juntar_px=juntar_px)
+        lab, n, tam = componentes(alfa_f, juntar_px=juntar_px)
         objs = []
         for i, sl in enumerate(ndi.find_objects(lab), start=1):
             if sl is None or tam[i - 1] < MIN_COMPONENTE_FOLHA * tam.max():
@@ -439,6 +483,7 @@ class Contexto:
         self.avisos: list[str] = []
         self.faltando: list[str] = []
         self.folhas_incompletas: list[str] = []
+        self.rejeitados: list[dict] = []
         self.reprocessados = 0
         self.reaproveitados = 0
 
@@ -465,6 +510,7 @@ class Contexto:
             res = {"hash": chave, "assets": r.get("assets", {}),
                    "saidas": sorted({a["caminho"] for a in r.get("assets", {}).values()} | set(r.get("extras", []))),
                    "avisos": r.get("avisos", []), "incompleta": r.get("incompleta"),
+                   "rejeitados": r.get("rejeitados", []),
                    "faltando": [str(f.relative_to(RAIZ)) for f in faltam]}
             print(f"  ok ({time.time() - t:.1f}s, {len(res['assets'])} assets)")
             self.reprocessados += 1
@@ -473,6 +519,7 @@ class Contexto:
         self.cache[nome] = res
         self.assets.update(res["assets"])
         self.avisos.extend(f"{nome}: {a}" for a in res["avisos"])
+        self.rejeitados.extend(res.get("rejeitados", []))
         if res.get("incompleta"):
             self.folhas_incompletas.append(f"{nome}: {res['incompleta']}")
 
@@ -498,54 +545,112 @@ def job_pose(ctx: Contexto, fonte_p: Path, id_: str, uso: str, origem: str):
         arr[..., 3] = alfa
         info = finalizar_sprite(arr, destino, altura=ALTURA_PERSONAGEM)
         tipo = "espiando" if pose == "espiando" else "corpo"
-        avisos = [f"{fonte_p.name}: máscara por fallback, revisar"] if "REVISAR" in metodo else []
+        extra = {"categoria": "cashbot", "alturaRel": ALTURA_REL["cashbot"]} if uso == "jogo" else {"categoria": "cashbot"}
         return {"assets": {id_: entrada(id_, destino, info, grupo="cashbot", pose=pose, uso=uso,
-                                        tipo=tipo, metodo=metodo, fonte=origem)},
-                "avisos": avisos}
+                                        tipo=tipo, metodo=metodo, fonte=origem, **extra)},
+                "avisos": aviso_metodo(fonte_p.name, metodo)}
 
-    ctx.executar(f"cashbot/{id_}", [fonte_p], {"alt": ALTURA_PERSONAGEM, "m": MODO_ALFA_EXISTENTE}, fn)
+    ctx.executar(f"cashbot/{id_}", [fonte_p], {"alt": ALTURA_PERSONAGEM, "m": MODO_ALFA_EXISTENTE,
+                                               "lim": LIMIAR_ALFA, "ero": EROSAO_FRANJA,
+                                               "rel": ALTURA_REL, "borda": 0.6}, fn)
 
 
-def job_folha(ctx: Contexto, fonte_p: Path, pasta: str, prefixo: str, grupo: str, tipo: str,
-              tema: str | None, folha: str):
+def job_folha(ctx: Contexto, fonte_p: Path, *, pasta: str, prefixo: str, folha: str,
+              categoria: str, mapa: str | None = None, tipo_impostor: str | None = None):
+    """Folha 4x2 de pessoas (categoria "pessoa") ou de impostores ("impostor")."""
+    pessoa = categoria == "pessoa"
+
     def fn(faltam):
         if faltam:
             return {"incompleta": "arquivo não encontrado"}
         arr = abrir_rgba(fonte_p)
         alfa, metodo = calcular_alfa(arr)
         pedacos, avisos = fatiar(arr, alfa, (4, 2))
-        assets = {}
+        avisos += aviso_metodo(fonte_p.name, metodo)
+        assets, rejeitados, extras = {}, [], []
         for k, p in enumerate(pedacos, start=1):
             id_ = f"{prefixo}_{k:02d}"
+            motivo = eh_busto(p) if pessoa else None
+            if motivo:
+                # fora do jogo: só vai para a revisão
+                destino = REVISAO / "rejeitados" / f"{id_}.png"
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                ys, xs = np.where(p[..., 3] > 8)
+                Image.fromarray(p[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA").save(destino)
+                rejeitados.append({"id": id_, "motivo": motivo, "arquivo": destino.relative_to(PROJ).as_posix()})
+                continue
             destino = ASSETS / pasta / f"{id_}.webp"
             info = finalizar_sprite(p, destino, altura=ALTURA_PERSONAGEM)
-            assets[id_] = entrada(id_, destino, info, grupo=grupo, tipo=tipo, tema=tema,
-                                  folha=folha, metodo=metodo)
-        inc = None if len(pedacos) == 8 else f"{len(pedacos)} recortes (esperado 8)"
-        return {"assets": assets, "avisos": avisos, "incompleta": inc}
+            info.pop("cortadoEmbaixo", None)
+            if pessoa:
+                faixa = "crianca" if id_ in CRIANCAS else "adulto"
+                extra = {"faixa": faixa, "alturaRel": ALTURA_REL[faixa], "mapa": mapa, "tema": mapa}
+            else:
+                extra = {"tipoImpostor": tipo_impostor, "alturaRel": ALTURA_REL["impostor"]}
+            assets[id_] = entrada(id_, destino, info, categoria=categoria,
+                                  grupo="pessoa" if pessoa else "isca",
+                                  tipo="pessoa" if pessoa else tipo_impostor,
+                                  folha=folha, metodo=metodo, **extra)
+        n = len(assets) + len(rejeitados)
+        inc = None if n == 8 else f"{n} recortes (esperado 8)"
+        return {"assets": assets, "avisos": avisos, "incompleta": inc,
+                "rejeitados": rejeitados, "extras": [r["arquivo"] for r in rejeitados]}
 
-    ctx.executar(f"{pasta}/{folha}", [fonte_p], {"alt": ALTURA_PERSONAGEM, "min": MIN_COMPONENTE_FOLHA,
-                                                 "lasca": MIN_LASCA}, fn)
+    ctx.executar(f"{pasta}/{folha}", [fonte_p],
+                 {"alt": ALTURA_PERSONAGEM, "min": MIN_COMPONENTE_FOLHA, "lasca": MIN_LASCA,
+                  "lim": LIMIAR_ALFA, "ero": EROSAO_FRANJA, "busto": [BUSTO_RAZAO, BUSTO_BASE_RETA, BUSTO_BASE_LARGA],
+                  "crianca": sorted(i for i in CRIANCAS if i.startswith(prefixo)),
+                  "rel": ALTURA_REL, "cat": categoria, "mapa": mapa, "tipo": tipo_impostor}, fn)
 
 
-def job_frente(ctx: Contexto, fonte_p: Path, cenario: str):
+def job_frente(ctx: Contexto, fonte_p: Path, mapa: str, v2: bool):
     def fn(faltam):
         if faltam:
             return {"incompleta": "arquivo não encontrado"}
         arr = abrir_rgba(fonte_p)
         alfa, metodo = calcular_alfa(arr)
-        pedacos, avisos = fatiar(arr, alfa, None)
+        pedacos, avisos = fatiar(arr, alfa, None, JUNTAR_FRENTE_PX.get(mapa, 0))
+        avisos += aviso_metodo(fonte_p.name, metodo)
+        if not v2:
+            avisos.append(f"{fonte_p.stem}_v2.png não existe: usando o antigo {fonte_p.name}")
         assets = {}
         for k, p in enumerate(pedacos, start=1):
-            id_ = f"frente_{cenario}_{k:02d}"
+            id_ = f"frente_{mapa}_{k:02d}"
             destino = ASSETS / "cenarios" / f"{id_}.webp"
             info = finalizar_sprite(p, destino, escala=ESCALA_FRENTE, altura_max=ALTURA_MAX_FRENTE)
             info["base"] = info.pop("pe")
-            assets[id_] = entrada(id_, destino, info, grupo="frente", tema=cenario, metodo=metodo)
-        return {"assets": assets, "avisos": avisos}
+            info.pop("cortadoEmbaixo", None)
+            assets[id_] = entrada(id_, destino, info, categoria="frente", grupo="frente",
+                                  mapa=mapa, tema=mapa, metodo=metodo, fonte=fonte_p.name)
+        inc = None if len(pedacos) == OBJETOS_FRENTE_ESPERADOS else \
+            f"{len(pedacos)} objetos (esperado {OBJETOS_FRENTE_ESPERADOS})"
+        return {"assets": assets, "avisos": avisos, "incompleta": inc}
 
-    ctx.executar(f"cenarios/frente_{cenario}", [fonte_p],
-                 {"esc": ESCALA_FRENTE, "max": ALTURA_MAX_FRENTE}, fn)
+    ctx.executar(f"cenarios/frente_{mapa}", [fonte_p],
+                 {"esc": ESCALA_FRENTE, "max": ALTURA_MAX_FRENTE, "lim": LIMIAR_ALFA,
+                  "ero": EROSAO_FRANJA, "v2": v2, "esp": OBJETOS_FRENTE_ESPERADOS,
+                  "junta": JUNTAR_FRENTE_PX.get(mapa, 0)}, fn)
+
+
+def job_bloqueado(ctx: Contexto, fonte_p: Path, mapa: str):
+    """Miniatura do cartão de mapa bloqueado: cinza e desfocada."""
+    destino = ASSETS / "cenarios" / f"{mapa}_bloqueado_mini.webp"
+    id_ = f"{mapa}_bloqueado_mini"
+
+    def fn(faltam):
+        if faltam:
+            info = placeholder(destino, mapa, LARGURA_MINI_FUNDO, 360, cor=(110, 110, 110))
+        else:
+            im = Image.open(fonte_p).convert("L")
+            s = LARGURA_MINI_FUNDO / im.width
+            im = im.resize((LARGURA_MINI_FUNDO, round(im.height * s)), Image.LANCZOS)
+            im = im.filter(ImageFilter.GaussianBlur(DESFOQUE_BLOQUEADO)).convert("RGB")
+            salvar_webp(im, destino, 75)
+            info = {"largura": im.width, "altura": im.height}
+        return {"assets": {id_: entrada(id_, destino, info, categoria="fundo_bloqueado",
+                                        grupo="fundo_bloqueado", mapa=mapa)}}
+
+    ctx.executar(f"cenarios/bloqueado_{mapa}", [fonte_p], {"mini": LARGURA_MINI_FUNDO, "blur": DESFOQUE_BLOQUEADO}, fn)
 
 
 def job_fundo(ctx: Contexto, fonte_p: Path, cenario: str):
@@ -569,8 +674,8 @@ def job_fundo(ctx: Contexto, fonte_p: Path, cenario: str):
             salvar_webp(m, mini, 80)
             infom = {"largura": m.width, "altura": m.height}
         return {"assets": {
-            id_: entrada(id_, destino, info, grupo="fundo", tema=cenario),
-            idm: entrada(idm, mini, infom, grupo="fundo_mini", tema=cenario)}}
+            id_: entrada(id_, destino, info, categoria="fundo", grupo="fundo", mapa=cenario, tema=cenario),
+            idm: entrada(idm, mini, infom, categoria="fundo_mini", grupo="fundo_mini", mapa=cenario, tema=cenario)}}
 
     ctx.executar(f"cenarios/fundo_{cenario}", [fonte_p], {"alt": ALTURA_FUNDO, "mini": LARGURA_MINI_FUNDO}, fn)
 
@@ -734,10 +839,8 @@ def duracao(p: Path) -> float | None:
         return None
 
 
-def job_audio(ctx: Contexto, fonte_p: Path, id_: str, jingle: bool, opcional: bool = False):
+def job_audio(ctx: Contexto, fonte_p: Path, id_: str, jingle: bool):
     destino = ASSETS / "audio" / f"{id_}.mp3"
-    if opcional and not fonte_p.exists():
-        return
     corte = 0 if jingle else MUSICA_MAX_S.get(id_, MUSICA_MAX_PADRAO)
 
     def fn(faltam):
@@ -761,7 +864,7 @@ def job_audio(ctx: Contexto, fonte_p: Path, id_: str, jingle: bool, opcional: bo
             shutil.copy2(fonte_p, destino)
             avisos.append("ffmpeg ausente: copiado sem converter (instale com: winget install Gyan.FFmpeg)")
         info = {"duracao": duracao(destino), "tamanhoKB": round(destino.stat().st_size / 1024)}
-        return {"assets": {id_: entrada(id_, destino, info, grupo="audio",
+        return {"assets": {id_: entrada(id_, destino, info, categoria="audio", grupo="audio",
                                         tipo="jingle" if jingle else "musica")}, "avisos": avisos}
 
     ctx.executar(f"audio/{id_}", [fonte_p],
@@ -812,9 +915,30 @@ def folha_revisao(nome: str, itens: list[dict]):
             px = x + (T - im.width) // 2 + pe[0] * s
             py = y + (T - im.height) // 2 + pe[1] * s
             d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(0, 255, 255, 255))
-        d.text((x + 4, y + T + 4), a["id"][:30], fill=(255, 255, 255, 255), font=fonte(14))
+        rotulo = a["id"][:30] + ("  [CRIANÇA]" if a.get("faixa") == "crianca" else "")
+        d.text((x + 4, y + T + 4), rotulo, fill=(255, 255, 255, 255), font=fonte(14))
     REVISAO.mkdir(parents=True, exist_ok=True)
     sheet.convert("RGB").save(REVISAO / f"revisao_{nome}.png")
+
+
+def preferir_v2(pasta: Path, nome: str) -> Path:
+    """img/<pasta>/v2/<nome> se existir; senão img/<pasta>/<nome>."""
+    v2 = pasta / "v2" / nome
+    return v2 if v2.exists() else pasta / nome
+
+
+def folhas_pessoas(prefixo: str) -> tuple[list[Path], str | None]:
+    """Folhas v2 de um mapa (<prefixo>_a.png, _b.png...). Procura em multidão/v2/;
+    se a pasta não existir, aceita as folhas com letra na raiz de multidão/.
+    As folhas antigas (sem letra: pessoas_praia.png, pessoas_cidade_1.png) nunca entram."""
+    pm = pasta_img("multidão")
+    padrao = f"{prefixo}_[a-z].png"
+    achadas = sorted((pm / "v2").glob(padrao)) if (pm / "v2").exists() else []
+    if achadas:
+        return achadas, None
+    achadas = sorted(pm.glob(padrao))
+    aviso = f"{prefixo}: folhas v2 lidas da raiz de img/multidão/ (não há img/multidão/v2/)" if achadas else None
+    return achadas, aviso
 
 
 def main():
@@ -823,15 +947,20 @@ def main():
     for d in ("cashbot", "ref", "iscas", "multidão", "cenários", "interface"):
         p = pasta_img(d)
         n = len(list(p.glob("*.png"))) if p.exists() else 0
-        print(f"  img/{nfc(p.name)}: {'OK' if p.exists() else 'NÃO ENCONTRADA'} ({n} png)")
+        v2 = " + v2/" if (p / "v2").exists() else ""
+        print(f"  img/{nfc(p.name)}: {'OK' if p.exists() else 'NÃO ENCONTRADA'} ({n} png){v2}")
     print(f"  music: {'OK' if MUSIC.exists() else 'NÃO ENCONTRADA'}")
     print(f"ffmpeg: {FFMPEG or 'não encontrado'}\n")
 
     ctx = Contexto(forcar)
+    avisos_gerais: list[str] = []
 
+    # Cashbot: img/cashbot/v2/cashbot_alto_<pose>.png tem preferência
     pc = pasta_img("cashbot")
     for pose, uso in POSES.items():
-        job_pose(ctx, pc / f"cashbot_{pose}.png", f"cashbot_{pose}", uso, f"cashbot/cashbot_{pose}.png")
+        alto = pc / "v2" / f"cashbot_alto_{pose}.png"
+        fonte_p = alto if alto.exists() else pc / f"cashbot_{pose}.png"
+        job_pose(ctx, fonte_p, f"cashbot_{pose}", uso, nfc(fonte_p.relative_to(IMG).as_posix()))
 
     pr = pasta_img("ref")
     arquivos_ref = list(pr.glob("*.png")) if pr.exists() else []
@@ -842,13 +971,26 @@ def main():
         fonte_p = achados[0] if achados else pr / f"*{sufixo}"
         job_pose(ctx, fonte_p, alvo[0], alvo[1], f"ref/{fonte_p.name}")
 
-    for (pasta, arq), (dest, prefixo, grupo, tipo, tema) in FOLHAS.items():
-        job_folha(ctx, pasta_img(pasta) / arq, dest, prefixo, grupo, tipo, tema, Path(arq).stem)
+    for (pasta, arq), (prefixo, tipo) in IMPOSTORES.items():
+        job_folha(ctx, preferir_v2(pasta_img(pasta), arq), pasta="iscas", prefixo=prefixo,
+                  folha=Path(arq).stem, categoria="impostor", tipo_impostor=tipo)
 
     pce = pasta_img("cenários")
-    for cen, (fundo, frente) in CENARIOS.items():
-        job_fundo(ctx, pce / fundo, cen)
-        job_frente(ctx, pce / frente, cen)
+    for mapa, cfg in MAPAS.items():
+        folhas, aviso = folhas_pessoas(cfg["pessoas"])
+        if aviso:
+            avisos_gerais.append(aviso)
+        if not folhas:
+            ctx.faltando.append(f"img/multidão/v2/{cfg['pessoas']}_a.png (nenhuma folha v2 de {mapa})")
+        for f in folhas:
+            letra = f.stem.rsplit("_", 1)[1]
+            job_folha(ctx, f, pasta="multidao", prefixo=f"pessoa_{mapa}_{letra}", folha=f.stem,
+                      categoria="pessoa", mapa=mapa)
+        job_fundo(ctx, pce / cfg["fundo"], mapa)
+        v2 = pce / "v2" / f"{cfg['frente']}_v2.png"
+        job_frente(ctx, v2 if v2.exists() else pce / f"{cfg['frente']}.png", mapa, v2.exists())
+    for mapa, fundo in BLOQUEADOS.items():
+        job_bloqueado(ctx, pce / fundo, mapa)
 
     pi = pasta_img("interface")
     job_ui_imagem(ctx, pi / "abertura_fundo_paisagem.png", "abertura_fundo_paisagem")
@@ -862,53 +1004,90 @@ def main():
         job_audio(ctx, MUSIC / f"{m}.mp3", m, jingle=False)
     for j in JINGLES:
         job_audio(ctx, MUSIC / f"{j}.mp3", j, jingle=True)
-    for o in OPCIONAIS_AUDIO:
-        job_audio(ctx, MUSIC / f"{o}.mp3", o, jingle=False, opcional=True)
+    usadas = set(MUSICAS) | set(JINGLES)
+    fora = sorted(f.name for f in MUSIC.glob("*.mp3") if f.stem not in usadas) if MUSIC.exists() else []
 
     # Remove arquivos gerados que não pertencem mais a nenhum job
     validos = {s for r in ctx.cache.values() for s in r["saidas"]}
     for f in ASSETS.rglob("*"):
         if f.is_file() and f.name != "manifest.json" and rel(f) not in validos:
             f.unlink()
+    rej_dir = REVISAO / "rejeitados"
+    if rej_dir.exists():
+        for f in rej_dir.glob("*.png"):
+            if rel(f) not in validos:
+                f.unlink()
 
     manifest = {
         "versao": VERSAO,
         "gerado": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "paleta": amostrar_paleta(pc / "cashbot_acenando.png"),
+        "alturaRel": ALTURA_REL,
         "assets": dict(sorted(ctx.assets.items())),
     }
     ASSETS.mkdir(parents=True, exist_ok=True)
     (ASSETS / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), "utf-8")
     CACHE_ARQ.write_text(json.dumps(ctx.cache, ensure_ascii=False), "utf-8")
 
-    grupos = {
-        "cashbot": [a for a in ctx.assets.values() if a["grupo"] == "cashbot"],
-        "iscas": [a for a in ctx.assets.values() if a["grupo"] == "isca"],
-        "multidao": [a for a in ctx.assets.values() if a["grupo"] == "pessoa"],
-        "frente": [a for a in ctx.assets.values() if a["grupo"] == "frente"],
-        "fundos": [a for a in ctx.assets.values() if a["grupo"] == "fundo_mini"],
-        "ui": [a for a in ctx.assets.values() if a["grupo"] == "ui" and not a["caminho"].endswith(".jpg")],
-    }
+    todos = list(ctx.assets.values())
+
+    def cat(c):
+        return [a for a in todos if a.get("categoria", a["grupo"]) == c]
+
+    grupos = {"cashbot": cat("cashbot"), "impostores": cat("impostor")}
+    for mapa in MAPAS:
+        grupos[f"multidao_{mapa}"] = [a for a in cat("pessoa") if a["mapa"] == mapa]
+    grupos["frente"] = cat("frente")
+    grupos["fundos"] = cat("fundo_mini") + cat("fundo_bloqueado")
+    grupos["ui"] = [a for a in todos if a["grupo"] == "ui" and not a["caminho"].endswith(".jpg")]
     if ctx.reprocessados or not REVISAO.exists():
+        for f in REVISAO.glob("revisao_*.png"):
+            f.unlink()
         for nome, itens in grupos.items():
             folha_revisao(nome, sorted(itens, key=lambda a: a["id"]))
+        folha_revisao("rejeitados", [{"id": r["id"], "caminho": r["arquivo"]} for r in ctx.rejeitados])
 
     # Relatório
     print("\n================ RELATÓRIO ================")
     print(f"Jobs reprocessados: {ctx.reprocessados} | reaproveitados do cache: {ctx.reaproveitados}")
-    for nome, itens in grupos.items():
-        print(f"  {nome:10s} {len(itens):4d}")
-    print(f"  {'audio':10s} {sum(1 for a in ctx.assets.values() if a['grupo'] == 'audio'):4d}")
+    print("\nPor mapa:")
+    for mapa in MAPAS:
+        ps = grupos[f"multidao_{mapa}"]
+        folhas = sorted({a["folha"] for a in ps})
+        cri = sum(1 for a in ps if a["faixa"] == "crianca")
+        fr = [a for a in grupos["frente"] if a["mapa"] == mapa]
+        fonte_fr = fr[0]["fonte"] if fr else "-"
+        print(f"  {mapa:11s} pessoas {len(ps):3d} ({len(folhas)} folhas: {', '.join(f[-1] for f in folhas)}; "
+              f"{cri} crianças) | objetos de frente {len(fr)} ({fonte_fr})")
+    imp = cat("impostor")
+    tipos: dict[str, int] = {}
+    for a in imp:
+        tipos[a["tipoImpostor"]] = tipos.get(a["tipoImpostor"], 0) + 1
+    print(f"  impostores  {len(imp)}: " + ", ".join(f"{k} {v}" for k, v in sorted(tipos.items())))
+    poses = [a for a in cat("cashbot") if a.get("uso") == "jogo"]
+    print(f"  cashbot     {len(poses)} poses de jogo: {', '.join(sorted(a['pose'] for a in poses))}")
+    print(f"  bloqueados  {', '.join(BLOQUEADOS)} (miniatura cinza)")
+    aud = sorted(cat("audio"), key=lambda a: a["id"])
+    print(f"  áudio       {len(aud)}: " + ", ".join(f"{a['id']} ({a['duracao']} s)" for a in aud))
+    if fora:
+        print(f"  fora do build: {', '.join(fora)}")
     tam = sum(f.stat().st_size for f in ASSETS.rglob("*") if f.is_file())
-    print(f"Peso total de assets/: {tam / 1048576:.1f} MB")
+    print(f"\nPeso total de assets/: {tam / 1048576:.1f} MB")
     print(f"Paleta amostrada: {manifest['paleta']}")
+    if ctx.rejeitados:
+        print("\nRecortes rejeitados (busto, fora do jogo):")
+        for r in ctx.rejeitados:
+            print(f"  - {r['id']}: {r['motivo']}")
+    else:
+        print("\nNenhum recorte rejeitado por busto.")
     if ctx.folhas_incompletas:
         print("\nFolhas que não deram o número esperado de recortes:")
         for x in ctx.folhas_incompletas:
             print(f"  - {x}")
-    if ctx.avisos:
+    av = avisos_gerais + ctx.avisos
+    if av:
         print("\nAvisos:")
-        for x in ctx.avisos:
+        for x in av:
             print(f"  - {x}")
     falt = sorted(set(ctx.faltando))
     print("\nArquivos esperados faltando:" if falt else "\nNenhum arquivo esperado faltando.")

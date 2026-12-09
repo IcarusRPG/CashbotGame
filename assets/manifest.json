@@ -1,9 +1,15 @@
 {
- "versao": 4,
- "gerado": "2026-12-08T18:43:34",
+ "versao": 5,
+ "gerado": "2026-12-09T09:53:16",
  "paleta": {
   "verde": "#0E791B",
   "amarelo": "#FBD403"
+ },
+ "alturaRel": {
+  "adulto": 1.0,
+  "crianca": 0.65,
+  "cashbot": 0.75,
+  "impostor": 0.75
  },
  "assets": {
   "abertura_fundo_paisagem": {
@@ -23,10 +29,10 @@
   "cashbot_acenando": {
    "id": "cashbot_acenando",
    "caminho": "assets/cashbot/cashbot_acenando.webp",
-   "largura": 315,
+   "largura": 314,
    "altura": 512,
    "pe": [
-    171,
+    170,
     510
    ],
    "grupo": "cashbot",
@@ -34,12 +40,14 @@
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_acenando.png"
+   "fonte": "cashbot/cashbot_acenando.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_comemorando": {
    "id": "cashbot_comemorando",
    "caminho": "assets/cashbot/cashbot_comemorando.webp",
-   "largura": 368,
+   "largura": 367,
    "altura": 512,
    "pe": [
     215,
@@ -50,7 +58,8 @@
    "uso": "acerto",
    "tipo": "corpo",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_comemorando.png"
+   "fonte": "cashbot/cashbot_comemorando.png",
+   "categoria": "cashbot"
   },
   "cashbot_coracao": {
    "id": "cashbot_coracao",
@@ -66,7 +75,9 @@
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "rembg",
-   "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_24_08.png"
+   "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_24_08.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_costas_olhando": {
    "id": "cashbot_costas_olhando",
@@ -75,35 +86,39 @@
    "altura": 512,
    "pe": [
     181,
-    510
+    511
    ],
    "grupo": "cashbot",
    "pose": "costas_olhando",
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_costas_olhando.png"
+   "fonte": "cashbot/cashbot_costas_olhando.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_dormindo": {
    "id": "cashbot_dormindo",
    "caminho": "assets/cashbot/cashbot_dormindo.webp",
-   "largura": 379,
+   "largura": 377,
    "altura": 512,
    "pe": [
-    169,
-    510
+    167,
+    512
    ],
    "grupo": "cashbot",
    "pose": "dormindo",
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_dormindo.png"
+   "fonte": "cashbot/cashbot_dormindo.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_espiando": {
    "id": "cashbot_espiando",
    "caminho": "assets/cashbot/cashbot_espiando.webp",
-   "largura": 259,
+   "largura": 258,
    "altura": 512,
    "pe": [
     24,
@@ -114,7 +129,9 @@
    "uso": "jogo",
    "tipo": "espiando",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_espiando.png"
+   "fonte": "cashbot/cashbot_espiando.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_foguete": {
    "id": "cashbot_foguete",
@@ -130,31 +147,34 @@
    "uso": "tela",
    "tipo": "corpo",
    "metodo": "rembg",
-   "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_29_47.png"
+   "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_29_47.png",
+   "categoria": "cashbot"
   },
   "cashbot_lado": {
    "id": "cashbot_lado",
    "caminho": "assets/cashbot/cashbot_lado.webp",
-   "largura": 347,
+   "largura": 348,
    "altura": 512,
    "pe": [
     163,
-    509
+    511
    ],
    "grupo": "cashbot",
    "pose": "lado",
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_lado.png"
+   "fonte": "cashbot/cashbot_lado.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_lupa": {
    "id": "cashbot_lupa",
    "caminho": "assets/cashbot/cashbot_lupa.webp",
-   "largura": 376,
+   "largura": 375,
    "altura": 512,
    "pe": [
-    191,
+    190,
     512
    ],
    "cortadoEmbaixo": true,
@@ -163,7 +183,9 @@
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_lupa.png"
+   "fonte": "cashbot/cashbot_lupa.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_pipoca": {
    "id": "cashbot_pipoca",
@@ -172,14 +194,16 @@
    "altura": 512,
    "pe": [
     122,
-    511
+    512
    ],
    "grupo": "cashbot",
    "pose": "pipoca",
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_pipoca.png"
+   "fonte": "cashbot/cashbot_pipoca.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_placa": {
    "id": "cashbot_placa",
@@ -195,15 +219,17 @@
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "rembg",
-   "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_29_37.png"
+   "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_29_37.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
   },
   "cashbot_retrato": {
    "id": "cashbot_retrato",
    "caminho": "assets/ui/cashbot_retrato.webp",
-   "largura": 913,
+   "largura": 869,
    "altura": 1024,
    "grupo": "ui",
-   "metodo": "alfa"
+   "metodo": "rembg"
   },
   "cashbot_sentado": {
    "id": "cashbot_sentado",
@@ -212,14 +238,40 @@
    "altura": 512,
    "pe": [
     135,
-    509
+    510
    ],
    "grupo": "cashbot",
    "pose": "sentado",
    "uso": "jogo",
    "tipo": "corpo",
    "metodo": "alfa",
-   "fonte": "cashbot/cashbot_sentado.png"
+   "fonte": "cashbot/cashbot_sentado.png",
+   "categoria": "cashbot",
+   "alturaRel": 0.75
+  },
+  "cidade_fundo": {
+   "id": "cidade_fundo",
+   "caminho": "assets/cenarios/cidade_fundo.webp",
+   "largura": 3637,
+   "altura": 2048,
+   "original": [
+    1671,
+    941
+   ],
+   "categoria": "fundo",
+   "grupo": "fundo",
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "cidade_fundo_mini": {
+   "id": "cidade_fundo_mini",
+   "caminho": "assets/cenarios/cidade_fundo_mini.webp",
+   "largura": 640,
+   "altura": 360,
+   "categoria": "fundo_mini",
+   "grupo": "fundo_mini",
+   "mapa": "cidade",
+   "tema": "cidade"
   },
   "escritorio_fundo": {
    "id": "escritorio_fundo",
@@ -230,7 +282,9 @@
     1671,
     941
    ],
+   "categoria": "fundo",
    "grupo": "fundo",
+   "mapa": "escritorio",
    "tema": "escritorio"
   },
   "escritorio_fundo_mini": {
@@ -238,140 +292,155 @@
    "caminho": "assets/cenarios/escritorio_fundo_mini.webp",
    "largura": 640,
    "altura": 360,
+   "categoria": "fundo_mini",
    "grupo": "fundo_mini",
+   "mapa": "escritorio",
    "tema": "escritorio"
   },
-  "estadio_fundo": {
-   "id": "estadio_fundo",
-   "caminho": "assets/cenarios/estadio_fundo.webp",
-   "largura": 3639,
-   "altura": 2048,
-   "original": [
-    1672,
-    941
-   ],
-   "grupo": "fundo",
-   "tema": "estadio"
-  },
-  "estadio_fundo_mini": {
-   "id": "estadio_fundo_mini",
-   "caminho": "assets/cenarios/estadio_fundo_mini.webp",
+  "estadio_bloqueado_mini": {
+   "id": "estadio_bloqueado_mini",
+   "caminho": "assets/cenarios/estadio_bloqueado_mini.webp",
    "largura": 640,
    "altura": 360,
-   "grupo": "fundo_mini",
-   "tema": "estadio"
+   "categoria": "fundo_bloqueado",
+   "grupo": "fundo_bloqueado",
+   "mapa": "estadio"
   },
   "fantasia_robo_01": {
    "id": "fantasia_robo_01",
-   "caminho": "assets/multidao/fantasia_robo_01.webp",
-   "largura": 346,
+   "caminho": "assets/iscas/fantasia_robo_01.webp",
+   "largura": 344,
    "altura": 512,
    "pe": [
     172,
-    511
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "fantasia",
    "folha": "fantasias_robo",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "fantasia",
+   "alturaRel": 0.75
   },
   "fantasia_robo_02": {
    "id": "fantasia_robo_02",
-   "caminho": "assets/multidao/fantasia_robo_02.webp",
+   "caminho": "assets/iscas/fantasia_robo_02.webp",
    "largura": 401,
    "altura": 512,
    "pe": [
     192,
-    511
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "fantasia",
    "folha": "fantasias_robo",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "fantasia",
+   "alturaRel": 0.75
   },
   "fantasia_robo_03": {
    "id": "fantasia_robo_03",
-   "caminho": "assets/multidao/fantasia_robo_03.webp",
-   "largura": 310,
+   "caminho": "assets/iscas/fantasia_robo_03.webp",
+   "largura": 308,
    "altura": 512,
    "pe": [
     190,
-    507
+    508
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "fantasia",
    "folha": "fantasias_robo",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "fantasia",
+   "alturaRel": 0.75
   },
   "fantasia_robo_04": {
    "id": "fantasia_robo_04",
-   "caminho": "assets/multidao/fantasia_robo_04.webp",
-   "largura": 315,
+   "caminho": "assets/iscas/fantasia_robo_04.webp",
+   "largura": 314,
    "altura": 512,
    "pe": [
     160,
     512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "fantasia",
    "folha": "fantasias_robo",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "fantasia",
+   "alturaRel": 0.75
   },
   "fantasia_robo_05": {
    "id": "fantasia_robo_05",
-   "caminho": "assets/multidao/fantasia_robo_05.webp",
+   "caminho": "assets/iscas/fantasia_robo_05.webp",
    "largura": 309,
    "altura": 512,
    "pe": [
     122,
-    511
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "fantasia",
    "folha": "fantasias_robo",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "fantasia",
+   "alturaRel": 0.75
   },
   "fantasia_robo_06": {
    "id": "fantasia_robo_06",
-   "caminho": "assets/multidao/fantasia_robo_06.webp",
-   "largura": 383,
+   "caminho": "assets/iscas/fantasia_robo_06.webp",
+   "largura": 382,
    "altura": 512,
    "pe": [
-    183,
-    511
+    182,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "fantasia",
    "folha": "fantasias_robo",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "fantasia",
+   "alturaRel": 0.75
   },
   "fantasia_robo_07": {
    "id": "fantasia_robo_07",
-   "caminho": "assets/multidao/fantasia_robo_07.webp",
-   "largura": 281,
+   "caminho": "assets/iscas/fantasia_robo_07.webp",
+   "largura": 282,
    "altura": 512,
    "pe": [
-    143,
-    511
+    144,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "fantasia",
    "folha": "fantasias_robo",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "fantasia",
+   "alturaRel": 0.75
   },
   "fantasia_robo_08": {
    "id": "fantasia_robo_08",
-   "caminho": "assets/multidao/fantasia_robo_08.webp",
-   "largura": 304,
+   "caminho": "assets/iscas/fantasia_robo_08.webp",
+   "largura": 302,
    "altura": 512,
    "pe": [
-    135,
+    134,
     512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "fantasia",
    "folha": "fantasias_robo",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "fantasia",
+   "alturaRel": 0.75
   },
   "favicon": {
    "id": "favicon",
@@ -387,31 +456,117 @@
    "altura": 1447,
    "grupo": "ui"
   },
+  "frente_cidade_01": {
+   "id": "frente_cidade_01",
+   "caminho": "assets/cenarios/frente_cidade_01.webp",
+   "largura": 1233,
+   "altura": 900,
+   "base": [
+    481,
+    900
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "cidade",
+   "tema": "cidade",
+   "metodo": "alfa",
+   "fonte": "praca_frente.png"
+  },
+  "frente_cidade_02": {
+   "id": "frente_cidade_02",
+   "caminho": "assets/cenarios/frente_cidade_02.webp",
+   "largura": 1329,
+   "altura": 900,
+   "base": [
+    547,
+    900
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "cidade",
+   "tema": "cidade",
+   "metodo": "alfa",
+   "fonte": "praca_frente.png"
+  },
+  "frente_cidade_03": {
+   "id": "frente_cidade_03",
+   "caminho": "assets/cenarios/frente_cidade_03.webp",
+   "largura": 1142,
+   "altura": 648,
+   "base": [
+    343,
+    648
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "cidade",
+   "tema": "cidade",
+   "metodo": "alfa",
+   "fonte": "praca_frente.png"
+  },
+  "frente_cidade_04": {
+   "id": "frente_cidade_04",
+   "caminho": "assets/cenarios/frente_cidade_04.webp",
+   "largura": 370,
+   "altura": 724,
+   "base": [
+    189,
+    724
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "cidade",
+   "tema": "cidade",
+   "metodo": "alfa",
+   "fonte": "praca_frente.png"
+  },
+  "frente_cidade_05": {
+   "id": "frente_cidade_05",
+   "caminho": "assets/cenarios/frente_cidade_05.webp",
+   "largura": 756,
+   "altura": 868,
+   "base": [
+    412,
+    868
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "cidade",
+   "tema": "cidade",
+   "metodo": "alfa",
+   "fonte": "praca_frente.png"
+  },
   "frente_escritorio_01": {
    "id": "frente_escritorio_01",
    "caminho": "assets/cenarios/frente_escritorio_01.webp",
-   "largura": 603,
+   "largura": 599,
    "altura": 900,
    "base": [
-    296,
+    295,
     900
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "escritorio",
    "tema": "escritorio",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "escritorio_frente.png"
   },
   "frente_escritorio_02": {
    "id": "frente_escritorio_02",
    "caminho": "assets/cenarios/frente_escritorio_02.webp",
-   "largura": 1156,
-   "altura": 734,
+   "largura": 1152,
+   "altura": 732,
    "base": [
-    130,
-    734
+    129,
+    732
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "escritorio",
    "tema": "escritorio",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "escritorio_frente.png"
   },
   "frente_escritorio_03": {
    "id": "frente_escritorio_03",
@@ -422,22 +577,28 @@
     140,
     900
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "escritorio",
    "tema": "escritorio",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "escritorio_frente.png"
   },
   "frente_escritorio_04": {
    "id": "frente_escritorio_04",
    "caminho": "assets/cenarios/frente_escritorio_04.webp",
-   "largura": 936,
-   "altura": 806,
+   "largura": 934,
+   "altura": 804,
    "base": [
     514,
-    806
+    804
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "escritorio",
    "tema": "escritorio",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "escritorio_frente.png"
   },
   "frente_escritorio_05": {
    "id": "frente_escritorio_05",
@@ -448,204 +609,12 @@
     285,
     810
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "escritorio",
    "tema": "escritorio",
-   "metodo": "alfa"
-  },
-  "frente_estadio_01": {
-   "id": "frente_estadio_01",
-   "caminho": "assets/cenarios/frente_estadio_01.webp",
-   "largura": 1228,
-   "altura": 744,
-   "base": [
-    372,
-    744
-   ],
-   "grupo": "frente",
-   "tema": "estadio",
-   "metodo": "alfa"
-  },
-  "frente_estadio_02": {
-   "id": "frente_estadio_02",
-   "caminho": "assets/cenarios/frente_estadio_02.webp",
-   "largura": 940,
-   "altura": 884,
-   "base": [
-    180,
-    884
-   ],
-   "grupo": "frente",
-   "tema": "estadio",
-   "metodo": "alfa"
-  },
-  "frente_estadio_03": {
-   "id": "frente_estadio_03",
-   "caminho": "assets/cenarios/frente_estadio_03.webp",
-   "largura": 598,
-   "altura": 756,
-   "base": [
-    275,
-    756
-   ],
-   "grupo": "frente",
-   "tema": "estadio",
-   "metodo": "alfa"
-  },
-  "frente_estadio_04": {
-   "id": "frente_estadio_04",
-   "caminho": "assets/cenarios/frente_estadio_04.webp",
-   "largura": 795,
-   "altura": 900,
-   "base": [
-    380,
-    900
-   ],
-   "grupo": "frente",
-   "tema": "estadio",
-   "metodo": "alfa"
-  },
-  "frente_estadio_05": {
-   "id": "frente_estadio_05",
-   "caminho": "assets/cenarios/frente_estadio_05.webp",
-   "largura": 772,
-   "altura": 682,
-   "base": [
-    203,
-    682
-   ],
-   "grupo": "frente",
-   "tema": "estadio",
-   "metodo": "alfa"
-  },
-  "frente_estadio_06": {
-   "id": "frente_estadio_06",
-   "caminho": "assets/cenarios/frente_estadio_06.webp",
-   "largura": 1192,
-   "altura": 784,
-   "base": [
-    1078,
-    784
-   ],
-   "grupo": "frente",
-   "tema": "estadio",
-   "metodo": "alfa"
-  },
-  "frente_junina_01": {
-   "id": "frente_junina_01",
-   "caminho": "assets/cenarios/frente_junina_01.webp",
-   "largura": 1009,
-   "altura": 900,
-   "base": [
-    255,
-    900
-   ],
-   "grupo": "frente",
-   "tema": "junina",
-   "metodo": "alfa"
-  },
-  "frente_junina_02": {
-   "id": "frente_junina_02",
-   "caminho": "assets/cenarios/frente_junina_02.webp",
-   "largura": 836,
-   "altura": 510,
-   "base": [
-    268,
-    510
-   ],
-   "grupo": "frente",
-   "tema": "junina",
-   "metodo": "alfa"
-  },
-  "frente_junina_03": {
-   "id": "frente_junina_03",
-   "caminho": "assets/cenarios/frente_junina_03.webp",
-   "largura": 892,
-   "altura": 900,
-   "base": [
-    451,
-    900
-   ],
-   "grupo": "frente",
-   "tema": "junina",
-   "metodo": "alfa"
-  },
-  "frente_junina_04": {
-   "id": "frente_junina_04",
-   "caminho": "assets/cenarios/frente_junina_04.webp",
-   "largura": 1341,
-   "altura": 900,
-   "base": [
-    306,
-    900
-   ],
-   "grupo": "frente",
-   "tema": "junina",
-   "metodo": "alfa"
-  },
-  "frente_junina_05": {
-   "id": "frente_junina_05",
-   "caminho": "assets/cenarios/frente_junina_05.webp",
-   "largura": 638,
-   "altura": 872,
-   "base": [
-    318,
-    872
-   ],
-   "grupo": "frente",
-   "tema": "junina",
-   "metodo": "alfa"
-  },
-  "frente_praca_01": {
-   "id": "frente_praca_01",
-   "caminho": "assets/cenarios/frente_praca_01.webp",
-   "largura": 1233,
-   "altura": 900,
-   "base": [
-    481,
-    900
-   ],
-   "grupo": "frente",
-   "tema": "praca",
-   "metodo": "alfa"
-  },
-  "frente_praca_02": {
-   "id": "frente_praca_02",
-   "caminho": "assets/cenarios/frente_praca_02.webp",
-   "largura": 752,
-   "altura": 900,
-   "base": [
-    561,
-    900
-   ],
-   "grupo": "frente",
-   "tema": "praca",
-   "metodo": "alfa"
-  },
-  "frente_praca_03": {
-   "id": "frente_praca_03",
-   "caminho": "assets/cenarios/frente_praca_03.webp",
-   "largura": 1142,
-   "altura": 648,
-   "base": [
-    343,
-    648
-   ],
-   "grupo": "frente",
-   "tema": "praca",
-   "metodo": "alfa"
-  },
-  "frente_praca_04": {
-   "id": "frente_praca_04",
-   "caminho": "assets/cenarios/frente_praca_04.webp",
-   "largura": 370,
-   "altura": 726,
-   "base": [
-    189,
-    726
-   ],
-   "grupo": "frente",
-   "tema": "praca",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "escritorio_frente.png"
   },
   "frente_praia_01": {
    "id": "frente_praia_01",
@@ -653,130 +622,79 @@
    "largura": 849,
    "altura": 900,
    "base": [
-    395,
+    394,
     900
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "praia",
    "tema": "praia",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "praia_frente.png"
   },
   "frente_praia_02": {
    "id": "frente_praia_02",
    "caminho": "assets/cenarios/frente_praia_02.webp",
-   "largura": 1172,
+   "largura": 1175,
    "altura": 900,
    "base": [
     550,
     900
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "praia",
    "tema": "praia",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "praia_frente.png"
   },
   "frente_praia_03": {
    "id": "frente_praia_03",
    "caminho": "assets/cenarios/frente_praia_03.webp",
-   "largura": 661,
+   "largura": 659,
    "altura": 900,
    "base": [
-    345,
+    344,
     900
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "praia",
    "tema": "praia",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "praia_frente.png"
   },
   "frente_praia_04": {
    "id": "frente_praia_04",
    "caminho": "assets/cenarios/frente_praia_04.webp",
-   "largura": 997,
+   "largura": 995,
    "altura": 900,
    "base": [
-    370,
+    369,
     900
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "praia",
    "tema": "praia",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "praia_frente.png"
   },
   "frente_praia_05": {
    "id": "frente_praia_05",
    "caminho": "assets/cenarios/frente_praia_05.webp",
-   "largura": 942,
+   "largura": 940,
    "altura": 900,
    "base": [
-    675,
+    682,
     900
    ],
+   "categoria": "frente",
    "grupo": "frente",
+   "mapa": "praia",
    "tema": "praia",
-   "metodo": "alfa"
-  },
-  "frente_rodoviaria_01": {
-   "id": "frente_rodoviaria_01",
-   "caminho": "assets/cenarios/frente_rodoviaria_01.webp",
-   "largura": 838,
-   "altura": 792,
-   "base": [
-    399,
-    792
-   ],
-   "grupo": "frente",
-   "tema": "rodoviaria",
-   "metodo": "alfa"
-  },
-  "frente_rodoviaria_02": {
-   "id": "frente_rodoviaria_02",
-   "caminho": "assets/cenarios/frente_rodoviaria_02.webp",
-   "largura": 212,
-   "altura": 900,
-   "cortadoEmbaixo": true,
-   "base": [
-    105,
-    900
-   ],
-   "grupo": "frente",
-   "tema": "rodoviaria",
-   "metodo": "alfa"
-  },
-  "frente_rodoviaria_03": {
-   "id": "frente_rodoviaria_03",
-   "caminho": "assets/cenarios/frente_rodoviaria_03.webp",
-   "largura": 1258,
-   "altura": 598,
-   "base": [
-    189,
-    598
-   ],
-   "grupo": "frente",
-   "tema": "rodoviaria",
-   "metodo": "alfa"
-  },
-  "frente_rodoviaria_04": {
-   "id": "frente_rodoviaria_04",
-   "caminho": "assets/cenarios/frente_rodoviaria_04.webp",
-   "largura": 1570,
-   "altura": 900,
-   "base": [
-    505,
-    900
-   ],
-   "grupo": "frente",
-   "tema": "rodoviaria",
-   "metodo": "alfa"
-  },
-  "frente_rodoviaria_05": {
-   "id": "frente_rodoviaria_05",
-   "caminho": "assets/cenarios/frente_rodoviaria_05.webp",
-   "largura": 828,
-   "altura": 896,
-   "base": [
-    415,
-    896
-   ],
-   "grupo": "frente",
-   "tema": "rodoviaria",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "fonte": "praia_frente.png"
   },
   "icone-192": {
    "id": "icone-192",
@@ -843,87 +761,104 @@
   "isca_cinza_01": {
    "id": "isca_cinza_01",
    "caminho": "assets/iscas/isca_cinza_01.webp",
-   "largura": 285,
+   "largura": 284,
    "altura": 512,
    "pe": [
     139,
-    508
+    511
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "concorrencia",
    "folha": "iscas_cinza",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "concorrencia",
+   "alturaRel": 0.75
   },
   "isca_cinza_02": {
    "id": "isca_cinza_02",
    "caminho": "assets/iscas/isca_cinza_02.webp",
-   "largura": 338,
+   "largura": 339,
    "altura": 512,
    "pe": [
     154,
-    507
+    510
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "concorrencia",
    "folha": "iscas_cinza",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "concorrencia",
+   "alturaRel": 0.75
   },
   "isca_cinza_03": {
    "id": "isca_cinza_03",
    "caminho": "assets/iscas/isca_cinza_03.webp",
-   "largura": 261,
+   "largura": 262,
    "altura": 512,
    "pe": [
-    130,
-    508
+    131,
+    511
    ],
-   "cortadoEmbaixo": true,
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "concorrencia",
    "folha": "iscas_cinza",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "concorrencia",
+   "alturaRel": 0.75
   },
   "isca_cinza_04": {
    "id": "isca_cinza_04",
    "caminho": "assets/iscas/isca_cinza_04.webp",
-   "largura": 245,
+   "largura": 243,
    "altura": 512,
    "pe": [
-    129,
-    508
+    127,
+    510
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "concorrencia",
    "folha": "iscas_cinza",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "concorrencia",
+   "alturaRel": 0.75
   },
   "isca_cinza_05": {
    "id": "isca_cinza_05",
    "caminho": "assets/iscas/isca_cinza_05.webp",
-   "largura": 272,
+   "largura": 270,
    "altura": 512,
    "pe": [
-    149,
-    509
+    148,
+    511
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "concorrencia",
    "folha": "iscas_cinza",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "concorrencia",
+   "alturaRel": 0.75
   },
   "isca_cinza_06": {
    "id": "isca_cinza_06",
    "caminho": "assets/iscas/isca_cinza_06.webp",
-   "largura": 315,
+   "largura": 314,
    "altura": 512,
    "pe": [
-    168,
-    509
+    167,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "concorrencia",
    "folha": "iscas_cinza",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "concorrencia",
+   "alturaRel": 0.75
   },
   "isca_cinza_07": {
    "id": "isca_cinza_07",
@@ -931,13 +866,16 @@
    "largura": 365,
    "altura": 512,
    "pe": [
-    156,
-    509
+    157,
+    511
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "concorrencia",
    "folha": "iscas_cinza",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "concorrencia",
+   "alturaRel": 0.75
   },
   "isca_cinza_08": {
    "id": "isca_cinza_08",
@@ -946,68 +884,83 @@
    "altura": 512,
    "pe": [
     202,
-    509
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "concorrencia",
    "folha": "iscas_cinza",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "concorrencia",
+   "alturaRel": 0.75
   },
   "isca_cores1_01": {
    "id": "isca_cores1_01",
    "caminho": "assets/iscas/isca_cores1_01.webp",
-   "largura": 267,
+   "largura": 266,
    "altura": 512,
    "pe": [
-    140,
-    510
+    139,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_1",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores1_02": {
    "id": "isca_cores1_02",
    "caminho": "assets/iscas/isca_cores1_02.webp",
-   "largura": 319,
+   "largura": 315,
    "altura": 512,
    "pe": [
-    174,
-    509
+    173,
+    511
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_1",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores1_03": {
    "id": "isca_cores1_03",
    "caminho": "assets/iscas/isca_cores1_03.webp",
-   "largura": 376,
+   "largura": 369,
    "altura": 512,
    "pe": [
-    181,
-    509
+    179,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_1",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores1_04": {
    "id": "isca_cores1_04",
    "caminho": "assets/iscas/isca_cores1_04.webp",
-   "largura": 260,
+   "largura": 258,
    "altura": 512,
    "pe": [
-    135,
-    508
+    134,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_1",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores1_05": {
    "id": "isca_cores1_05",
@@ -1015,97 +968,118 @@
    "largura": 370,
    "altura": 512,
    "pe": [
-    177,
-    510
+    178,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_1",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores1_06": {
    "id": "isca_cores1_06",
    "caminho": "assets/iscas/isca_cores1_06.webp",
-   "largura": 276,
+   "largura": 273,
    "altura": 512,
    "pe": [
-    139,
-    510
+    138,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_1",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores1_07": {
    "id": "isca_cores1_07",
    "caminho": "assets/iscas/isca_cores1_07.webp",
-   "largura": 358,
+   "largura": 356,
    "altura": 512,
    "pe": [
-    213,
-    507
+    211,
+    510
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_1",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores1_08": {
    "id": "isca_cores1_08",
    "caminho": "assets/iscas/isca_cores1_08.webp",
-   "largura": 308,
+   "largura": 307,
    "altura": 512,
    "pe": [
-    138,
-    510
+    137,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_1",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores2_01": {
    "id": "isca_cores2_01",
    "caminho": "assets/iscas/isca_cores2_01.webp",
-   "largura": 317,
+   "largura": 316,
    "altura": 512,
    "pe": [
-    141,
-    506
+    144,
+    510
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_2",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores2_02": {
    "id": "isca_cores2_02",
    "caminho": "assets/iscas/isca_cores2_02.webp",
-   "largura": 289,
+   "largura": 293,
    "altura": 512,
    "pe": [
-    144,
+    146,
     506
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_2",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores2_03": {
    "id": "isca_cores2_03",
    "caminho": "assets/iscas/isca_cores2_03.webp",
-   "largura": 372,
+   "largura": 367,
    "altura": 512,
    "pe": [
-    172,
-    506
+    170,
+    509
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_2",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores2_04": {
    "id": "isca_cores2_04",
@@ -1113,13 +1087,16 @@
    "largura": 334,
    "altura": 512,
    "pe": [
-    163,
-    505
+    164,
+    506
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_2",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores2_05": {
    "id": "isca_cores2_05",
@@ -1127,41 +1104,50 @@
    "largura": 360,
    "altura": 512,
    "pe": [
-    175,
-    506
+    178,
+    508
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_2",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores2_06": {
    "id": "isca_cores2_06",
    "caminho": "assets/iscas/isca_cores2_06.webp",
-   "largura": 249,
+   "largura": 246,
    "altura": 512,
    "pe": [
-    126,
-    506
+    123,
+    508
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_2",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores2_07": {
    "id": "isca_cores2_07",
    "caminho": "assets/iscas/isca_cores2_07.webp",
-   "largura": 335,
+   "largura": 330,
    "altura": 512,
    "pe": [
-    146,
-    507
+    143,
+    511
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_2",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_cores2_08": {
    "id": "isca_cores2_08",
@@ -1170,12 +1156,15 @@
    "altura": 512,
    "pe": [
     184,
-    506
+    508
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "colorido",
    "folha": "iscas_cores_2",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "colorido",
+   "alturaRel": 0.75
   },
   "isca_quase_01": {
    "id": "isca_quase_01",
@@ -1183,41 +1172,50 @@
    "largura": 322,
    "altura": 512,
    "pe": [
-    145,
-    511
+    149,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "quase",
    "folha": "iscas_quase",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "quase",
+   "alturaRel": 0.75
   },
   "isca_quase_02": {
    "id": "isca_quase_02",
    "caminho": "assets/iscas/isca_quase_02.webp",
-   "largura": 365,
+   "largura": 367,
    "altura": 512,
    "pe": [
     203,
-    507
+    510
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "quase",
    "folha": "iscas_quase",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "quase",
+   "alturaRel": 0.75
   },
   "isca_quase_03": {
    "id": "isca_quase_03",
    "caminho": "assets/iscas/isca_quase_03.webp",
-   "largura": 251,
+   "largura": 253,
    "altura": 512,
    "pe": [
-    125,
-    511
+    126,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "quase",
    "folha": "iscas_quase",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "quase",
+   "alturaRel": 0.75
   },
   "isca_quase_04": {
    "id": "isca_quase_04",
@@ -1225,13 +1223,16 @@
    "largura": 399,
    "altura": 512,
    "pe": [
-    201,
-    510
+    200,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "quase",
    "folha": "iscas_quase",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "quase",
+   "alturaRel": 0.75
   },
   "isca_quase_05": {
    "id": "isca_quase_05",
@@ -1239,41 +1240,50 @@
    "largura": 279,
    "altura": 512,
    "pe": [
-    125,
-    510
+    126,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "quase",
    "folha": "iscas_quase",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "quase",
+   "alturaRel": 0.75
   },
   "isca_quase_06": {
    "id": "isca_quase_06",
    "caminho": "assets/iscas/isca_quase_06.webp",
-   "largura": 318,
+   "largura": 317,
    "altura": 512,
    "pe": [
     193,
-    506
+    509
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "quase",
    "folha": "iscas_quase",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "quase",
+   "alturaRel": 0.75
   },
   "isca_quase_07": {
    "id": "isca_quase_07",
    "caminho": "assets/iscas/isca_quase_07.webp",
-   "largura": 248,
+   "largura": 251,
    "altura": 512,
    "pe": [
-    124,
-    511
+    125,
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "quase",
    "folha": "iscas_quase",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "quase",
+   "alturaRel": 0.75
   },
   "isca_quase_08": {
    "id": "isca_quase_08",
@@ -1282,18 +1292,22 @@
    "altura": 512,
    "pe": [
     130,
-    510
+    512
    ],
+   "categoria": "impostor",
    "grupo": "isca",
    "tipo": "quase",
    "folha": "iscas_quase",
-   "metodo": "alfa"
+   "metodo": "alfa",
+   "tipoImpostor": "quase",
+   "alturaRel": 0.75
   },
   "jingle_derrota": {
    "id": "jingle_derrota",
    "caminho": "assets/audio/jingle_derrota.mp3",
    "duracao": 4.0,
    "tamanhoKB": 64,
+   "categoria": "audio",
    "grupo": "audio",
    "tipo": "jingle"
   },
@@ -1302,33 +1316,23 @@
    "caminho": "assets/audio/jingle_vitoria.mp3",
    "duracao": 4.0,
    "tamanhoKB": 64,
+   "categoria": "audio",
    "grupo": "audio",
    "tipo": "jingle"
   },
-  "junina_fundo": {
-   "id": "junina_fundo",
-   "caminho": "assets/cenarios/junina_fundo.webp",
-   "largura": 3637,
-   "altura": 2048,
-   "original": [
-    1671,
-    941
-   ],
-   "grupo": "fundo",
-   "tema": "junina"
-  },
-  "junina_fundo_mini": {
-   "id": "junina_fundo_mini",
-   "caminho": "assets/cenarios/junina_fundo_mini.webp",
+  "junina_bloqueado_mini": {
+   "id": "junina_bloqueado_mini",
+   "caminho": "assets/cenarios/junina_bloqueado_mini.webp",
    "largura": 640,
    "altura": 360,
-   "grupo": "fundo_mini",
-   "tema": "junina"
+   "categoria": "fundo_bloqueado",
+   "grupo": "fundo_bloqueado",
+   "mapa": "junina"
   },
   "logo": {
    "id": "logo",
    "caminho": "assets/ui/logo.webp",
-   "largura": 1475,
+   "largura": 1479,
    "altura": 600,
    "grupo": "ui",
    "metodo": "alfa"
@@ -1338,6 +1342,7 @@
    "caminho": "assets/audio/musica_cidade_praia.mp3",
    "duracao": 125.0,
    "tamanhoKB": 2114,
+   "categoria": "audio",
    "grupo": "audio",
    "tipo": "musica"
   },
@@ -1346,22 +1351,7 @@
    "caminho": "assets/audio/musica_escritorio.mp3",
    "duracao": 125.0,
    "tamanhoKB": 2076,
-   "grupo": "audio",
-   "tipo": "musica"
-  },
-  "musica_estadio": {
-   "id": "musica_estadio",
-   "caminho": "assets/audio/musica_estadio.mp3",
-   "duracao": 125.0,
-   "tamanhoKB": 2263,
-   "grupo": "audio",
-   "tipo": "musica"
-  },
-  "musica_junina": {
-   "id": "musica_junina",
-   "caminho": "assets/audio/musica_junina.mp3",
-   "duracao": 125.0,
-   "tamanhoKB": 2042,
+   "categoria": "audio",
    "grupo": "audio",
    "tipo": "musica"
   },
@@ -1370,14 +1360,7 @@
    "caminho": "assets/audio/musica_menu.mp3",
    "duracao": 159.96,
    "tamanhoKB": 2686,
-   "grupo": "audio",
-   "tipo": "musica"
-  },
-  "musica_rodoviaria": {
-   "id": "musica_rodoviaria",
-   "caminho": "assets/audio/musica_rodoviaria.mp3",
-   "duracao": 125.0,
-   "tamanhoKB": 2118,
+   "categoria": "audio",
    "grupo": "audio",
    "tipo": "musica"
   },
@@ -1386,6 +1369,7 @@
    "caminho": "assets/audio/musica_tempo_acabando.mp3",
    "duracao": 40.0,
    "tamanhoKB": 785,
+   "categoria": "audio",
    "grupo": "audio",
    "tipo": "musica"
   },
@@ -1396,874 +1380,1221 @@
    "altura": 630,
    "grupo": "ui"
   },
-  "pessoa_cidade1_01": {
-   "id": "pessoa_cidade1_01",
-   "caminho": "assets/multidao/pessoa_cidade1_01.webp",
-   "largura": 248,
+  "pessoa_cidade_a_01": {
+   "id": "pessoa_cidade_a_01",
+   "caminho": "assets/multidao/pessoa_cidade_a_01.webp",
+   "largura": 228,
    "altura": 512,
    "pe": [
-    130,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_1",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade1_02": {
-   "id": "pessoa_cidade1_02",
-   "caminho": "assets/multidao/pessoa_cidade1_02.webp",
-   "largura": 317,
-   "altura": 512,
-   "pe": [
-    225,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_1",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade1_03": {
-   "id": "pessoa_cidade1_03",
-   "caminho": "assets/multidao/pessoa_cidade1_03.webp",
-   "largura": 309,
-   "altura": 512,
-   "pe": [
-    169,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_1",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade1_04": {
-   "id": "pessoa_cidade1_04",
-   "caminho": "assets/multidao/pessoa_cidade1_04.webp",
-   "largura": 407,
-   "altura": 512,
-   "pe": [
-    164,
-    506
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_1",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade1_05": {
-   "id": "pessoa_cidade1_05",
-   "caminho": "assets/multidao/pessoa_cidade1_05.webp",
-   "largura": 303,
-   "altura": 512,
-   "pe": [
-    172,
+    108,
     512
    ],
-   "cortadoEmbaixo": true,
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_1",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_cidade1_06": {
-   "id": "pessoa_cidade1_06",
-   "caminho": "assets/multidao/pessoa_cidade1_06.webp",
-   "largura": 386,
-   "altura": 512,
-   "pe": [
-    196,
-    512
-   ],
-   "cortadoEmbaixo": true,
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_1",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade1_07": {
-   "id": "pessoa_cidade1_07",
-   "caminho": "assets/multidao/pessoa_cidade1_07.webp",
-   "largura": 316,
-   "altura": 512,
-   "pe": [
-    137,
-    512
-   ],
-   "cortadoEmbaixo": true,
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_1",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade1_08": {
-   "id": "pessoa_cidade1_08",
-   "caminho": "assets/multidao/pessoa_cidade1_08.webp",
-   "largura": 369,
-   "altura": 512,
-   "pe": [
-    149,
-    512
-   ],
-   "cortadoEmbaixo": true,
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_1",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade2_01": {
-   "id": "pessoa_cidade2_01",
-   "caminho": "assets/multidao/pessoa_cidade2_01.webp",
-   "largura": 452,
-   "altura": 512,
-   "pe": [
-    210,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_2",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade2_02": {
-   "id": "pessoa_cidade2_02",
-   "caminho": "assets/multidao/pessoa_cidade2_02.webp",
-   "largura": 322,
-   "altura": 512,
-   "pe": [
-    151,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_2",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade2_03": {
-   "id": "pessoa_cidade2_03",
-   "caminho": "assets/multidao/pessoa_cidade2_03.webp",
-   "largura": 264,
-   "altura": 512,
-   "pe": [
-    133,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_2",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade2_04": {
-   "id": "pessoa_cidade2_04",
-   "caminho": "assets/multidao/pessoa_cidade2_04.webp",
-   "largura": 462,
-   "altura": 512,
-   "pe": [
-    234,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_2",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade2_05": {
-   "id": "pessoa_cidade2_05",
-   "caminho": "assets/multidao/pessoa_cidade2_05.webp",
-   "largura": 422,
-   "altura": 512,
-   "pe": [
-    218,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_2",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade2_06": {
-   "id": "pessoa_cidade2_06",
-   "caminho": "assets/multidao/pessoa_cidade2_06.webp",
-   "largura": 238,
-   "altura": 512,
-   "pe": [
-    126,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_2",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade2_07": {
-   "id": "pessoa_cidade2_07",
-   "caminho": "assets/multidao/pessoa_cidade2_07.webp",
-   "largura": 252,
-   "altura": 512,
-   "pe": [
-    120,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_2",
-   "metodo": "alfa"
-  },
-  "pessoa_cidade2_08": {
-   "id": "pessoa_cidade2_08",
-   "caminho": "assets/multidao/pessoa_cidade2_08.webp",
-   "largura": 480,
-   "altura": 512,
-   "pe": [
-    298,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "cidade",
-   "folha": "pessoas_cidade_2",
-   "metodo": "alfa"
-  },
-  "pessoa_escritorio_01": {
-   "id": "pessoa_escritorio_01",
-   "caminho": "assets/multidao/pessoa_escritorio_01.webp",
-   "largura": 430,
-   "altura": 512,
-   "pe": [
-    235,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "escritorio",
-   "folha": "pessoas_escritorio",
-   "metodo": "alfa"
-  },
-  "pessoa_escritorio_02": {
-   "id": "pessoa_escritorio_02",
-   "caminho": "assets/multidao/pessoa_escritorio_02.webp",
-   "largura": 479,
-   "altura": 512,
-   "pe": [
-    232,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "escritorio",
-   "folha": "pessoas_escritorio",
-   "metodo": "alfa"
-  },
-  "pessoa_escritorio_03": {
-   "id": "pessoa_escritorio_03",
-   "caminho": "assets/multidao/pessoa_escritorio_03.webp",
-   "largura": 373,
-   "altura": 512,
-   "pe": [
-    175,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "escritorio",
-   "folha": "pessoas_escritorio",
-   "metodo": "alfa"
-  },
-  "pessoa_escritorio_04": {
-   "id": "pessoa_escritorio_04",
-   "caminho": "assets/multidao/pessoa_escritorio_04.webp",
-   "largura": 383,
-   "altura": 512,
-   "pe": [
-    200,
-    511
-   ],
-   "cortadoEmbaixo": true,
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "escritorio",
-   "folha": "pessoas_escritorio",
-   "metodo": "alfa"
-  },
-  "pessoa_escritorio_05": {
-   "id": "pessoa_escritorio_05",
-   "caminho": "assets/multidao/pessoa_escritorio_05.webp",
-   "largura": 309,
-   "altura": 512,
-   "pe": [
-    146,
-    509
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "escritorio",
-   "folha": "pessoas_escritorio",
-   "metodo": "alfa"
-  },
-  "pessoa_escritorio_06": {
-   "id": "pessoa_escritorio_06",
-   "caminho": "assets/multidao/pessoa_escritorio_06.webp",
-   "largura": 399,
-   "altura": 512,
-   "pe": [
-    271,
-    510
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "escritorio",
-   "folha": "pessoas_escritorio",
-   "metodo": "alfa"
-  },
-  "pessoa_escritorio_07": {
-   "id": "pessoa_escritorio_07",
-   "caminho": "assets/multidao/pessoa_escritorio_07.webp",
+  "pessoa_cidade_a_02": {
+   "id": "pessoa_cidade_a_02",
+   "caminho": "assets/multidao/pessoa_cidade_a_02.webp",
    "largura": 285,
    "altura": 512,
    "pe": [
-    142,
+    156,
     512
    ],
-   "cortadoEmbaixo": true,
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "escritorio",
-   "folha": "pessoas_escritorio",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_escritorio_08": {
-   "id": "pessoa_escritorio_08",
-   "caminho": "assets/multidao/pessoa_escritorio_08.webp",
-   "largura": 363,
-   "altura": 512,
-   "pe": [
-    172,
-    512
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "escritorio",
-   "folha": "pessoas_escritorio",
-   "metodo": "alfa"
-  },
-  "pessoa_estadio_01": {
-   "id": "pessoa_estadio_01",
-   "caminho": "assets/multidao/pessoa_estadio_01.webp",
-   "largura": 438,
-   "altura": 512,
-   "pe": [
-    233,
-    511
-   ],
-   "cortadoEmbaixo": true,
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "estadio",
-   "folha": "pessoas_estadio",
-   "metodo": "alfa"
-  },
-  "pessoa_estadio_02": {
-   "id": "pessoa_estadio_02",
-   "caminho": "assets/multidao/pessoa_estadio_02.webp",
-   "largura": 470,
-   "altura": 512,
-   "pe": [
-    243,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "estadio",
-   "folha": "pessoas_estadio",
-   "metodo": "alfa"
-  },
-  "pessoa_estadio_03": {
-   "id": "pessoa_estadio_03",
-   "caminho": "assets/multidao/pessoa_estadio_03.webp",
-   "largura": 477,
-   "altura": 512,
-   "pe": [
-    173,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "estadio",
-   "folha": "pessoas_estadio",
-   "metodo": "alfa"
-  },
-  "pessoa_estadio_04": {
-   "id": "pessoa_estadio_04",
-   "caminho": "assets/multidao/pessoa_estadio_04.webp",
-   "largura": 373,
-   "altura": 512,
-   "pe": [
-    180,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "estadio",
-   "folha": "pessoas_estadio",
-   "metodo": "alfa"
-  },
-  "pessoa_estadio_05": {
-   "id": "pessoa_estadio_05",
-   "caminho": "assets/multidao/pessoa_estadio_05.webp",
-   "largura": 400,
-   "altura": 512,
-   "pe": [
-    187,
-    511
-   ],
-   "cortadoEmbaixo": true,
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "estadio",
-   "folha": "pessoas_estadio",
-   "metodo": "alfa"
-  },
-  "pessoa_estadio_06": {
-   "id": "pessoa_estadio_06",
-   "caminho": "assets/multidao/pessoa_estadio_06.webp",
-   "largura": 402,
-   "altura": 512,
-   "pe": [
-    211,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "estadio",
-   "folha": "pessoas_estadio",
-   "metodo": "alfa"
-  },
-  "pessoa_estadio_07": {
-   "id": "pessoa_estadio_07",
-   "caminho": "assets/multidao/pessoa_estadio_07.webp",
-   "largura": 460,
-   "altura": 512,
-   "pe": [
-    253,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "estadio",
-   "folha": "pessoas_estadio",
-   "metodo": "alfa"
-  },
-  "pessoa_estadio_08": {
-   "id": "pessoa_estadio_08",
-   "caminho": "assets/multidao/pessoa_estadio_08.webp",
-   "largura": 355,
-   "altura": 512,
-   "pe": [
-    184,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "estadio",
-   "folha": "pessoas_estadio",
-   "metodo": "alfa"
-  },
-  "pessoa_junina_01": {
-   "id": "pessoa_junina_01",
-   "caminho": "assets/multidao/pessoa_junina_01.webp",
-   "largura": 281,
-   "altura": 512,
-   "pe": [
-    131,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "junina",
-   "folha": "pessoas_junina",
-   "metodo": "alfa"
-  },
-  "pessoa_junina_02": {
-   "id": "pessoa_junina_02",
-   "caminho": "assets/multidao/pessoa_junina_02.webp",
-   "largura": 378,
-   "altura": 512,
-   "pe": [
-    189,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "junina",
-   "folha": "pessoas_junina",
-   "metodo": "alfa"
-  },
-  "pessoa_junina_03": {
-   "id": "pessoa_junina_03",
-   "caminho": "assets/multidao/pessoa_junina_03.webp",
-   "largura": 292,
-   "altura": 512,
-   "pe": [
-    159,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "junina",
-   "folha": "pessoas_junina",
-   "metodo": "alfa"
-  },
-  "pessoa_junina_04": {
-   "id": "pessoa_junina_04",
-   "caminho": "assets/multidao/pessoa_junina_04.webp",
-   "largura": 376,
-   "altura": 512,
-   "pe": [
-    227,
-    506
-   ],
-   "cortadoEmbaixo": true,
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "junina",
-   "folha": "pessoas_junina",
-   "metodo": "alfa"
-  },
-  "pessoa_junina_05": {
-   "id": "pessoa_junina_05",
-   "caminho": "assets/multidao/pessoa_junina_05.webp",
-   "largura": 298,
-   "altura": 512,
-   "pe": [
-    121,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "junina",
-   "folha": "pessoas_junina",
-   "metodo": "alfa"
-  },
-  "pessoa_junina_06": {
-   "id": "pessoa_junina_06",
-   "caminho": "assets/multidao/pessoa_junina_06.webp",
-   "largura": 484,
-   "altura": 512,
-   "pe": [
-    224,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "junina",
-   "folha": "pessoas_junina",
-   "metodo": "alfa"
-  },
-  "pessoa_junina_07": {
-   "id": "pessoa_junina_07",
-   "caminho": "assets/multidao/pessoa_junina_07.webp",
-   "largura": 325,
-   "altura": 512,
-   "pe": [
-    150,
-    511
-   ],
-   "grupo": "pessoa",
-   "tipo": "pessoa",
-   "tema": "junina",
-   "folha": "pessoas_junina",
-   "metodo": "alfa"
-  },
-  "pessoa_junina_08": {
-   "id": "pessoa_junina_08",
-   "caminho": "assets/multidao/pessoa_junina_08.webp",
-   "largura": 249,
+  "pessoa_cidade_a_03": {
+   "id": "pessoa_cidade_a_03",
+   "caminho": "assets/multidao/pessoa_cidade_a_03.webp",
+   "largura": 276,
    "altura": 512,
    "pe": [
     115,
     512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "junina",
-   "folha": "pessoas_junina",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_praia_01": {
-   "id": "pessoa_praia_01",
-   "caminho": "assets/multidao/pessoa_praia_01.webp",
-   "largura": 333,
+  "pessoa_cidade_a_04": {
+   "id": "pessoa_cidade_a_04",
+   "caminho": "assets/multidao/pessoa_cidade_a_04.webp",
+   "largura": 279,
+   "altura": 512,
+   "pe": [
+    145,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_a_05": {
+   "id": "pessoa_cidade_a_05",
+   "caminho": "assets/multidao/pessoa_cidade_a_05.webp",
+   "largura": 238,
+   "altura": 512,
+   "pe": [
+    136,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_a_06": {
+   "id": "pessoa_cidade_a_06",
+   "caminho": "assets/multidao/pessoa_cidade_a_06.webp",
+   "largura": 374,
    "altura": 512,
    "pe": [
     194,
     512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "praia",
-   "folha": "pessoas_praia",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_praia_02": {
-   "id": "pessoa_praia_02",
-   "caminho": "assets/multidao/pessoa_praia_02.webp",
-   "largura": 312,
+  "pessoa_cidade_a_07": {
+   "id": "pessoa_cidade_a_07",
+   "caminho": "assets/multidao/pessoa_cidade_a_07.webp",
+   "largura": 197,
    "altura": 512,
    "pe": [
-    148,
+    114,
     512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "praia",
-   "folha": "pessoas_praia",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_praia_03": {
-   "id": "pessoa_praia_03",
-   "caminho": "assets/multidao/pessoa_praia_03.webp",
-   "largura": 400,
+  "pessoa_cidade_a_08": {
+   "id": "pessoa_cidade_a_08",
+   "caminho": "assets/multidao/pessoa_cidade_a_08.webp",
+   "largura": 211,
    "altura": 512,
    "pe": [
-    210,
-    507
+    112,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "praia",
-   "folha": "pessoas_praia",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_praia_04": {
-   "id": "pessoa_praia_04",
-   "caminho": "assets/multidao/pessoa_praia_04.webp",
-   "largura": 329,
+  "pessoa_cidade_b_01": {
+   "id": "pessoa_cidade_b_01",
+   "caminho": "assets/multidao/pessoa_cidade_b_01.webp",
+   "largura": 430,
    "altura": 512,
    "pe": [
-    133,
-    508
+    242,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "praia",
-   "folha": "pessoas_praia",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_praia_05": {
-   "id": "pessoa_praia_05",
-   "caminho": "assets/multidao/pessoa_praia_05.webp",
-   "largura": 458,
+  "pessoa_cidade_b_02": {
+   "id": "pessoa_cidade_b_02",
+   "caminho": "assets/multidao/pessoa_cidade_b_02.webp",
+   "largura": 296,
    "altura": 512,
    "pe": [
-    228,
-    511
+    151,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "praia",
-   "folha": "pessoas_praia",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_praia_06": {
-   "id": "pessoa_praia_06",
-   "caminho": "assets/multidao/pessoa_praia_06.webp",
+  "pessoa_cidade_b_03": {
+   "id": "pessoa_cidade_b_03",
+   "caminho": "assets/multidao/pessoa_cidade_b_03.webp",
+   "largura": 255,
+   "altura": 512,
+   "pe": [
+    131,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_b_04": {
+   "id": "pessoa_cidade_b_04",
+   "caminho": "assets/multidao/pessoa_cidade_b_04.webp",
+   "largura": 372,
+   "altura": 512,
+   "pe": [
+    190,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_b_05": {
+   "id": "pessoa_cidade_b_05",
+   "caminho": "assets/multidao/pessoa_cidade_b_05.webp",
+   "largura": 285,
+   "altura": 512,
+   "pe": [
+    196,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_b_06": {
+   "id": "pessoa_cidade_b_06",
+   "caminho": "assets/multidao/pessoa_cidade_b_06.webp",
+   "largura": 292,
+   "altura": 512,
+   "pe": [
+    190,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_b",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_b_07": {
+   "id": "pessoa_cidade_b_07",
+   "caminho": "assets/multidao/pessoa_cidade_b_07.webp",
+   "largura": 268,
+   "altura": 512,
+   "pe": [
+    118,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_b_08": {
+   "id": "pessoa_cidade_b_08",
+   "caminho": "assets/multidao/pessoa_cidade_b_08.webp",
+   "largura": 271,
+   "altura": 512,
+   "pe": [
+    139,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_c_01": {
+   "id": "pessoa_cidade_c_01",
+   "caminho": "assets/multidao/pessoa_cidade_c_01.webp",
+   "largura": 310,
+   "altura": 512,
+   "pe": [
+    156,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_c",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_c_02": {
+   "id": "pessoa_cidade_c_02",
+   "caminho": "assets/multidao/pessoa_cidade_c_02.webp",
+   "largura": 377,
+   "altura": 512,
+   "pe": [
+    299,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_c_03": {
+   "id": "pessoa_cidade_c_03",
+   "caminho": "assets/multidao/pessoa_cidade_c_03.webp",
    "largura": 303,
    "altura": 512,
    "pe": [
-    167,
-    507
+    139,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "praia",
-   "folha": "pessoas_praia",
-   "metodo": "alfa"
+   "folha": "pessoas_cidade_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
   },
-  "pessoa_praia_07": {
-   "id": "pessoa_praia_07",
-   "caminho": "assets/multidao/pessoa_praia_07.webp",
-   "largura": 411,
+  "pessoa_cidade_c_04": {
+   "id": "pessoa_cidade_c_04",
+   "caminho": "assets/multidao/pessoa_cidade_c_04.webp",
+   "largura": 309,
    "altura": 512,
    "pe": [
-    289,
+    186,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_c_05": {
+   "id": "pessoa_cidade_c_05",
+   "caminho": "assets/multidao/pessoa_cidade_c_05.webp",
+   "largura": 295,
+   "altura": 512,
+   "pe": [
+    139,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_c_06": {
+   "id": "pessoa_cidade_c_06",
+   "caminho": "assets/multidao/pessoa_cidade_c_06.webp",
+   "largura": 402,
+   "altura": 512,
+   "pe": [
+    184,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_c_07": {
+   "id": "pessoa_cidade_c_07",
+   "caminho": "assets/multidao/pessoa_cidade_c_07.webp",
+   "largura": 380,
+   "altura": 512,
+   "pe": [
+    121,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_cidade_c_08": {
+   "id": "pessoa_cidade_c_08",
+   "caminho": "assets/multidao/pessoa_cidade_c_08.webp",
+   "largura": 257,
+   "altura": 512,
+   "pe": [
+    126,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_cidade_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "cidade",
+   "tema": "cidade"
+  },
+  "pessoa_escritorio_a_01": {
+   "id": "pessoa_escritorio_a_01",
+   "caminho": "assets/multidao/pessoa_escritorio_a_01.webp",
+   "largura": 207,
+   "altura": 512,
+   "pe": [
+    66,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_a_02": {
+   "id": "pessoa_escritorio_a_02",
+   "caminho": "assets/multidao/pessoa_escritorio_a_02.webp",
+   "largura": 211,
+   "altura": 512,
+   "pe": [
+    106,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_a_03": {
+   "id": "pessoa_escritorio_a_03",
+   "caminho": "assets/multidao/pessoa_escritorio_a_03.webp",
+   "largura": 180,
+   "altura": 512,
+   "pe": [
+    76,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_a_04": {
+   "id": "pessoa_escritorio_a_04",
+   "caminho": "assets/multidao/pessoa_escritorio_a_04.webp",
+   "largura": 230,
+   "altura": 512,
+   "pe": [
+    88,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_a_05": {
+   "id": "pessoa_escritorio_a_05",
+   "caminho": "assets/multidao/pessoa_escritorio_a_05.webp",
+   "largura": 204,
+   "altura": 512,
+   "pe": [
+    89,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_a_06": {
+   "id": "pessoa_escritorio_a_06",
+   "caminho": "assets/multidao/pessoa_escritorio_a_06.webp",
+   "largura": 197,
+   "altura": 512,
+   "pe": [
+    81,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_a_07": {
+   "id": "pessoa_escritorio_a_07",
+   "caminho": "assets/multidao/pessoa_escritorio_a_07.webp",
+   "largura": 213,
+   "altura": 512,
+   "pe": [
+    90,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_a_08": {
+   "id": "pessoa_escritorio_a_08",
+   "caminho": "assets/multidao/pessoa_escritorio_a_08.webp",
+   "largura": 221,
+   "altura": 512,
+   "pe": [
+    106,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_b_01": {
+   "id": "pessoa_escritorio_b_01",
+   "caminho": "assets/multidao/pessoa_escritorio_b_01.webp",
+   "largura": 237,
+   "altura": 512,
+   "pe": [
+    132,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_b_02": {
+   "id": "pessoa_escritorio_b_02",
+   "caminho": "assets/multidao/pessoa_escritorio_b_02.webp",
+   "largura": 243,
+   "altura": 512,
+   "pe": [
+    122,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_b_03": {
+   "id": "pessoa_escritorio_b_03",
+   "caminho": "assets/multidao/pessoa_escritorio_b_03.webp",
+   "largura": 281,
+   "altura": 512,
+   "pe": [
+    202,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_b_04": {
+   "id": "pessoa_escritorio_b_04",
+   "caminho": "assets/multidao/pessoa_escritorio_b_04.webp",
+   "largura": 275,
+   "altura": 512,
+   "pe": [
+    155,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_b_05": {
+   "id": "pessoa_escritorio_b_05",
+   "caminho": "assets/multidao/pessoa_escritorio_b_05.webp",
+   "largura": 282,
+   "altura": 512,
+   "pe": [
+    215,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_b_06": {
+   "id": "pessoa_escritorio_b_06",
+   "caminho": "assets/multidao/pessoa_escritorio_b_06.webp",
+   "largura": 277,
+   "altura": 512,
+   "pe": [
+    138,
     511
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "praia",
-   "folha": "pessoas_praia",
-   "metodo": "alfa"
+   "folha": "pessoas_escritorio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
   },
-  "pessoa_praia_08": {
-   "id": "pessoa_praia_08",
-   "caminho": "assets/multidao/pessoa_praia_08.webp",
-   "largura": 304,
+  "pessoa_escritorio_b_07": {
+   "id": "pessoa_escritorio_b_07",
+   "caminho": "assets/multidao/pessoa_escritorio_b_07.webp",
+   "largura": 252,
    "altura": 512,
    "pe": [
-    177,
-    510
+    127,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "praia",
-   "folha": "pessoas_praia",
-   "metodo": "alfa"
+   "folha": "pessoas_escritorio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
   },
-  "pessoa_rodoviaria_01": {
-   "id": "pessoa_rodoviaria_01",
-   "caminho": "assets/multidao/pessoa_rodoviaria_01.webp",
-   "largura": 401,
+  "pessoa_escritorio_b_08": {
+   "id": "pessoa_escritorio_b_08",
+   "caminho": "assets/multidao/pessoa_escritorio_b_08.webp",
+   "largura": 284,
    "altura": 512,
    "pe": [
-    188,
-    511
+    140,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "rodoviaria",
-   "folha": "pessoas_rodoviaria",
-   "metodo": "alfa"
+   "folha": "pessoas_escritorio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
   },
-  "pessoa_rodoviaria_02": {
-   "id": "pessoa_rodoviaria_02",
-   "caminho": "assets/multidao/pessoa_rodoviaria_02.webp",
-   "largura": 315,
+  "pessoa_escritorio_c_01": {
+   "id": "pessoa_escritorio_c_01",
+   "caminho": "assets/multidao/pessoa_escritorio_c_01.webp",
+   "largura": 282,
    "altura": 512,
    "pe": [
-    171,
-    510
+    113,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "rodoviaria",
-   "folha": "pessoas_rodoviaria",
-   "metodo": "alfa"
+   "folha": "pessoas_escritorio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
   },
-  "pessoa_rodoviaria_03": {
-   "id": "pessoa_rodoviaria_03",
-   "caminho": "assets/multidao/pessoa_rodoviaria_03.webp",
-   "largura": 435,
+  "pessoa_escritorio_c_02": {
+   "id": "pessoa_escritorio_c_02",
+   "caminho": "assets/multidao/pessoa_escritorio_c_02.webp",
+   "largura": 220,
    "altura": 512,
    "pe": [
-    220,
-    510
+    73,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "rodoviaria",
-   "folha": "pessoas_rodoviaria",
-   "metodo": "alfa"
+   "folha": "pessoas_escritorio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
   },
-  "pessoa_rodoviaria_04": {
-   "id": "pessoa_rodoviaria_04",
-   "caminho": "assets/multidao/pessoa_rodoviaria_04.webp",
-   "largura": 317,
+  "pessoa_escritorio_c_03": {
+   "id": "pessoa_escritorio_c_03",
+   "caminho": "assets/multidao/pessoa_escritorio_c_03.webp",
+   "largura": 283,
+   "altura": 512,
+   "pe": [
+    104,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_c_04": {
+   "id": "pessoa_escritorio_c_04",
+   "caminho": "assets/multidao/pessoa_escritorio_c_04.webp",
+   "largura": 209,
+   "altura": 512,
+   "pe": [
+    114,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_c_05": {
+   "id": "pessoa_escritorio_c_05",
+   "caminho": "assets/multidao/pessoa_escritorio_c_05.webp",
+   "largura": 341,
+   "altura": 512,
+   "pe": [
+    118,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_c_06": {
+   "id": "pessoa_escritorio_c_06",
+   "caminho": "assets/multidao/pessoa_escritorio_c_06.webp",
+   "largura": 267,
+   "altura": 512,
+   "pe": [
+    149,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_c_07": {
+   "id": "pessoa_escritorio_c_07",
+   "caminho": "assets/multidao/pessoa_escritorio_c_07.webp",
+   "largura": 237,
+   "altura": 512,
+   "pe": [
+    118,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_escritorio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
+  },
+  "pessoa_escritorio_c_08": {
+   "id": "pessoa_escritorio_c_08",
+   "caminho": "assets/multidao/pessoa_escritorio_c_08.webp",
+   "largura": 241,
    "altura": 512,
    "pe": [
     117,
     512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "rodoviaria",
-   "folha": "pessoas_rodoviaria",
-   "metodo": "alfa"
+   "folha": "pessoas_escritorio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "escritorio",
+   "tema": "escritorio"
   },
-  "pessoa_rodoviaria_05": {
-   "id": "pessoa_rodoviaria_05",
-   "caminho": "assets/multidao/pessoa_rodoviaria_05.webp",
-   "largura": 303,
+  "pessoa_praia_a_01": {
+   "id": "pessoa_praia_a_01",
+   "caminho": "assets/multidao/pessoa_praia_a_01.webp",
+   "largura": 257,
    "altura": 512,
    "pe": [
-    147,
-    511
+    129,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "rodoviaria",
-   "folha": "pessoas_rodoviaria",
-   "metodo": "alfa"
+   "folha": "pessoas_praia_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
   },
-  "pessoa_rodoviaria_06": {
-   "id": "pessoa_rodoviaria_06",
-   "caminho": "assets/multidao/pessoa_rodoviaria_06.webp",
-   "largura": 464,
+  "pessoa_praia_a_02": {
+   "id": "pessoa_praia_a_02",
+   "caminho": "assets/multidao/pessoa_praia_a_02.webp",
+   "largura": 270,
    "altura": 512,
    "pe": [
-    221,
-    511
+    136,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "rodoviaria",
-   "folha": "pessoas_rodoviaria",
-   "metodo": "alfa"
+   "folha": "pessoas_praia_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
   },
-  "pessoa_rodoviaria_07": {
-   "id": "pessoa_rodoviaria_07",
-   "caminho": "assets/multidao/pessoa_rodoviaria_07.webp",
-   "largura": 394,
+  "pessoa_praia_a_03": {
+   "id": "pessoa_praia_a_03",
+   "caminho": "assets/multidao/pessoa_praia_a_03.webp",
+   "largura": 297,
+   "altura": 512,
+   "pe": [
+    144,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_a",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_a_04": {
+   "id": "pessoa_praia_a_04",
+   "caminho": "assets/multidao/pessoa_praia_a_04.webp",
+   "largura": 228,
+   "altura": 512,
+   "pe": [
+    122,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_a_05": {
+   "id": "pessoa_praia_a_05",
+   "caminho": "assets/multidao/pessoa_praia_a_05.webp",
+   "largura": 207,
+   "altura": 512,
+   "pe": [
+    106,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_a_06": {
+   "id": "pessoa_praia_a_06",
+   "caminho": "assets/multidao/pessoa_praia_a_06.webp",
+   "largura": 235,
+   "altura": 512,
+   "pe": [
+    122,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_a_07": {
+   "id": "pessoa_praia_a_07",
+   "caminho": "assets/multidao/pessoa_praia_a_07.webp",
+   "largura": 270,
+   "altura": 512,
+   "pe": [
+    154,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_a_08": {
+   "id": "pessoa_praia_a_08",
+   "caminho": "assets/multidao/pessoa_praia_a_08.webp",
+   "largura": 307,
    "altura": 512,
    "pe": [
     161,
-    511
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "rodoviaria",
-   "folha": "pessoas_rodoviaria",
-   "metodo": "alfa"
+   "folha": "pessoas_praia_a",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "praia",
+   "tema": "praia"
   },
-  "pessoa_rodoviaria_08": {
-   "id": "pessoa_rodoviaria_08",
-   "caminho": "assets/multidao/pessoa_rodoviaria_08.webp",
-   "largura": 355,
+  "pessoa_praia_b_01": {
+   "id": "pessoa_praia_b_01",
+   "caminho": "assets/multidao/pessoa_praia_b_01.webp",
+   "largura": 336,
    "altura": 512,
    "pe": [
-    111,
-    511
+    174,
+    512
    ],
+   "categoria": "pessoa",
    "grupo": "pessoa",
    "tipo": "pessoa",
-   "tema": "rodoviaria",
-   "folha": "pessoas_rodoviaria",
-   "metodo": "alfa"
+   "folha": "pessoas_praia_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
   },
-  "praca_fundo": {
-   "id": "praca_fundo",
-   "caminho": "assets/cenarios/praca_fundo.webp",
-   "largura": 3637,
-   "altura": 2048,
-   "original": [
-    1671,
-    941
+  "pessoa_praia_b_02": {
+   "id": "pessoa_praia_b_02",
+   "caminho": "assets/multidao/pessoa_praia_b_02.webp",
+   "largura": 344,
+   "altura": 512,
+   "pe": [
+    189,
+    512
    ],
-   "grupo": "fundo",
-   "tema": "praca"
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
   },
-  "praca_fundo_mini": {
-   "id": "praca_fundo_mini",
-   "caminho": "assets/cenarios/praca_fundo_mini.webp",
-   "largura": 640,
-   "altura": 360,
-   "grupo": "fundo_mini",
-   "tema": "praca"
+  "pessoa_praia_b_03": {
+   "id": "pessoa_praia_b_03",
+   "caminho": "assets/multidao/pessoa_praia_b_03.webp",
+   "largura": 403,
+   "altura": 512,
+   "pe": [
+    203,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_b_04": {
+   "id": "pessoa_praia_b_04",
+   "caminho": "assets/multidao/pessoa_praia_b_04.webp",
+   "largura": 308,
+   "altura": 512,
+   "pe": [
+    224,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_b_05": {
+   "id": "pessoa_praia_b_05",
+   "caminho": "assets/multidao/pessoa_praia_b_05.webp",
+   "largura": 327,
+   "altura": 512,
+   "pe": [
+    182,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_b_06": {
+   "id": "pessoa_praia_b_06",
+   "caminho": "assets/multidao/pessoa_praia_b_06.webp",
+   "largura": 334,
+   "altura": 512,
+   "pe": [
+    261,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_b",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_b_07": {
+   "id": "pessoa_praia_b_07",
+   "caminho": "assets/multidao/pessoa_praia_b_07.webp",
+   "largura": 299,
+   "altura": 512,
+   "pe": [
+    150,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
+  },
+  "pessoa_praia_b_08": {
+   "id": "pessoa_praia_b_08",
+   "caminho": "assets/multidao/pessoa_praia_b_08.webp",
+   "largura": 319,
+   "altura": 512,
+   "pe": [
+    176,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_praia_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "praia",
+   "tema": "praia"
   },
   "praia_fundo": {
    "id": "praia_fundo",
@@ -2274,7 +2605,9 @@
     1672,
     941
    ],
+   "categoria": "fundo",
    "grupo": "fundo",
+   "mapa": "praia",
    "tema": "praia"
   },
   "praia_fundo_mini": {
@@ -2282,28 +2615,19 @@
    "caminho": "assets/cenarios/praia_fundo_mini.webp",
    "largura": 640,
    "altura": 360,
+   "categoria": "fundo_mini",
    "grupo": "fundo_mini",
+   "mapa": "praia",
    "tema": "praia"
   },
-  "rodoviaria_fundo": {
-   "id": "rodoviaria_fundo",
-   "caminho": "assets/cenarios/rodoviaria_fundo.webp",
-   "largura": 3635,
-   "altura": 2048,
-   "original": [
-    1670,
-    941
-   ],
-   "grupo": "fundo",
-   "tema": "rodoviaria"
-  },
-  "rodoviaria_fundo_mini": {
-   "id": "rodoviaria_fundo_mini",
-   "caminho": "assets/cenarios/rodoviaria_fundo_mini.webp",
+  "rodoviaria_bloqueado_mini": {
+   "id": "rodoviaria_bloqueado_mini",
+   "caminho": "assets/cenarios/rodoviaria_bloqueado_mini.webp",
    "largura": 640,
    "altura": 361,
-   "grupo": "fundo_mini",
-   "tema": "rodoviaria"
+   "categoria": "fundo_bloqueado",
+   "grupo": "fundo_bloqueado",
+   "mapa": "rodoviaria"
   }
  }
 }

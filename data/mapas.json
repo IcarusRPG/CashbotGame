@@ -1,0 +1,59 @@
+{
+  "versao": 2,
+  "desbloqueioProgressivo": false,
+  "cta": {
+    "texto": "Faz um Cash Cash aí!",
+    "botao": "Conhecer a CashCash",
+    "link": ""
+  },
+  "dificuldades": [
+    { "id": "facil", "nome": "Fácil", "letra": "F", "resumo": "Menos gente, 3 dicas" },
+    { "id": "normal", "nome": "Normal", "letra": "N", "resumo": "Mais gente, 2 dicas" },
+    { "id": "dificil", "nome": "Difícil", "letra": "D", "resumo": "Multidão e impostores, 1 dica" }
+  ],
+  "dificuldadePadrao": "facil",
+  "mapas": [
+    {
+      "id": "escritorio",
+      "nome": "Escritório",
+      "jogavel": true,
+      "cena": "escritorio",
+      "musica": "musica_escritorio",
+      "poses": ["acenando", "lupa", "coracao", "sentado"],
+      "dificuldades": {
+        "facil":   { "pessoas": 20, "impostores": 3,  "tipos": ["concorrencia"],                  "visivelMin": 1.0,  "dicas": 3, "tempo": 120 },
+        "normal":  { "pessoas": 35, "impostores": 7,  "tipos": ["concorrencia", "colorido"],      "visivelMin": 0.8,  "dicas": 2, "tempo": 100 },
+        "dificil": { "pessoas": 50, "impostores": 12, "tipos": ["colorido", "quase"],             "visivelMin": 0.6,  "dicas": 1, "tempo": 90, "impostoresPerto": 0.5 }
+      }
+    },
+    {
+      "id": "cidade",
+      "nome": "Cidade",
+      "jogavel": true,
+      "cena": "cidade",
+      "musica": "musica_cidade_praia",
+      "poses": ["pipoca", "lado", "placa", "costas_olhando"],
+      "dificuldades": {
+        "facil":   { "pessoas": 30, "impostores": 5,  "tipos": ["concorrencia", "colorido"],      "visivelMin": 1.0,  "dicas": 3, "tempo": 120 },
+        "normal":  { "pessoas": 50, "impostores": 10, "tipos": ["colorido", "quase"],             "visivelMin": 0.75, "dicas": 2, "tempo": 100 },
+        "dificil": { "pessoas": 75, "impostores": 16, "tipos": ["quase", "colorido", "fantasia"], "visivelMin": 0.55, "dicas": 1, "tempo": 90, "impostoresPerto": 0.5 }
+      }
+    },
+    {
+      "id": "praia",
+      "nome": "Praia",
+      "jogavel": true,
+      "cena": "praia",
+      "musica": "musica_cidade_praia",
+      "poses": ["sentado", "dormindo", "acenando", "espiando"],
+      "dificuldades": {
+        "facil":   { "pessoas": 30, "impostores": 5,  "tipos": ["concorrencia", "colorido"],      "visivelMin": 1.0,  "dicas": 3, "tempo": 120 },
+        "normal":  { "pessoas": 45, "impostores": 10, "tipos": ["colorido", "quase"],             "visivelMin": 0.75, "dicas": 2, "tempo": 100 },
+        "dificil": { "pessoas": 60, "impostores": 16, "tipos": ["quase", "colorido", "fantasia"], "visivelMin": 0.55, "dicas": 1, "tempo": 90, "impostoresPerto": 0.5 }
+      }
+    },
+    { "id": "estadio", "nome": "Estádio", "jogavel": false, "musica": "musica_estadio", "cena": "estadio" },
+    { "id": "junina", "nome": "Festa Junina", "jogavel": false, "musica": "musica_junina", "cena": "junina" },
+    { "id": "rodoviaria", "nome": "Rodoviária", "jogavel": false, "musica": "musica_rodoviaria", "cena": "rodoviaria" }
+  ]
+}

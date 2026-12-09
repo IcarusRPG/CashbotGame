@@ -1,126 +1,139 @@
 {
-  "id": "escritorio",
-  "nome": "Escritório CashCash",
-  "fundo": "assets/cenarios/escritorio_fundo.webp",
-  "musica": "assets/audio/musica_escritorio.mp3",
-  "multidao": {
-    "escritorio": 1
+ "id": "escritorio",
+ "nome": "Escritório CashCash",
+ "fundo": "assets/cenarios/escritorio_fundo.webp",
+ "musica": "assets/audio/musica_escritorio.mp3",
+ "multidao": {
+  "escritorio": 1
+ },
+ "calibracao": [
+  {
+   "y": 760,
+   "altura": 256
   },
-  "horizonteY": 760,
-  "escalaLonge": 0.5,
-  "escalaPerto": 0.85,
-  "frente": [
-    {
-      "img": "assets/cenarios/frente_escritorio_01.webp",
-      "x": 3150,
-      "y": 1500,
-      "escala": 0.329
-    },
-    {
-      "img": "assets/cenarios/frente_escritorio_02.webp",
-      "x": 1500,
-      "y": 1750,
-      "escala": 0.314
-    },
-    {
-      "img": "assets/cenarios/frente_escritorio_03.webp",
-      "x": 3500,
-      "y": 1050,
-      "escala": 0.217
-    },
-    {
-      "img": "assets/cenarios/frente_escritorio_04.webp",
-      "x": 700,
-      "y": 1700,
-      "escala": 0.282
-    },
-    {
-      "img": "assets/cenarios/frente_escritorio_05.webp",
-      "x": 2400,
-      "y": 1250,
-      "escala": 0.212
-    }
-  ],
-  "zonas": [
-    {
-      "poligono": [
-        [
-          260,
-          1180
-        ],
-        [
-          700,
-          1080
-        ],
-        [
-          1250,
-          960
-        ],
-        [
-          1650,
-          800
-        ],
-        [
-          2700,
-          860
-        ],
-        [
-          3350,
-          800
-        ],
-        [
-          3637,
-          1000
-        ],
-        [
-          3637,
-          2048
-        ],
-        [
-          0,
-          2048
-        ],
-        [
-          0,
-          1500
-        ],
-        [
-          260,
-          1450
-        ]
-      ]
-    }
-  ],
-  "esconderijos": [
-    {
-      "x": 3150,
-      "y": 1460,
-      "tipo": "atras",
-      "oclusaoMax": 0.6
-    },
-    {
-      "x": 1500,
-      "y": 1710,
-      "tipo": "atras",
-      "oclusaoMax": 0.6
-    },
-    {
-      "x": 3500,
-      "y": 1010,
-      "tipo": "atras",
-      "oclusaoMax": 0.6
-    },
-    {
-      "x": 700,
-      "y": 1660,
-      "tipo": "atras",
-      "oclusaoMax": 0.6
-    },
-    {
-      "x": 2400,
-      "y": 1210,
-      "tipo": "atras",
-      "oclusaoMax": 0.6
-    }
-  ]
+  {
+   "y": 2048,
+   "altura": 435
+  }
+ ],
+ "grade": {
+  "brilho": 1.0,
+  "saturacao": 0.96,
+  "tint": "#FFF1DC",
+  "forca": 0.12
+ },
+ "frente": [
+  {
+   "img": "assets/cenarios/frente_escritorio_01.webp",
+   "x": 3150,
+   "y": 1500,
+   "escala": 0.329
+  },
+  {
+   "img": "assets/cenarios/frente_escritorio_02.webp",
+   "x": 1500,
+   "y": 1750,
+   "escala": 0.314
+  },
+  {
+   "img": "assets/cenarios/frente_escritorio_03.webp",
+   "x": 3500,
+   "y": 1050,
+   "escala": 0.217
+  },
+  {
+   "img": "assets/cenarios/frente_escritorio_04.webp",
+   "x": 700,
+   "y": 1700,
+   "escala": 0.282
+  },
+  {
+   "img": "assets/cenarios/frente_escritorio_05.webp",
+   "x": 2400,
+   "y": 1250,
+   "escala": 0.212
+  }
+ ],
+ "zonas": [
+  {
+   "poligono": [
+    [
+     260,
+     1180
+    ],
+    [
+     700,
+     1080
+    ],
+    [
+     1250,
+     960
+    ],
+    [
+     1650,
+     800
+    ],
+    [
+     2700,
+     860
+    ],
+    [
+     3350,
+     800
+    ],
+    [
+     3637,
+     1000
+    ],
+    [
+     3637,
+     2048
+    ],
+    [
+     0,
+     2048
+    ],
+    [
+     0,
+     1500
+    ],
+    [
+     260,
+     1450
+    ]
+   ]
+  }
+ ],
+ "esconderijos": [
+  {
+   "x": 3150,
+   "y": 1460,
+   "tipo": "atras",
+   "oclusaoMax": 0.6
+  },
+  {
+   "x": 1500,
+   "y": 1710,
+   "tipo": "atras",
+   "oclusaoMax": 0.6
+  },
+  {
+   "x": 3500,
+   "y": 1010,
+   "tipo": "atras",
+   "oclusaoMax": 0.6
+  },
+  {
+   "x": 700,
+   "y": 1660,
+   "tipo": "atras",
+   "oclusaoMax": 0.6
+  },
+  {
+   "x": 2400,
+   "y": 1210,
+   "tipo": "atras",
+   "oclusaoMax": 0.6
+  }
+ ]
 }

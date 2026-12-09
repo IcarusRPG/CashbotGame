@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#1E9E3A">
   <title>Cadê o CashBot?</title>
-  <meta name="description" content="Ache o Cashbot verdadeiro no meio da multidão antes que o tempo acabe! 6 fases, de graça, direto no navegador.">
+  <meta name="description" content="Ache o Cashbot verdadeiro no meio da multidão antes que o tempo acabe! 3 mapas, 3 dificuldades, de graça, direto no navegador.">
   <!-- Prévia do link (WhatsApp, Instagram, Facebook, LinkedIn). WhatsApp exige URL absoluta na imagem:
        se o endereço do jogo mudar, troque os dois "https://game.icarusrpg.com.br/CashbotGame/" abaixo. -->
   <meta property="og:type" content="website">
@@ -39,6 +39,7 @@
     <button class="botao-icone botao-icone--canto" id="abertura-som" aria-label="Som"></button>
     <div class="abertura__topo">
       <h1 class="titulo-jogo">Cadê o <span>CashBot?</span></h1>
+      <span class="selo-demo" aria-label="Versão demo">DEMO</span>
       <p class="abertura__sub">Ache o Cashbot verdadeiro no meio da galera!</p>
     </div>
     <div class="abertura__acoes">
@@ -47,14 +48,24 @@
     </div>
   </section>
 
-  <!-- 2. Seleção de fases -->
-  <section class="tela tela--fases" id="tela-fases" hidden>
+  <!-- 2. Escolha do mapa -->
+  <section class="tela tela--fases" id="tela-mapas" hidden>
     <header class="fases__topo">
-      <button class="botao-icone" id="fases-voltar" aria-label="Voltar"></button>
-      <h2 class="fases__titulo">Escolha a fase</h2>
-      <div class="fases__total"><img src="assets/ui/icone_estrela.webp" alt=""><span id="fases-total">0/18</span></div>
+      <button class="botao-icone" id="mapas-voltar" aria-label="Voltar"></button>
+      <h2 class="fases__titulo">Escolha o mapa</h2>
+      <div class="fases__total"><img src="assets/ui/icone_estrela.webp" alt=""><span id="mapas-total">0/27</span></div>
     </header>
-    <div class="fases__grade" id="fases-grade"></div>
+    <div class="fases__grade" id="mapas-grade"></div>
+  </section>
+
+  <!-- 3. Escolha da dificuldade -->
+  <section class="tela tela--fases tela--dificuldade" id="tela-dificuldade" hidden>
+    <header class="fases__topo">
+      <button class="botao-icone" id="dif-voltar" aria-label="Voltar aos mapas"></button>
+      <h2 class="fases__titulo" id="dif-titulo">Escritório</h2>
+    </header>
+    <p class="dif__pergunta">Escolha a dificuldade</p>
+    <div class="dif__lista" id="dif-lista"></div>
   </section>
 
   <!-- Carregando -->
@@ -67,16 +78,17 @@
   <!-- 3. Briefing -->
   <section class="modal" id="tela-briefing" hidden>
     <div class="cartao">
-      <div class="cartao__sobre" id="briefing-fase">Fase 1 · Escritório</div>
+      <div class="cartao__sobre" id="briefing-fase">Escritório · Fácil</div>
       <h2 class="cartao__titulo">Ache este Cashbot!</h2>
       <div class="briefing__pose"><img id="briefing-img" alt="O Cashbot que você precisa achar"></div>
       <ul class="briefing__regras">
         <li><img src="assets/ui/icone_cronometro.webp" alt=""><span id="briefing-tempo">90 segundos</span></li>
-        <li><img src="assets/ui/icone_estrela.webp" alt=""><span id="briefing-meta">3 estrelas até 36 s</span></li>
+        <li><img src="assets/ui/icone_estrela.webp" alt=""><span id="briefing-meta">3 estrelas até 48 s</span></li>
+        <li><img src="assets/ui/icone_dica.webp" alt=""><span id="briefing-dicas">3 dicas</span></li>
         <li><img src="assets/ui/icone_lupa.webp" alt=""><span>Errou o toque? Perde 3 s</span></li>
       </ul>
       <button class="botao botao--grande" id="briefing-comecar">Começar</button>
-      <button class="botao botao--link" id="briefing-voltar">Voltar às fases</button>
+      <button class="botao botao--link" id="briefing-voltar">Trocar dificuldade</button>
     </div>
   </section>
 
@@ -103,13 +115,16 @@
     <div class="cartao">
       <h2 class="cartao__titulo">Pausado</h2>
       <button class="botao botao--grande" id="pausa-continuar">Continuar</button>
-      <button class="botao botao--claro" id="pausa-reiniciar">Reiniciar fase</button>
+      <div class="cartao__linha">
+        <button class="botao botao--claro" id="pausa-reiniciar">Reiniciar</button>
+        <button class="botao botao--claro" id="pausa-dificuldade">Dificuldade</button>
+      </div>
       <div class="volumes">
         <label class="volume"><span>Música</span><input type="range" min="0" max="1" step="0.05" id="vol-musica"></label>
         <label class="volume"><span>Efeitos</span><input type="range" min="0" max="1" step="0.05" id="vol-efeitos"></label>
         <button class="botao-icone botao-icone--pequeno" id="pausa-som" aria-label="Som"></button>
       </div>
-      <button class="botao botao--link" id="pausa-sair">Sair para as fases</button>
+      <button class="botao botao--link" id="pausa-sair">Sair para os mapas</button>
     </div>
   </section>
 
@@ -120,27 +135,29 @@
       <div class="estrelas" id="resultado-estrelas"></div>
       <p class="resultado__tempo" id="resultado-tempo"></p>
       <p class="resultado__recorde" id="resultado-recorde"></p>
-      <button class="botao botao--grande" id="resultado-proxima">Próxima fase</button>
+      <button class="botao botao--grande" id="resultado-final" hidden>Ver final da demo</button>
+      <button class="botao botao--grande" id="resultado-denovo">Jogar de novo</button>
       <div class="cartao__linha">
-        <button class="botao botao--claro" id="resultado-denovo">Jogar de novo</button>
-        <button class="botao botao--claro" id="resultado-compartilhar">
-          <span class="botao__icone" id="icone-compartilhar"></span>Compartilhar
-        </button>
+        <button class="botao botao--claro" id="resultado-mapas">Outro mapa</button>
+        <button class="botao botao--claro" id="resultado-subir">Subir dificuldade</button>
       </div>
-      <button class="botao botao--link" id="resultado-fases">Ver fases</button>
+      <button class="botao botao--claro" id="resultado-compartilhar">
+        <span class="botao__icone" id="icone-compartilhar"></span>Compartilhar
+      </button>
     </div>
   </section>
 
   <!-- 7. Final -->
   <section class="tela tela--final" id="tela-final" hidden>
     <div class="cartao cartao--final">
-      <h2 class="cartao__titulo">Você achou o Cashbot em todas as fases!</h2>
-      <div class="final__estrelas"><img src="assets/ui/icone_estrela.webp" alt=""><span id="final-estrelas">0/18</span></div>
+      <h2 class="cartao__titulo">Você achou o Cashbot nos 3 mapas!</h2>
+      <div class="final__estrelas"><img src="assets/ui/icone_estrela.webp" alt=""><span id="final-estrelas">0/27</span></div>
+      <p class="final__novos">Novos mapas na próxima versão!</p>
       <p class="final__cta" id="final-cta-texto"></p>
       <a class="botao botao--grande" id="final-cta" target="_blank" rel="noopener"></a>
       <div class="cartao__linha">
         <button class="botao botao--claro" id="final-compartilhar">Compartilhar</button>
-        <button class="botao botao--claro" id="final-fases">Ver fases</button>
+        <button class="botao botao--claro" id="final-fases">Ver mapas</button>
       </div>
     </div>
   </section>
@@ -153,7 +170,7 @@
         <li><img src="assets/ui/icone_lupa.webp" alt=""><span>Veja qual Cashbot está escondido. Cuidado com os robôs parecidos!</span></li>
         <li><span class="como__gesto">🤏</span><span>Arraste para olhar a cena e use a pinça (ou a roda do mouse) para dar zoom.</span></li>
         <li><img src="assets/ui/icone_cronometro.webp" alt=""><span>Toque nele antes do tempo acabar. Errou? Perde 3 segundos.</span></li>
-        <li><img src="assets/ui/icone_dica.webp" alt=""><span>Travou? Use uma dica (3 por fase), mas aí vale no máximo 2 estrelas.</span></li>
+        <li><img src="assets/ui/icone_dica.webp" alt=""><span>Travou? Use uma dica (3 no Fácil, 2 no Normal, 1 no Difícil), mas aí vale no máximo 2 estrelas.</span></li>
       </ol>
       <button class="botao botao--grande" id="como-ok">Entendi!</button>
     </div>

@@ -1,0 +1,74 @@
+Fontes: C:\Users\AdamPauloCarrijoNeve\Documents\Cashbot
+  img/cashbot: OK (9 png)
+  img/ref: OK (7 png)
+  img/iscas: OK (4 png)
+  img/multidão: OK (9 png)
+  img/cenários: OK (12 png)
+  img/interface: OK (5 png)
+  music: OK
+ffmpeg: C:\Users\AdamPauloCarrijoNeve\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.EXE
+
+- iscas/iscas_cinza
+  ok (22.1s, 8 assets)
+- iscas/iscas_cores_1
+  ok (22.6s, 8 assets)
+- iscas/iscas_cores_2
+  ok (25.6s, 8 assets)
+- iscas/iscas_quase
+  ok (22.5s, 8 assets)
+- iscas/fantasias_robo
+  ok (21.8s, 8 assets)
+- multidao/pessoas_escritorio_a
+  ok (16.3s, 8 assets)
+- multidao/pessoas_escritorio_b
+  ok (20.6s, 8 assets)
+- multidao/pessoas_escritorio_c
+  ok (17.8s, 8 assets)
+- multidao/pessoas_cidade_a
+  ok (18.0s, 8 assets)
+- multidao/pessoas_cidade_b
+  ok (21.4s, 8 assets)
+- multidao/pessoas_cidade_c
+  ok (21.8s, 8 assets)
+- multidao/pessoas_praia_a
+  ok (21.2s, 8 assets)
+- multidao/pessoas_praia_b
+  ok (19.3s, 8 assets)
+
+================ RELATÓRIO ================
+Jobs reprocessados: 13 | reaproveitados do cache: 33
+
+Por mapa:
+  escritorio  pessoas  24 (3 folhas: a, b, c; 0 crianças) | objetos de frente 5 (escritorio_frente.png)
+  cidade      pessoas  24 (3 folhas: a, b, c; 2 crianças) | objetos de frente 5 (praca_frente.png)
+  praia       pessoas  16 (2 folhas: a, b; 3 crianças) | objetos de frente 5 (praia_frente.png)
+  impostores  40: colorido 16, concorrencia 8, fantasia 8, quase 8
+  cashbot     10 poses de jogo: acenando, coracao, costas_olhando, dormindo, espiando, lado, lupa, pipoca, placa, sentado
+  bloqueados  estadio, junina, rodoviaria (miniatura cinza)
+  áudio       6: jingle_derrota (4.0 s), jingle_vitoria (4.0 s), musica_cidade_praia (125.0 s), musica_escritorio (125.0 s), musica_menu (159.96 s), musica_tempo_acabando (40.0 s)
+  fora do build: musica_estadio.mp3, musica_junina.mp3, musica_rodoviaria.mp3
+
+Peso total de assets/: 16.7 MB
+Paleta amostrada: {'verde': '#0E791B', 'amarelo': '#FBD403'}
+
+Nenhum recorte rejeitado por busto.
+
+Folhas que não deram o número esperado de recortes:
+  - cenarios/frente_escritorio: 5 objetos (esperado 6)
+  - cenarios/frente_cidade: 5 objetos (esperado 6)
+  - cenarios/frente_praia: 5 objetos (esperado 6)
+
+Avisos:
+  - pessoas_escritorio: folhas v2 lidas da raiz de img/multidão/ (não há img/multidão/v2/)
+  - pessoas_cidade: folhas v2 lidas da raiz de img/multidão/ (não há img/multidão/v2/)
+  - pessoas_praia: folhas v2 lidas da raiz de img/multidão/ (não há img/multidão/v2/)
+  - cashbot/cashbot_coracao: ChatGPT Image 12 de mai. de 2026, 11_24_08.png: borda opaca, transparência feita pelo rembg (conferir na revisão)
+  - cashbot/cashbot_placa: ChatGPT Image 12 de mai. de 2026, 11_29_37.png: borda opaca, transparência feita pelo rembg (conferir na revisão)
+  - cashbot/cashbot_foguete: ChatGPT Image 12 de mai. de 2026, 11_29_47.png: borda opaca, transparência feita pelo rembg (conferir na revisão)
+  - cenarios/frente_escritorio: escritorio_frente_v2.png não existe: usando o antigo escritorio_frente.png
+  - cenarios/frente_cidade: praca_frente_v2.png não existe: usando o antigo praca_frente.png
+  - cenarios/frente_praia: praia_frente_v2.png não existe: usando o antigo praia_frente.png
+
+Nenhum arquivo esperado faltando.
+
+Folhas de revisão: C:\Users\AdamPauloCarrijoNeve\Documents\Cashbot\ache-o-cashbot\tools\revisao

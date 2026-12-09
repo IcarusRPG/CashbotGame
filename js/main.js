@@ -1,5 +1,6 @@
 // Boot, telas e roteamento do "Cadê o CashBot?".
-// Parâmetros de teste: ?fase=1..6 (vai direto, ignora o cadeado)  ?seed=abc  ?ver=1  ?debug=1  ?editor=1
+// Parâmetros de teste: ?mapa=escritorio&dif=facil (vai direto)  ?seed=abc  ?ver=1  ?debug=1  ?editor=1
+//                      ?zerar=1 (apaga o progresso da demo)
 import { Camera } from "./camera.js";
 import { Cena, indexarManifest, assetsDaFase } from "./cena.js";
 import { Partida } from "./jogo.js";
@@ -7,24 +8,26 @@ import { novaSemente } from "./rng.js";
 import { aplicarIcone, icones } from "./icones.js";
 import * as progresso from "./progresso.js";
 import { Audio } from "./audio.js";
+import { indexarMapas, configPartida } from "./mapas.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
 const reduzirMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const TELAS = ["tela-abertura", "tela-fases", "tela-briefing", "tela-pausa", "tela-resultado", "tela-final", "tela-como"];
+const TELAS = ["tela-abertura", "tela-mapas", "tela-dificuldade", "tela-briefing", "tela-pausa", "tela-resultado",
+  "tela-final", "tela-como"];
 
 const app = {
   manifest: null,
-  fases: [],
-  cta: null,
+  mapas: null,             // indexarMapas(data/mapas.json)
+  mapaEscolhido: null,     // id do mapa na tela de dificuldade
   idx: null,
   imagens: new Map(),
   cenas: new Map(),        // id -> JSON da cena
   cam: null,
   cena: null,
   partida: null,
-  fase: null,
+  fase: null,              // configPartida(mapa, dificuldade) da partida atual
   semente: null,
   ultimoResultado: null,
   versaoAssets: "",        // "?v=…" do manifest: força baixar de novo quando os assets mudam
@@ -117,48 +120,110 @@ function alternarSom() {
   document.dispatchEvent(new CustomEvent("cashbot:volume"));
 }
 
-// ------------------------------------------------------------------ seleção de fases
+// ------------------------------------------------------------------ escolha do mapa
 
-function montarFases(destacar = null) {
-  const grade = $("fases-grade");
-  grade.innerHTML = "";
-  for (const [i, fase] of app.fases.entries()) {
-    const dados = progresso.dadosFase(fase.numero);
-    const livre = progresso.faseLiberada(fase.numero);
-    const cena = app.cenas.get(fase.cena);
-    const mini = app.manifest.assets[`${fase.cena}_fundo_mini`]?.caminho;
-    const b = document.createElement("button");
-    b.style.setProperty("--i", i);
-    b.className = `cartao-fase${livre ? "" : " cartao-fase--bloqueada"}${destacar === fase.numero ? " cartao-fase--nova" : ""}`;
-    b.setAttribute("aria-label", `Fase ${fase.numero}, ${cena?.nome ?? fase.cena}${livre ? "" : ", bloqueada"}`);
-    b.innerHTML = `
-      <img class="cartao-fase__img" src="${mini}${app.versaoAssets}" alt="">
-      ${livre ? "" : `<div class="cartao-fase__cadeado"><img src="assets/ui/icone_cadeado.webp" alt=""></div>`}
-      <span class="cartao-fase__num">${fase.numero}</span>
-      <div class="cartao-fase__info">
-        <div class="cartao-fase__nome">${cena?.nome ?? fase.cena}</div>
-        <div class="cartao-fase__estrelas">${estrelasHtml(dados.estrelas)}</div>
-        <div class="cartao-fase__recorde">${dados.melhorTempo != null ? `Recorde: ${segundos(dados.melhorTempo)}` : !livre ? "Complete a anterior" : dados.jogadas ? "Ainda não achou" : "Ainda não jogada"}</div>
-      </div>`;
-    b.querySelectorAll(".cheia").forEach((i) => i.classList.remove("cheia"));
-    b.addEventListener("click", () => {
-      if (!livre) return aviso(`Complete a fase ${fase.numero - 1} para liberar`);
-      iniciarFase(fase.numero);
-    });
-    grade.append(b);
-  }
-  $("fases-total").textContent = `${progresso.totalEstrelas()}/${app.fases.length * 3}`;
+const totalPossivel = () => app.mapas.jogaveis.length * app.mapas.dificuldades.length * 3;
+
+function linhasEstrelas(mapa) {
+  return app.mapas.dificuldades.map((d) => {
+    const r = progresso.recorde(mapa.id, d.id);
+    return `<div class="cartao-fase__linha" title="${d.nome}"><b>${d.letra}</b>${estrelasHtml(r.estrelas)}</div>`;
+  }).join("");
 }
 
-function irParaFases(destacar = null) {
+function montarMapas() {
+  const grade = $("mapas-grade");
+  grade.innerHTML = "";
+  const ordem = app.mapas.jogaveis.map((m) => m.id);
+  for (const [i, mapa] of app.mapas.mapas.entries()) {
+    const b = document.createElement("button");
+    b.style.setProperty("--i", i);
+    if (!mapa.jogavel) {
+      const mini = app.manifest.assets[`${mapa.id}_bloqueado_mini`]?.caminho;
+      b.className = "cartao-fase cartao-fase--bloqueada cartao-fase--proxima";
+      b.setAttribute("aria-label", `${mapa.nome}: liberado na próxima versão`);
+      b.innerHTML = `
+        <img class="cartao-fase__img" src="${mini}${app.versaoAssets}" alt="">
+        <div class="cartao-fase__cadeado"><img src="assets/ui/icone_cadeado.webp" alt=""></div>
+        <div class="cartao-fase__faixa"><span>Liberado na próxima versão</span></div>
+        <div class="cartao-fase__info">
+          <div class="cartao-fase__nome">${mapa.nome}</div>
+          <div class="cartao-fase__recorde">Em breve</div>
+        </div>`;
+      b.addEventListener("click", () => aviso("Liberado na próxima versão"));
+    } else {
+      const livre = progresso.mapaLiberado(mapa.id, ordem, app.mapas.desbloqueioProgressivo);
+      const mini = app.manifest.assets[`${mapa.id}_fundo_mini`]?.caminho;
+      b.className = `cartao-fase${livre ? "" : " cartao-fase--bloqueada"}`;
+      b.setAttribute("aria-label", `${mapa.nome}${livre ? "" : ", bloqueado"}`);
+      b.innerHTML = `
+        <img class="cartao-fase__img" src="${mini}${app.versaoAssets}" alt="">
+        ${livre ? "" : `<div class="cartao-fase__cadeado"><img src="assets/ui/icone_cadeado.webp" alt=""></div>`}
+        <div class="cartao-fase__info">
+          <div class="cartao-fase__nome">${mapa.nome}</div>
+          <div class="cartao-fase__linhas">${linhasEstrelas(mapa)}</div>
+        </div>`;
+      b.addEventListener("click", () => {
+        const anterior = app.mapas.jogaveis[ordem.indexOf(mapa.id) - 1];
+        if (!livre) return aviso(`Ache o Cashbot no mapa ${anterior?.nome ?? "anterior"} para liberar`);
+        mostrarDificuldade(mapa.id);
+      });
+    }
+    b.querySelectorAll(".cheia").forEach((img) => img.classList.remove("cheia"));
+    grade.append(b);
+  }
+  $("mapas-total").textContent = `${progresso.totalEstrelas()}/${totalPossivel()}`;
+}
+
+/** Volta para os menus: para a partida, tira HUD e borrão, toca a música do menu. */
+function sairParaMenu() {
   encerrarPartida();
-  montarFases(destacar);
-  mostrarTela("tela-fases");
   som.abafar(false);
   musicaMenu();
   $("hud").hidden = true;
   $("controles-zoom").hidden = true;
   $("palco").classList.remove("borrado");
+}
+
+function irParaMapas() {
+  sairParaMenu();
+  montarMapas();
+  mostrarTela("tela-mapas");
+}
+
+// ------------------------------------------------------------------ escolha da dificuldade
+
+function mostrarDificuldade(idMapa = app.mapaEscolhido) {
+  sairParaMenu();
+  const mapa = app.mapas.mapa(idMapa);
+  app.mapaEscolhido = mapa.id;
+  $("dif-titulo").textContent = mapa.nome;
+  const ultima = progresso.ultimaDificuldade(null);   // só marca "Última" se o jogador já escolheu
+  const lista = $("dif-lista");
+  lista.innerHTML = "";
+  for (const [i, d] of app.mapas.dificuldades.entries()) {
+    const n = mapa.dificuldades[d.id];
+    const r = progresso.recorde(mapa.id, d.id);
+    const b = document.createElement("button");
+    b.className = `botao-dif botao-dif--${d.id}${d.id === ultima ? " botao-dif--ultima" : ""}`;
+    b.style.setProperty("--i", i);
+    b.setAttribute("aria-label", `${d.nome}: ${d.resumo}`);
+    b.innerHTML = `
+      <span class="botao-dif__nome">${d.nome}</span>
+      <span class="botao-dif__resumo">${d.resumo}</span>
+      <span class="botao-dif__detalhes">${n.pessoas} pessoas · ${n.impostores} impostores · ${n.tempo} s</span>
+      <span class="botao-dif__estrelas">${estrelasHtml(r.estrelas)}</span>
+      <span class="botao-dif__recorde">${r.melhorTempo != null ? `Recorde: ${segundos(r.melhorTempo)}` : r.jogadas ? "Ainda não achou" : "Ainda não jogou"}</span>`;
+    b.querySelectorAll(".cheia").forEach((img) => img.classList.remove("cheia"));
+    b.addEventListener("click", () => {
+      progresso.definirDificuldade(d.id);
+      iniciarPartida(mapa.id, d.id);
+    });
+    lista.append(b);
+  }
+  mostrarTela("tela-dificuldade");
+  (lista.querySelector(".botao-dif--ultima") ?? lista.querySelector(`.botao-dif--${app.mapas.dificuldadePadrao}`))
+    ?.focus({ preventScroll: true });
 }
 
 // ------------------------------------------------------------------ partida
@@ -168,10 +233,11 @@ function encerrarPartida() {
   app.partida = null;
 }
 
-async function iniciarFase(numero, semente = null) {
+async function iniciarPartida(idMapa, idDif, semente = null) {
   encerrarPartida();
-  const fase = app.fases.find((f) => f.numero === numero) ?? app.fases[0];
+  const fase = configPartida(app.mapas, idMapa, idDif);
   app.fase = fase;
+  app.mapaEscolhido = fase.mapa;
   app.semente = semente || novaSemente();
   mostrarTela(null);
   $("hud").hidden = true;
@@ -179,9 +245,8 @@ async function iniciarFase(numero, semente = null) {
 
   if (!app.cenas.has(fase.cena)) app.cenas.set(fase.cena, await carregarJson(`data/cenas/${fase.cena}.json`));
   const dadosCena = app.cenas.get(fase.cena);
-  som.preCarregar(dadosCena.musica);
-  const proxima = app.fases.find((f) => f.numero === numero + 1);
-  if (proxima) som.preCarregar(app.cenas.get(proxima.cena)?.musica);
+  som.preCarregar(urlAudio(fase.musica));
+  som.preCarregar(urlAudio("musica_tempo_acabando"));
   som.preCarregarJingle(urlAudio("jingle_vitoria"));
   som.preCarregarJingle(urlAudio("jingle_derrota"));
   const caminhos = assetsDaFase(fase, dadosCena, app.idx);
@@ -216,11 +281,11 @@ async function iniciarFase(numero, semente = null) {
 
 function mostrarBriefing() {
   const { fase, cena } = app;
-  const dados = app.cenas.get(fase.cena);
-  $("briefing-fase").textContent = `Fase ${fase.numero} · ${dados.nome}`;
+  $("briefing-fase").textContent = `${fase.nomeMapa} · ${fase.nomeDificuldade}`;
   $("briefing-img").src = app.idx.pose(cena.pose).caminho + app.versaoAssets;
   $("briefing-tempo").textContent = `${fase.tempo} segundos`;
   $("briefing-meta").textContent = `3 estrelas: ache em até ${Math.floor(fase.tempo * 0.4)} s`;
+  $("briefing-dicas").textContent = fase.dicas === 1 ? "1 dica" : `${fase.dicas} dicas`;
   mostrarTela("tela-briefing");
   som.abafar(false);
   musicaMenu();
@@ -232,8 +297,7 @@ function comecar() {
   $("hud").hidden = false;
   $("controles-zoom").hidden = false;
   app.partida?.iniciar();
-  som.musica(app.cenas.get(app.fase.cena).musica, 1.5);
-  som.preCarregar(urlAudio("musica_tempo_acabando"));
+  som.musica(urlAudio(app.fase.musica), 1.5);
   document.dispatchEvent(new CustomEvent("cashbot:fase", { detail: { fase: app.fase, cena: app.cenas.get(app.fase.cena) } }));
 }
 
@@ -315,10 +379,10 @@ function continuar() {
 
 function mostrarResultado(res) {
   const fase = app.fase;
-  const reg = progresso.registrarResultado(fase.numero, res);
-  app.ultimoResultado = { ...res, ...reg, nomeCena: app.cenas.get(fase.cena).nome };
+  const ids = app.mapas.jogaveis.map((m) => m.id);
+  const reg = progresso.registrarResultado(fase.mapa, fase.dificuldade, res, ids);
+  app.ultimoResultado = { ...res, ...reg, nomeMapa: fase.nomeMapa, nomeDificuldade: fase.nomeDificuldade };
   console.info("resultado", app.ultimoResultado);
-  const ultima = fase.numero === app.fases.length;
 
   $("resultado-titulo").textContent = res.acertou ? "Achou o Cashbot!" : "O Cashbot escapou!";
   const est = $("resultado-estrelas");
@@ -332,35 +396,36 @@ function mostrarResultado(res) {
   rec.textContent = !res.acertou
     ? "Tenta de novo: ele muda de lugar a cada partida!"
     : reg.novoRecorde
-      ? `Novo recorde! (antes: ${segundos(reg.recordeAnterior)})`
+      ? `Novo recorde no ${fase.nomeDificuldade}! (antes: ${segundos(reg.recordeAnterior)})`
       : reg.recordeAnterior == null
-        ? (res.usouDica ? "Com dica, o máximo é 2 estrelas." : "Primeira vez nesta fase!")
-        : `Recorde: ${segundos(reg.melhorTempo)}`;
+        ? (res.usouDica ? "Com dica, o máximo é 2 estrelas." : `Primeira vez no ${fase.nomeDificuldade}!`)
+        : `Recorde no ${fase.nomeDificuldade}: ${segundos(reg.melhorTempo)}`;
 
-  const prox = $("resultado-proxima");
-  prox.hidden = !res.acertou;
-  prox.textContent = ultima ? "Ver final" : "Próxima fase";
   $("resultado-denovo").textContent = res.acertou ? "Jogar de novo" : "Tentar de novo";
+  const prox = app.mapas.proximaDificuldade(fase.dificuldade);
+  $("resultado-subir").hidden = !prox;
+  if (prox) $("resultado-subir").textContent = `Ir para o ${prox.nome}`;
   $("resultado-compartilhar").hidden = !res.acertou;
   mostrarTela("tela-resultado");
   // cada estrela "pinga" junto com a animação dela (atraso 0,25 + i·0,28 s no CSS)
   for (let i = 0; i < res.estrelas; i++) som.bipe("estrela", 0.35 + i * 0.28);
-  if (reg.desbloqueou && !ultima) {
-    aviso(`Fase ${fase.numero + 1} liberada!`);
-    som.bipe("desbloqueio", 1.4);
-  }
+  // completou os 3 mapas pela 1ª vez: o botão principal leva à tela final da demo
+  $("resultado-final").hidden = !reg.completouDemo;
+  $("resultado-denovo").classList.toggle("botao--grande", !reg.completouDemo);
+  $("resultado-denovo").classList.toggle("botao--claro", reg.completouDemo);
 }
 
-function proximaFase() {
-  const n = app.fase.numero;
-  if (n >= app.fases.length) return mostrarFinal();
-  iniciarFase(n + 1);
+function subirDificuldade() {
+  const prox = app.mapas.proximaDificuldade(app.fase.dificuldade);
+  if (!prox) return;
+  progresso.definirDificuldade(prox.id);
+  iniciarPartida(app.fase.mapa, prox.id);
 }
 
 function mostrarFinal() {
   encerrarPartida();
-  $("final-estrelas").textContent = `${progresso.totalEstrelas()}/${app.fases.length * 3}`;
-  const cta = app.cta ?? {};
+  $("final-estrelas").textContent = `${progresso.totalEstrelas()}/${totalPossivel()}`;
+  const cta = app.mapas.cta ?? {};
   $("final-cta-texto").textContent = cta.texto ?? "";
   const link = $("final-cta");
   link.hidden = !cta.link;
@@ -371,8 +436,7 @@ function mostrarFinal() {
   mostrarTela("tela-final");
   soltarConfete($("tela-final"));
   som.abafar(false);
-  // tema_faz_um_cashcash entra sozinho quando o arquivo existir (o pipeline põe no manifest)
-  som.musica(urlAudio("tema_faz_um_cashcash") ?? urlAudio("musica_menu"), 1.2);
+  musicaMenu();
   document.dispatchEvent(new CustomEvent("cashbot:final"));
 }
 
@@ -424,11 +488,11 @@ function compartilharResultado() {
   const r = app.ultimoResultado;
   if (!r) return;
   const estrelas = "★".repeat(r.estrelas) + "☆".repeat(3 - r.estrelas);
-  compartilhar(`Achei o Cashbot em ${Math.round(r.tempoGasto)} s na fase ${r.nomeCena}! ${estrelas} —`);
+  compartilhar(`Achei o Cashbot em ${Math.round(r.tempoGasto)} s na ${r.nomeMapa} (${r.nomeDificuldade})! ${estrelas} —`);
 }
 
 function compartilharFinal() {
-  compartilhar(`Achei o Cashbot em todas as 6 fases do Cadê o CashBot? e fiz ${progresso.totalEstrelas()} ★! —`);
+  compartilhar(`Achei o Cashbot nos 3 mapas do Cadê o CashBot? e fiz ${progresso.totalEstrelas()} ★! —`);
 }
 
 // ------------------------------------------------------------------ depuração
@@ -470,22 +534,24 @@ function desenharGuias(ctx, cam) {
 function ligarInterface() {
   aplicarIcone($("zoom-mais"), "mais");
   aplicarIcone($("zoom-menos"), "menos");
-  aplicarIcone($("fases-voltar"), "voltar");
+  aplicarIcone($("mapas-voltar"), "voltar");
+  aplicarIcone($("dif-voltar"), "voltar");
   aplicarIcone($("hud-pausa"), "pausa");
   $("icone-compartilhar").innerHTML = icones.compartilhar;
   atualizarBotoesSom();
 
   $("abertura-jogar").addEventListener("click", () => {
     document.dispatchEvent(new CustomEvent("cashbot:interacao"));   // libera o áudio (etapa 6)
-    irParaFases();
+    irParaMapas();
   });
   $("abertura-como").addEventListener("click", () => mostrarTela("tela-como"));
   $("abertura-som").addEventListener("click", alternarSom);
   $("como-ok").addEventListener("click", () => mostrarTela("tela-abertura"));
-  $("fases-voltar").addEventListener("click", () => mostrarTela("tela-abertura"));
+  $("mapas-voltar").addEventListener("click", () => mostrarTela("tela-abertura"));
+  $("dif-voltar").addEventListener("click", () => irParaMapas());
 
   $("briefing-comecar").addEventListener("click", comecar);
-  $("briefing-voltar").addEventListener("click", () => irParaFases());
+  $("briefing-voltar").addEventListener("click", () => mostrarDificuldade());
 
   $("hud-pausa").addEventListener("click", pausar);
   $("hud-dica").addEventListener("click", usarDica);
@@ -493,8 +559,9 @@ function ligarInterface() {
   $("zoom-menos").addEventListener("click", () => app.cam.zoomNoPonto(1 / 1.5, undefined, undefined, true));
 
   $("pausa-continuar").addEventListener("click", continuar);
-  $("pausa-reiniciar").addEventListener("click", () => iniciarFase(app.fase.numero));
-  $("pausa-sair").addEventListener("click", () => irParaFases());
+  $("pausa-reiniciar").addEventListener("click", () => iniciarPartida(app.fase.mapa, app.fase.dificuldade));
+  $("pausa-dificuldade").addEventListener("click", () => mostrarDificuldade());
+  $("pausa-sair").addEventListener("click", () => irParaMapas());
   $("pausa-som").addEventListener("click", alternarSom);
   for (const [id, chave] of [["vol-musica", "musica"], ["vol-efeitos", "efeitos"]]) {
     $(id).addEventListener("input", (e) => {
@@ -504,13 +571,14 @@ function ligarInterface() {
     });
   }
 
-  $("resultado-proxima").addEventListener("click", proximaFase);
-  $("resultado-denovo").addEventListener("click", () => iniciarFase(app.fase.numero));
+  $("resultado-denovo").addEventListener("click", () => iniciarPartida(app.fase.mapa, app.fase.dificuldade));
+  $("resultado-mapas").addEventListener("click", () => irParaMapas());
+  $("resultado-final").addEventListener("click", mostrarFinal);
+  $("resultado-subir").addEventListener("click", subirDificuldade);
   $("resultado-compartilhar").addEventListener("click", compartilharResultado);
-  $("resultado-fases").addEventListener("click", () => irParaFases(app.ultimoResultado?.desbloqueou ? app.fase.numero + 1 : null));
 
   $("final-compartilhar").addEventListener("click", compartilharFinal);
-  $("final-fases").addEventListener("click", () => irParaFases());
+  $("final-fases").addEventListener("click", () => irParaMapas());
 
   $("vol-efeitos").addEventListener("change", () => som.bipe("estrela"));
 
@@ -537,21 +605,17 @@ function ligarInterface() {
 }
 
 async function iniciar() {
+  if (params.get("zerar") === "1") progresso.zerar();
   ligarInterface();
-  const [manifest, fasesJson] = await Promise.all([
+  const [manifest, mapasJson] = await Promise.all([
     carregarJson("assets/manifest.json"),
-    carregarJson("data/fases.json"),
+    carregarJson("data/mapas.json"),
   ]);
   app.manifest = manifest;
   app.versaoAssets = manifest.gerado ? `?v=${String(manifest.gerado).replace(/\D/g, "")}` : "";
   app.idx = indexarManifest(manifest);
-  app.fases = fasesJson.fases;
-  app.cta = fasesJson.cta;
+  app.mapas = indexarMapas(mapasJson);
   aplicarVolumes();
-  // nomes das cenas para os cartões (arquivos pequenos)
-  await Promise.all([...new Set(app.fases.map((f) => f.cena))].map(async (id) => {
-    app.cenas.set(id, await carregarJson(`data/cenas/${id}.json`));
-  }));
 
   const ver = params.get("ver") === "1";
   app.cam = new Camera($("palco"), {
@@ -564,12 +628,15 @@ async function iniciar() {
   });
 
   // imagens das telas antes de tirar o carregamento
-  const ui = ["abertura_fundo_paisagem", "abertura_fundo_retrato", "icone_estrela", "icone_estrela_vazia", "icone_cadeado"]
+  const ui = ["abertura_fundo_paisagem", "abertura_fundo_retrato", "icone_estrela", "icone_estrela_vazia", "icone_cadeado",
+    ...app.mapas.jogaveis.map((m) => `${m.id}_fundo_mini`), ...app.mapas.bloqueados.map((m) => `${m.id}_bloqueado_mini`)]
     .map((id) => manifest.assets[id]?.caminho).filter(Boolean);
   await carregarImagens(ui, progressoCarregando);
 
-  if (params.get("fase")) {
-    await iniciarFase(parseInt(params.get("fase"), 10) || 1, params.get("seed"));
+  const mapaUrl = app.mapas.mapa(params.get("mapa"));
+  if (mapaUrl?.jogavel) {
+    const dif = app.mapas.dificuldade(params.get("dif"))?.id ?? progresso.ultimaDificuldade(app.mapas.dificuldadePadrao);
+    await iniciarPartida(mapaUrl.id, dif, params.get("seed"));
   } else {
     mostrarTela("tela-abertura");
     musicaMenu();          // só anota: começa no primeiro toque
