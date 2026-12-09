@@ -235,8 +235,8 @@ export function indexarManifest(manifest) {
 /** Caminhos de todas as imagens que a partida precisa. */
 export function assetsDaFase(fase, cena, idx) {
   const lista = new Set([cena.fundo]);
-  cena.frente.forEach((f) => lista.add(f.img));
-  Object.keys(cena.multidao).forEach((t) => idx.pessoas(t).forEach((a) => lista.add(a.caminho)));
+  (cena.frente ?? []).forEach((f) => lista.add(f.img));
+  Object.keys({ ...cena.multidao, ...cena.multidaoExtra }).forEach((t) => idx.pessoas(t).forEach((a) => lista.add(a.caminho)));
   Object.keys(fase.iscas).forEach((t) => idx.iscas(t).forEach((a) => lista.add(a.caminho)));
   fase.poses.forEach((p) => idx.pose(p) && lista.add(idx.pose(p).caminho));
   if (idx.pose("comemorando")) lista.add(idx.pose("comemorando").caminho);
@@ -268,11 +268,12 @@ export class Cena {
     // sem visão inicial (prévia do editor): supõe um celular em pé vendo a altura toda
     this.visaoInicial = visaoInicial;
     this.larguraTela = visaoInicial?.w ?? this.altura * (9 / 19.5);
-    this.grade = cena.grade ?? null;
+    // "tintForca" é aceito como sinônimo de "forca"
+    this.grade = cena.grade ? { ...cena.grade, forca: cena.grade.forca ?? cena.grade.tintForca ?? 0 } : null;
     this.avisos = [];
 
-    this.zonas = cena.zonas.map((z) => ({ pol: z.poligono, area: areaPoligono(z.poligono), caixa: caixaPoligono(z.poligono) }));
-    this.frente = cena.frente.map((f) => this._objetoFrente(f)).filter(Boolean).sort((a, b) => a.y - b.y);
+    this.zonas = (cena.zonas ?? []).map((z) => ({ pol: z.poligono, area: areaPoligono(z.poligono), caixa: caixaPoligono(z.poligono) }));
+    this.frente = (cena.frente ?? []).map((f) => this._objetoFrente(f)).filter(Boolean).sort((a, b) => a.y - b.y);
     this.figurantes = [];
     this.cashbot = null;
 

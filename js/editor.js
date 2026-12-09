@@ -12,12 +12,14 @@
 // O rascunho fica salvo no navegador (localStorage) por cena até você descartar.
 
 import { Camera } from "./camera.js";
-import { Cena, indexarManifest, assetsDaFase, alturaAdultoEm } from "./cena.js";
+import { indexarManifest, assetsDaFase, alturaAdultoEm } from "./cena.js";
+import { criarCena } from "./arquibancada.js";
+import { modoArquibancada, PAINEL_ARQUIBANCADA, AJUDA_ARQUIBANCADA } from "./editor_arquibancada.js";
 import { novaSemente } from "./rng.js";
 import { aplicarIcone } from "./icones.js";
 import { indexarMapas, configPartida } from "./mapas.js";
 
-const CENAS = ["escritorio", "cidade", "praia"];   // mapas jogáveis da demo
+const CENAS = ["escritorio", "cidade", "praia", "estadio"];   // mapas com cena editável
 const RAIO_ALCA = 10;               // px de tela para pegar vértice/esconderijo
 const CHAVE_RASCUNHO = (id) => `cadeCashbot.editor.${id}`;
 
@@ -51,8 +53,11 @@ const PAINEL = `
   <label class="editor__campo">Cena
     <select id="ed-cena"></select>
   </label>
-  <div class="editor__secao">Calibração <small>(C + clique na cabeça, depois no pé de uma pessoa do fundo)</small></div>
-  <div class="editor__calib" id="ed-calib"></div>
+  <div id="ed-perspectiva">
+    <div class="editor__secao">Calibração <small>(C + clique na cabeça, depois no pé de uma pessoa do fundo)</small></div>
+    <div class="editor__calib" id="ed-calib"></div>
+  </div>
+  <div id="ed-arq" hidden>${PAINEL_ARQUIBANCADA}</div>
   <div class="editor__info" id="ed-horizonte"></div>
 
   <div class="editor__secao">Cor do mapa <small>(aplicada em todos os sprites)</small></div>
@@ -84,7 +89,8 @@ const PAINEL = `
 
   <details class="editor__ajuda" open>
     <summary>Atalhos</summary>
-    <ul>
+    <ul id="ed-ajuda-arq" hidden>${AJUDA_ARQUIBANCADA}</ul>
+    <ul id="ed-ajuda-persp">
       <li><b>clique</b>: vértice da nova zona · <b>Enter</b> fecha · <b>Esc</b> cancela</li>
       <li><b>Alt + clique</b> na borda de uma zona: insere vértice</li>
       <li><b>C + clique</b> na cabeça e depois no pé: ponto de calibração (altura de um adulto)</li>
@@ -140,6 +146,9 @@ export async function iniciarEditor() {
   $("zoom-menos").addEventListener("click", () => cam.zoomNoPonto(1 / 1.5, undefined, undefined, true));
 
   // ---------------------------------------------------------------- utilidades
+  // modo arquibancada (Estádio): criado depois das funções abaixo
+  let modoArq = null;
+  const arq = () => (ed.dados?.tipo === "arquibancada" ? modoArq : null);
 
   const assetDe = (caminho) => idx.porCaminho.get(caminho);
 
@@ -180,6 +189,7 @@ export async function iniciarEditor() {
   }
 
   function jsonFinal() {
+    if (arq()) return arq().jsonFinal();
     const d = ed.dados;
     return {
       id: d.id,
@@ -222,7 +232,19 @@ export async function iniciarEditor() {
     ed.dados = structuredClone(rascunho ?? ed.original);
     ed.dados.esconderijos ??= [];
     ed.dados.grade = { ...GRADE_PADRAO, ...(ed.dados.grade ?? {}) };
+    if (ed.dados.grade.forca == null || (ed.dados.grade.tintForca != null && !ed.dados.grade.forca)) {
+      ed.dados.grade.forca = ed.dados.grade.tintForca ?? 0;
+    }
+    delete ed.dados.grade.tintForca;
     ed.calibCabeca = null;
+    ed.dados.frente ??= [];
+    ed.dados.zonas ??= [];
+    const ehArq = ed.dados.tipo === "arquibancada";
+    $("ed-arq").hidden = !ehArq;
+    $("ed-perspectiva").hidden = ehArq;
+    $("ed-ajuda-arq").hidden = !ehArq;
+    $("ed-ajuda-persp").hidden = ehArq;
+    if (ehArq) modoArq.normalizar();
 
     const objetos = Object.values(manifest.assets).filter((a) => a.grupo === "frente" && a.tema === id);
     const caminhos = [ed.dados.fundo, ...objetos.map((a) => a.caminho), ...ed.dados.frente.map((f) => f.img)];
@@ -240,7 +262,7 @@ export async function iniciarEditor() {
     const fundoInfo = assetDe(ed.dados.fundo);
     cam.definirFonte(ed.imagens.get(ed.dados.fundo), fundoInfo.largura, fundoInfo.altura);
     cam.animarPara({ cx: cam.largura / 2, cy: cam.altura / 2, escala: cam.escalaMin }, 0);
-    garantirCalibracao(ed.dados);
+    if (!ehArq) garantirCalibracao(ed.dados);
 
     // lista de objetos de frente
     ed.objetoAtual = objetos[0]?.caminho ?? null;
@@ -254,7 +276,7 @@ export async function iniciarEditor() {
     }));
 
     // pré-visualizar: uma opção por dificuldade do mapa desta cena
-    const mapa = mapas.jogaveis.find((m) => m.cena === id) ?? mapas.jogaveis[0];
+    const mapa = mapas.mapas.find((m) => m.cena === id && m.dificuldades) ?? mapas.jogaveis[0];
     $("ed-fase").innerHTML = mapas.dificuldades.map((d) => {
       const n = mapa.dificuldades[d.id];
       return `<option value="${mapa.id}|${d.id}">${d.nome} (${n.pessoas} pessoas, ${n.impostores} impostores)</option>`;
@@ -266,6 +288,11 @@ export async function iniciarEditor() {
   }
 
   function atualizarPainel() {
+    if (arq()) {
+      $("ed-objetos").querySelectorAll("button").forEach((b) => b.classList.toggle("ativo", b.dataset.img === ed.objetoAtual));
+      atualizarCor();
+      return arq().atualizarPainel();
+    }
     const d = ed.dados;
     const pts = [...d.calibracao].map((c, i) => ({ ...c, i })).sort((a, b) => a.y - b.y);
     $("ed-calib").innerHTML = pts.map((c) => `
@@ -278,13 +305,7 @@ export async function iniciarEditor() {
       ed.sel = null;
       mudou();
     }));
-    const g = d.grade;
-    if (document.activeElement?.closest?.(".editor__linha--cor") == null) {
-      $("ed-brilho").value = g.brilho;
-      $("ed-sat").value = g.saturacao;
-      $("ed-tint").value = g.tint.toLowerCase();
-      $("ed-forca").value = g.forca;
-    }
+    atualizarCor();
     $("ed-horizonte").textContent =
       `${d.zonas.length} zona(s) · ${d.frente.length} objeto(s) · ${d.esconderijos.length} esconderijo(s)` +
       (ed.construindo.length ? ` · nova zona: ${ed.construindo.length} vértice(s)` : "") +
@@ -310,7 +331,18 @@ export async function iniciarEditor() {
 
   // ---------------------------------------------------------------- acertar coisas
 
+  function atualizarCor() {
+    const g = ed.dados.grade;
+    if (document.activeElement?.closest?.(".editor__linha--cor") == null) {
+      $("ed-brilho").value = g.brilho;
+      $("ed-sat").value = g.saturacao;
+      $("ed-tint").value = g.tint.toLowerCase();
+      $("ed-forca").value = g.forca;
+    }
+  }
+
   function acharAlca(x, y) {
+    if (arq()) return arq().acharAlca(x, y);
     const raio = RAIO_ALCA / cam.escala;
     const d = ed.dados;
     for (let i = d.zonas.length - 1; i >= 0; i--) {
@@ -337,6 +369,8 @@ export async function iniciarEditor() {
   }
 
   function capturar(x, y) {
+    if (ed.previa) return null;
+    if (arq()) return arq().capturar(x, y);
     if (ed.previa || ed.teclas.has("h") || ed.teclas.has("f") || ed.teclas.has("c")) return null;
     const alvo = acharAlca(x, y);
     if (!alvo) return null;
@@ -368,6 +402,7 @@ export async function iniciarEditor() {
 
   function aoClicar(x, y, e) {
     if (ed.previa) return;
+    if (arq()) return arq().aoClicar(x, y, e);
     const d = ed.dados;
     if (ed.teclas.has("c")) {
       if (!ed.calibCabeca) {
@@ -421,6 +456,7 @@ export async function iniciarEditor() {
 
   function rolarObjeto(x, y, dy) {
     if (ed.previa) return false;
+    if (arq()) return arq().rolar(x, y, dy);
     const alvo = acharAlca(x, y);
     if (alvo?.tipo !== "frente") return false;
     const f = ed.dados.frente[alvo.i];
@@ -436,6 +472,11 @@ export async function iniciarEditor() {
     if (e.target?.closest?.("input, select, textarea")) return;
     const k = e.key.toLowerCase();
     if (k === "h" || k === "f" || k === "c") ed.teclas.add(k);
+    if (arq()) {
+      if (arq().teclas.includes(k)) ed.teclas.add(k);
+      if (!ed.previa) arq().tecla(e);
+      return;
+    }
     const d = ed.dados;
     if (e.key === "Enter" && ed.construindo.length) {
       if (ed.construindo.length < 3) return status("uma zona precisa de pelo menos 3 vértices");
@@ -534,7 +575,7 @@ export async function iniciarEditor() {
     }));
     const semente = novaSemente();
     const t0 = performance.now();
-    ed.previa = new Cena({ fase, cena: dados, idx, imagens: ed.imagens, semente });
+    ed.previa = criarCena({ fase, cena: dados, idx, imagens: ed.imagens, semente });
     cam.definirFonte(ed.previa.canvas, ed.previa.largura, ed.previa.altura);
     cam.animarPara({ cx: cam.largura / 2, cy: cam.altura / 2, escala: cam.escalaMin }, 0);
     $("ed-previa").textContent = "Voltar a editar";
@@ -558,6 +599,7 @@ export async function iniciarEditor() {
       ctx.strokeRect(r.x, r.y, r.w, r.h);
       return;
     }
+    if (arq()) return arq().desenhar(ctx, c);
 
     // objetos de frente
     d.frente.forEach((f, i) => {
@@ -670,6 +712,8 @@ export async function iniciarEditor() {
     }
   }
 
+  modoArq = modoArquibancada({ ed, cam, assetDe, status, mudou, desenharAsset, $ });
+  modoArq.ligarPainel();
   await abrirCena(ed.idCena);
   $("carregando").classList.add("some");
 }

@@ -1,6 +1,6 @@
 {
  "versao": 5,
- "gerado": "2026-12-09T09:53:16",
+ "gerado": "2026-12-09T18:25:54",
  "paleta": {
   "verde": "#0E791B",
   "amarelo": "#FBD403"
@@ -42,7 +42,10 @@
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_acenando.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#106A1C",
+   "matiz": 128,
+   "fracaoAzul": 0.0
   },
   "cashbot_comemorando": {
    "id": "cashbot_comemorando",
@@ -59,7 +62,10 @@
    "tipo": "corpo",
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_comemorando.png",
-   "categoria": "cashbot"
+   "categoria": "cashbot",
+   "corDominante": "#0D5913",
+   "matiz": 125,
+   "fracaoAzul": 0.0
   },
   "cashbot_coracao": {
    "id": "cashbot_coracao",
@@ -77,7 +83,10 @@
    "metodo": "rembg",
    "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_24_08.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#1C6D2D",
+   "matiz": 133,
+   "fracaoAzul": 0.0
   },
   "cashbot_costas_olhando": {
    "id": "cashbot_costas_olhando",
@@ -95,7 +104,10 @@
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_costas_olhando.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#115F19",
+   "matiz": 126,
+   "fracaoAzul": 0.0
   },
   "cashbot_dormindo": {
    "id": "cashbot_dormindo",
@@ -113,7 +125,10 @@
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_dormindo.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#125D1E",
+   "matiz": 130,
+   "fracaoAzul": 0.0
   },
   "cashbot_espiando": {
    "id": "cashbot_espiando",
@@ -131,7 +146,10 @@
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_espiando.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#106020",
+   "matiz": 132,
+   "fracaoAzul": 0.0
   },
   "cashbot_foguete": {
    "id": "cashbot_foguete",
@@ -148,7 +166,10 @@
    "tipo": "corpo",
    "metodo": "rembg",
    "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_29_47.png",
-   "categoria": "cashbot"
+   "categoria": "cashbot",
+   "corDominante": "#E0C31B",
+   "matiz": 51,
+   "fracaoAzul": 0.0
   },
   "cashbot_lado": {
    "id": "cashbot_lado",
@@ -166,7 +187,10 @@
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_lado.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#10651E",
+   "matiz": 130,
+   "fracaoAzul": 0.0
   },
   "cashbot_lupa": {
    "id": "cashbot_lupa",
@@ -185,7 +209,10 @@
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_lupa.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#10611A",
+   "matiz": 127,
+   "fracaoAzul": 0.001
   },
   "cashbot_pipoca": {
    "id": "cashbot_pipoca",
@@ -203,7 +230,10 @@
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_pipoca.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#11641B",
+   "matiz": 127,
+   "fracaoAzul": 0.0
   },
   "cashbot_placa": {
    "id": "cashbot_placa",
@@ -221,7 +251,10 @@
    "metodo": "rembg",
    "fonte": "ref/ChatGPT Image 12 de mai. de 2026, 11_29_37.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#1F6A33",
+   "matiz": 136,
+   "fracaoAzul": 0.0
   },
   "cashbot_retrato": {
    "id": "cashbot_retrato",
@@ -247,7 +280,10 @@
    "metodo": "alfa",
    "fonte": "cashbot/cashbot_sentado.png",
    "categoria": "cashbot",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#13681E",
+   "matiz": 128,
+   "fracaoAzul": 0.0
   },
   "cidade_fundo": {
    "id": "cidade_fundo",
@@ -297,14 +333,29 @@
    "mapa": "escritorio",
    "tema": "escritorio"
   },
-  "estadio_bloqueado_mini": {
-   "id": "estadio_bloqueado_mini",
-   "caminho": "assets/cenarios/estadio_bloqueado_mini.webp",
+  "estadio_fundo": {
+   "id": "estadio_fundo",
+   "caminho": "assets/cenarios/estadio_fundo.webp",
+   "largura": 3072,
+   "altura": 2048,
+   "original": [
+    1536,
+    1024
+   ],
+   "categoria": "fundo",
+   "grupo": "fundo",
+   "mapa": "estadio",
+   "tema": "estadio"
+  },
+  "estadio_fundo_mini": {
+   "id": "estadio_fundo_mini",
+   "caminho": "assets/cenarios/estadio_fundo_mini.webp",
    "largura": 640,
-   "altura": 360,
-   "categoria": "fundo_bloqueado",
-   "grupo": "fundo_bloqueado",
-   "mapa": "estadio"
+   "altura": 427,
+   "categoria": "fundo_mini",
+   "grupo": "fundo_mini",
+   "mapa": "estadio",
+   "tema": "estadio"
   },
   "fantasia_robo_01": {
    "id": "fantasia_robo_01",
@@ -321,7 +372,10 @@
    "folha": "fantasias_robo",
    "metodo": "alfa",
    "tipoImpostor": "fantasia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#347829",
+   "matiz": 111,
+   "fracaoAzul": 0.0
   },
   "fantasia_robo_02": {
    "id": "fantasia_robo_02",
@@ -338,7 +392,10 @@
    "folha": "fantasias_robo",
    "metodo": "alfa",
    "tipoImpostor": "fantasia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#A64726",
+   "matiz": 17,
+   "fracaoAzul": 0.0
   },
   "fantasia_robo_03": {
    "id": "fantasia_robo_03",
@@ -355,7 +412,10 @@
    "folha": "fantasias_robo",
    "metodo": "alfa",
    "tipoImpostor": "fantasia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#3A802E",
+   "matiz": 110,
+   "fracaoAzul": 0.0
   },
   "fantasia_robo_04": {
    "id": "fantasia_robo_04",
@@ -372,7 +432,10 @@
    "folha": "fantasias_robo",
    "metodo": "alfa",
    "tipoImpostor": "fantasia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#9B552E",
+   "matiz": 21,
+   "fracaoAzul": 0.0
   },
   "fantasia_robo_05": {
    "id": "fantasia_robo_05",
@@ -389,7 +452,10 @@
    "folha": "fantasias_robo",
    "metodo": "alfa",
    "tipoImpostor": "fantasia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#A85C2F",
+   "matiz": 22,
+   "fracaoAzul": 0.0
   },
   "fantasia_robo_06": {
    "id": "fantasia_robo_06",
@@ -406,7 +472,10 @@
    "folha": "fantasias_robo",
    "metodo": "alfa",
    "tipoImpostor": "fantasia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#944F2B",
+   "matiz": 20,
+   "fracaoAzul": 0.0
   },
   "fantasia_robo_07": {
    "id": "fantasia_robo_07",
@@ -423,7 +492,10 @@
    "folha": "fantasias_robo",
    "metodo": "alfa",
    "tipoImpostor": "fantasia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#21832E",
+   "matiz": 128,
+   "fracaoAzul": 0.0
   },
   "fantasia_robo_08": {
    "id": "fantasia_robo_08",
@@ -440,7 +512,10 @@
    "folha": "fantasias_robo",
    "metodo": "alfa",
    "tipoImpostor": "fantasia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#AA4C28",
+   "matiz": 18,
+   "fracaoAzul": 0.002
   },
   "favicon": {
    "id": "favicon",
@@ -470,7 +545,10 @@
    "mapa": "cidade",
    "tema": "cidade",
    "metodo": "alfa",
-   "fonte": "praca_frente.png"
+   "fonte": "praca_frente.png",
+   "corDominante": "#369448",
+   "matiz": 132,
+   "fracaoAzul": 0.11
   },
   "frente_cidade_02": {
    "id": "frente_cidade_02",
@@ -486,7 +564,10 @@
    "mapa": "cidade",
    "tema": "cidade",
    "metodo": "alfa",
-   "fonte": "praca_frente.png"
+   "fonte": "praca_frente.png",
+   "corDominante": "#6A7C07",
+   "matiz": 71,
+   "fracaoAzul": 0.0
   },
   "frente_cidade_03": {
    "id": "frente_cidade_03",
@@ -502,7 +583,10 @@
    "mapa": "cidade",
    "tema": "cidade",
    "metodo": "alfa",
-   "fonte": "praca_frente.png"
+   "fonte": "praca_frente.png",
+   "corDominante": "#CB672B",
+   "matiz": 22,
+   "fracaoAzul": 0.018
   },
   "frente_cidade_04": {
    "id": "frente_cidade_04",
@@ -518,7 +602,10 @@
    "mapa": "cidade",
    "tema": "cidade",
    "metodo": "alfa",
-   "fonte": "praca_frente.png"
+   "fonte": "praca_frente.png",
+   "corDominante": "#DB6D21",
+   "matiz": 24,
+   "fracaoAzul": 0.047
   },
   "frente_cidade_05": {
    "id": "frente_cidade_05",
@@ -534,7 +621,10 @@
    "mapa": "cidade",
    "tema": "cidade",
    "metodo": "alfa",
-   "fonte": "praca_frente.png"
+   "fonte": "praca_frente.png",
+   "corDominante": "#DE1B0C",
+   "matiz": 4,
+   "fracaoAzul": 0.002
   },
   "frente_escritorio_01": {
    "id": "frente_escritorio_01",
@@ -550,7 +640,10 @@
    "mapa": "escritorio",
    "tema": "escritorio",
    "metodo": "alfa",
-   "fonte": "escritorio_frente.png"
+   "fonte": "escritorio_frente.png",
+   "corDominante": "#687A09",
+   "matiz": 71,
+   "fracaoAzul": 0.0
   },
   "frente_escritorio_02": {
    "id": "frente_escritorio_02",
@@ -566,7 +659,10 @@
    "mapa": "escritorio",
    "tema": "escritorio",
    "metodo": "alfa",
-   "fonte": "escritorio_frente.png"
+   "fonte": "escritorio_frente.png",
+   "corDominante": "#F6B603",
+   "matiz": 44,
+   "fracaoAzul": 0.0
   },
   "frente_escritorio_03": {
    "id": "frente_escritorio_03",
@@ -582,7 +678,10 @@
    "mapa": "escritorio",
    "tema": "escritorio",
    "metodo": "alfa",
-   "fonte": "escritorio_frente.png"
+   "fonte": "escritorio_frente.png",
+   "corDominante": "#4988D2",
+   "matiz": 213,
+   "fracaoAzul": 0.987
   },
   "frente_escritorio_04": {
    "id": "frente_escritorio_04",
@@ -598,7 +697,10 @@
    "mapa": "escritorio",
    "tema": "escritorio",
    "metodo": "alfa",
-   "fonte": "escritorio_frente.png"
+   "fonte": "escritorio_frente.png",
+   "corDominante": "#B97134",
+   "matiz": 27,
+   "fracaoAzul": 0.0
   },
   "frente_escritorio_05": {
    "id": "frente_escritorio_05",
@@ -614,7 +716,130 @@
    "mapa": "escritorio",
    "tema": "escritorio",
    "metodo": "alfa",
-   "fonte": "escritorio_frente.png"
+   "fonte": "escritorio_frente.png",
+   "corDominante": "#3A6627",
+   "matiz": 102,
+   "fracaoAzul": 0.0
+  },
+  "frente_estadio_01": {
+   "id": "frente_estadio_01",
+   "caminho": "assets/cenarios/frente_estadio_01.webp",
+   "largura": 879,
+   "altura": 900,
+   "base": [
+    438,
+    900
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "estadio",
+   "tema": "estadio",
+   "metodo": "alfa",
+   "fonte": "estadio_frente.png",
+   "alturaRel": 1.1,
+   "corDominante": "#BA0C11",
+   "matiz": 358,
+   "fracaoAzul": 0.0
+  },
+  "frente_estadio_02": {
+   "id": "frente_estadio_02",
+   "caminho": "assets/cenarios/frente_estadio_02.webp",
+   "largura": 1188,
+   "altura": 478,
+   "base": [
+    593,
+    478
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "estadio",
+   "tema": "estadio",
+   "metodo": "alfa",
+   "fonte": "estadio_frente.png",
+   "alturaRel": 0.55,
+   "corDominante": "#EF5C07",
+   "matiz": 22,
+   "fracaoAzul": 0.0
+  },
+  "frente_estadio_03": {
+   "id": "frente_estadio_03",
+   "caminho": "assets/cenarios/frente_estadio_03.webp",
+   "largura": 567,
+   "altura": 900,
+   "base": [
+    305,
+    900
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "estadio",
+   "tema": "estadio",
+   "metodo": "alfa",
+   "fonte": "estadio_frente.png",
+   "alturaRel": 0.9,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
+  },
+  "frente_estadio_04": {
+   "id": "frente_estadio_04",
+   "caminho": "assets/cenarios/frente_estadio_04.webp",
+   "largura": 558,
+   "altura": 870,
+   "base": [
+    316,
+    870
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "estadio",
+   "tema": "estadio",
+   "metodo": "alfa",
+   "fonte": "estadio_frente.png",
+   "alturaRel": 0.5,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
+  },
+  "frente_estadio_05": {
+   "id": "frente_estadio_05",
+   "caminho": "assets/cenarios/frente_estadio_05.webp",
+   "largura": 666,
+   "altura": 872,
+   "base": [
+    286,
+    872
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "estadio",
+   "tema": "estadio",
+   "metodo": "alfa",
+   "fonte": "estadio_frente.png",
+   "alturaRel": 0.5,
+   "corDominante": "#CA241A",
+   "matiz": 3,
+   "fracaoAzul": 0.0
+  },
+  "frente_estadio_06": {
+   "id": "frente_estadio_06",
+   "caminho": "assets/cenarios/frente_estadio_06.webp",
+   "largura": 1268,
+   "altura": 694,
+   "base": [
+    633,
+    694
+   ],
+   "categoria": "frente",
+   "grupo": "frente",
+   "mapa": "estadio",
+   "tema": "estadio",
+   "metodo": "alfa",
+   "fonte": "estadio_frente.png",
+   "alturaRel": 0.5,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "frente_praia_01": {
    "id": "frente_praia_01",
@@ -630,7 +855,10 @@
    "mapa": "praia",
    "tema": "praia",
    "metodo": "alfa",
-   "fonte": "praia_frente.png"
+   "fonte": "praia_frente.png",
+   "corDominante": "#D73C12",
+   "matiz": 12,
+   "fracaoAzul": 0.262
   },
   "frente_praia_02": {
    "id": "frente_praia_02",
@@ -646,7 +874,10 @@
    "mapa": "praia",
    "tema": "praia",
    "metodo": "alfa",
-   "fonte": "praia_frente.png"
+   "fonte": "praia_frente.png",
+   "corDominante": "#D78F38",
+   "matiz": 33,
+   "fracaoAzul": 0.0
   },
   "frente_praia_03": {
    "id": "frente_praia_03",
@@ -662,7 +893,10 @@
    "mapa": "praia",
    "tema": "praia",
    "metodo": "alfa",
-   "fonte": "praia_frente.png"
+   "fonte": "praia_frente.png",
+   "corDominante": "#F5B605",
+   "matiz": 44,
+   "fracaoAzul": 0.421
   },
   "frente_praia_04": {
    "id": "frente_praia_04",
@@ -678,7 +912,10 @@
    "mapa": "praia",
    "tema": "praia",
    "metodo": "alfa",
-   "fonte": "praia_frente.png"
+   "fonte": "praia_frente.png",
+   "corDominante": "#778C05",
+   "matiz": 71,
+   "fracaoAzul": 0.0
   },
   "frente_praia_05": {
    "id": "frente_praia_05",
@@ -694,7 +931,10 @@
    "mapa": "praia",
    "tema": "praia",
    "metodo": "alfa",
-   "fonte": "praia_frente.png"
+   "fonte": "praia_frente.png",
+   "corDominante": "#EFA805",
+   "matiz": 42,
+   "fracaoAzul": 0.0
   },
   "icone-192": {
    "id": "icone-192",
@@ -773,7 +1013,10 @@
    "folha": "iscas_cinza",
    "metodo": "alfa",
    "tipoImpostor": "concorrencia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "isca_cinza_02": {
    "id": "isca_cinza_02",
@@ -790,7 +1033,10 @@
    "folha": "iscas_cinza",
    "metodo": "alfa",
    "tipoImpostor": "concorrencia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "isca_cinza_03": {
    "id": "isca_cinza_03",
@@ -807,7 +1053,10 @@
    "folha": "iscas_cinza",
    "metodo": "alfa",
    "tipoImpostor": "concorrencia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "isca_cinza_04": {
    "id": "isca_cinza_04",
@@ -824,7 +1073,10 @@
    "folha": "iscas_cinza",
    "metodo": "alfa",
    "tipoImpostor": "concorrencia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "isca_cinza_05": {
    "id": "isca_cinza_05",
@@ -841,7 +1093,10 @@
    "folha": "iscas_cinza",
    "metodo": "alfa",
    "tipoImpostor": "concorrencia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "isca_cinza_06": {
    "id": "isca_cinza_06",
@@ -858,7 +1113,10 @@
    "folha": "iscas_cinza",
    "metodo": "alfa",
    "tipoImpostor": "concorrencia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "isca_cinza_07": {
    "id": "isca_cinza_07",
@@ -875,7 +1133,10 @@
    "folha": "iscas_cinza",
    "metodo": "alfa",
    "tipoImpostor": "concorrencia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "isca_cinza_08": {
    "id": "isca_cinza_08",
@@ -892,7 +1153,10 @@
    "folha": "iscas_cinza",
    "metodo": "alfa",
    "tipoImpostor": "concorrencia",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": null,
+   "matiz": null,
+   "fracaoAzul": 0.0
   },
   "isca_cores1_01": {
    "id": "isca_cores1_01",
@@ -909,7 +1173,10 @@
    "folha": "iscas_cores_1",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#0D376B",
+   "matiz": 214,
+   "fracaoAzul": 0.692
   },
   "isca_cores1_02": {
    "id": "isca_cores1_02",
@@ -926,7 +1193,10 @@
    "folha": "iscas_cores_1",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#96231C",
+   "matiz": 4,
+   "fracaoAzul": 0.0
   },
   "isca_cores1_03": {
    "id": "isca_cores1_03",
@@ -943,7 +1213,10 @@
    "folha": "iscas_cores_1",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#69347D",
+   "matiz": 283,
+   "fracaoAzul": 0.0
   },
   "isca_cores1_04": {
    "id": "isca_cores1_04",
@@ -960,7 +1233,10 @@
    "folha": "iscas_cores_1",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#1D7F9D",
+   "matiz": 194,
+   "fracaoAzul": 0.999
   },
   "isca_cores1_05": {
    "id": "isca_cores1_05",
@@ -977,7 +1253,10 @@
    "folha": "iscas_cores_1",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#85421C",
+   "matiz": 20,
+   "fracaoAzul": 0.0
   },
   "isca_cores1_06": {
    "id": "isca_cores1_06",
@@ -994,7 +1273,10 @@
    "folha": "iscas_cores_1",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#B7882F",
+   "matiz": 39,
+   "fracaoAzul": 0.001
   },
   "isca_cores1_07": {
    "id": "isca_cores1_07",
@@ -1011,7 +1293,10 @@
    "folha": "iscas_cores_1",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#1F645C",
+   "matiz": 173,
+   "fracaoAzul": 0.007
   },
   "isca_cores1_08": {
    "id": "isca_cores1_08",
@@ -1028,7 +1313,10 @@
    "folha": "iscas_cores_1",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#7A2B33",
+   "matiz": 354,
+   "fracaoAzul": 0.0
   },
   "isca_cores2_01": {
    "id": "isca_cores2_01",
@@ -1045,7 +1333,10 @@
    "folha": "iscas_cores_2",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#09366E",
+   "matiz": 214,
+   "fracaoAzul": 0.727
   },
   "isca_cores2_02": {
    "id": "isca_cores2_02",
@@ -1062,7 +1353,10 @@
    "folha": "iscas_cores_2",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#8A0F15",
+   "matiz": 357,
+   "fracaoAzul": 0.0
   },
   "isca_cores2_03": {
    "id": "isca_cores2_03",
@@ -1079,7 +1373,10 @@
    "folha": "iscas_cores_2",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#522167",
+   "matiz": 283,
+   "fracaoAzul": 0.0
   },
   "isca_cores2_04": {
    "id": "isca_cores2_04",
@@ -1096,7 +1393,10 @@
    "folha": "iscas_cores_2",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#165B6C",
+   "matiz": 192,
+   "fracaoAzul": 0.978
   },
   "isca_cores2_05": {
    "id": "isca_cores2_05",
@@ -1113,7 +1413,10 @@
    "folha": "iscas_cores_2",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#A14508",
+   "matiz": 23,
+   "fracaoAzul": 0.0
   },
   "isca_cores2_06": {
    "id": "isca_cores2_06",
@@ -1130,7 +1433,10 @@
    "folha": "iscas_cores_2",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#B58826",
+   "matiz": 40,
+   "fracaoAzul": 0.0
   },
   "isca_cores2_07": {
    "id": "isca_cores2_07",
@@ -1147,7 +1453,10 @@
    "folha": "iscas_cores_2",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#0A716B",
+   "matiz": 176,
+   "fracaoAzul": 0.009
   },
   "isca_cores2_08": {
    "id": "isca_cores2_08",
@@ -1164,7 +1473,10 @@
    "folha": "iscas_cores_2",
    "metodo": "alfa",
    "tipoImpostor": "colorido",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#6D1628",
+   "matiz": 347,
+   "fracaoAzul": 0.0
   },
   "isca_quase_01": {
    "id": "isca_quase_01",
@@ -1181,7 +1493,10 @@
    "folha": "iscas_quase",
    "metodo": "alfa",
    "tipoImpostor": "quase",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#0E681A",
+   "matiz": 128,
+   "fracaoAzul": 0.0
   },
   "isca_quase_02": {
    "id": "isca_quase_02",
@@ -1198,7 +1513,10 @@
    "folha": "iscas_quase",
    "metodo": "alfa",
    "tipoImpostor": "quase",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#0F691D",
+   "matiz": 129,
+   "fracaoAzul": 0.037
   },
   "isca_quase_03": {
    "id": "isca_quase_03",
@@ -1215,7 +1533,10 @@
    "folha": "iscas_quase",
    "metodo": "alfa",
    "tipoImpostor": "quase",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#116C1F",
+   "matiz": 129,
+   "fracaoAzul": 0.0
   },
   "isca_quase_04": {
    "id": "isca_quase_04",
@@ -1232,7 +1553,10 @@
    "folha": "iscas_quase",
    "metodo": "alfa",
    "tipoImpostor": "quase",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#126F20",
+   "matiz": 128,
+   "fracaoAzul": 0.0
   },
   "isca_quase_05": {
    "id": "isca_quase_05",
@@ -1249,7 +1573,10 @@
    "folha": "iscas_quase",
    "metodo": "alfa",
    "tipoImpostor": "quase",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#0E671B",
+   "matiz": 129,
+   "fracaoAzul": 0.0
   },
   "isca_quase_06": {
    "id": "isca_quase_06",
@@ -1266,7 +1593,10 @@
    "folha": "iscas_quase",
    "metodo": "alfa",
    "tipoImpostor": "quase",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#0F691F",
+   "matiz": 130,
+   "fracaoAzul": 0.308
   },
   "isca_quase_07": {
    "id": "isca_quase_07",
@@ -1283,7 +1613,10 @@
    "folha": "iscas_quase",
    "metodo": "alfa",
    "tipoImpostor": "quase",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#0F691D",
+   "matiz": 129,
+   "fracaoAzul": 0.0
   },
   "isca_quase_08": {
    "id": "isca_quase_08",
@@ -1300,7 +1633,10 @@
    "folha": "iscas_quase",
    "metodo": "alfa",
    "tipoImpostor": "quase",
-   "alturaRel": 0.75
+   "alturaRel": 0.75,
+   "corDominante": "#106C1F",
+   "matiz": 130,
+   "fracaoAzul": 0.0
   },
   "jingle_derrota": {
    "id": "jingle_derrota",
@@ -1355,6 +1691,15 @@
    "grupo": "audio",
    "tipo": "musica"
   },
+  "musica_estadio": {
+   "id": "musica_estadio",
+   "caminho": "assets/audio/musica_estadio.mp3",
+   "duracao": 125.0,
+   "tamanhoKB": 2263,
+   "categoria": "audio",
+   "grupo": "audio",
+   "tipo": "musica"
+  },
   "musica_menu": {
    "id": "musica_menu",
    "caminho": "assets/audio/musica_menu.mp3",
@@ -1397,7 +1742,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#744121",
+   "matiz": 23,
+   "fracaoAzul": 0.0
   },
   "pessoa_cidade_a_02": {
    "id": "pessoa_cidade_a_02",
@@ -1416,7 +1764,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#BD6134",
+   "matiz": 19,
+   "fracaoAzul": 0.0
   },
   "pessoa_cidade_a_03": {
    "id": "pessoa_cidade_a_03",
@@ -1435,7 +1786,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#A1592F",
+   "matiz": 22,
+   "fracaoAzul": 0.079
   },
   "pessoa_cidade_a_04": {
    "id": "pessoa_cidade_a_04",
@@ -1454,7 +1808,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#2C3E73",
+   "matiz": 225,
+   "fracaoAzul": 0.552
   },
   "pessoa_cidade_a_05": {
    "id": "pessoa_cidade_a_05",
@@ -1473,7 +1830,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#3E507F",
+   "matiz": 224,
+   "fracaoAzul": 0.873
   },
   "pessoa_cidade_a_06": {
    "id": "pessoa_cidade_a_06",
@@ -1492,7 +1852,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#8D343F",
+   "matiz": 352,
+   "fracaoAzul": 0.228
   },
   "pessoa_cidade_a_07": {
    "id": "pessoa_cidade_a_07",
@@ -1511,7 +1874,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#4969B0",
+   "matiz": 222,
+   "fracaoAzul": 0.823
   },
   "pessoa_cidade_a_08": {
    "id": "pessoa_cidade_a_08",
@@ -1530,7 +1896,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#9C532F",
+   "matiz": 19,
+   "fracaoAzul": 0.014
   },
   "pessoa_cidade_b_01": {
    "id": "pessoa_cidade_b_01",
@@ -1549,7 +1918,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#8D4C2A",
+   "matiz": 20,
+   "fracaoAzul": 0.0
   },
   "pessoa_cidade_b_02": {
    "id": "pessoa_cidade_b_02",
@@ -1568,7 +1940,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#C43727",
+   "matiz": 6,
+   "fracaoAzul": 0.0
   },
   "pessoa_cidade_b_03": {
    "id": "pessoa_cidade_b_03",
@@ -1587,7 +1962,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#434F73",
+   "matiz": 229,
+   "fracaoAzul": 0.425
   },
   "pessoa_cidade_b_04": {
    "id": "pessoa_cidade_b_04",
@@ -1606,7 +1984,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#8E4828",
+   "matiz": 19,
+   "fracaoAzul": 0.213
   },
   "pessoa_cidade_b_05": {
    "id": "pessoa_cidade_b_05",
@@ -1625,7 +2006,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#A55A33",
+   "matiz": 20,
+   "fracaoAzul": 0.485
   },
   "pessoa_cidade_b_06": {
    "id": "pessoa_cidade_b_06",
@@ -1644,7 +2028,10 @@
    "faixa": "crianca",
    "alturaRel": 0.65,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#C24C30",
+   "matiz": 13,
+   "fracaoAzul": 0.133
   },
   "pessoa_cidade_b_07": {
    "id": "pessoa_cidade_b_07",
@@ -1663,7 +2050,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#7E4425",
+   "matiz": 20,
+   "fracaoAzul": 0.0
   },
   "pessoa_cidade_b_08": {
    "id": "pessoa_cidade_b_08",
@@ -1682,7 +2072,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#AD5D30",
+   "matiz": 21,
+   "fracaoAzul": 0.0
   },
   "pessoa_cidade_c_01": {
    "id": "pessoa_cidade_c_01",
@@ -1701,7 +2094,10 @@
    "faixa": "crianca",
    "alturaRel": 0.65,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#BF6639",
+   "matiz": 20,
+   "fracaoAzul": 0.225
   },
   "pessoa_cidade_c_02": {
    "id": "pessoa_cidade_c_02",
@@ -1720,7 +2116,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#844727",
+   "matiz": 21,
+   "fracaoAzul": 0.006
   },
   "pessoa_cidade_c_03": {
    "id": "pessoa_cidade_c_03",
@@ -1739,7 +2138,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#AB592C",
+   "matiz": 21,
+   "fracaoAzul": 0.0
   },
   "pessoa_cidade_c_04": {
    "id": "pessoa_cidade_c_04",
@@ -1758,7 +2160,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#A64E28",
+   "matiz": 18,
+   "fracaoAzul": 0.005
   },
   "pessoa_cidade_c_05": {
    "id": "pessoa_cidade_c_05",
@@ -1777,7 +2182,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#B55F37",
+   "matiz": 18,
+   "fracaoAzul": 0.012
   },
   "pessoa_cidade_c_06": {
    "id": "pessoa_cidade_c_06",
@@ -1796,7 +2204,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#BD3929",
+   "matiz": 7,
+   "fracaoAzul": 0.052
   },
   "pessoa_cidade_c_07": {
    "id": "pessoa_cidade_c_07",
@@ -1815,7 +2226,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#B86634",
+   "matiz": 23,
+   "fracaoAzul": 0.332
   },
   "pessoa_cidade_c_08": {
    "id": "pessoa_cidade_c_08",
@@ -1834,7 +2248,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "cidade",
-   "tema": "cidade"
+   "tema": "cidade",
+   "corDominante": "#812F3C",
+   "matiz": 351,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_a_01": {
    "id": "pessoa_escritorio_a_01",
@@ -1853,7 +2270,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#EBA311",
+   "matiz": 40,
+   "fracaoAzul": 0.028
   },
   "pessoa_escritorio_a_02": {
    "id": "pessoa_escritorio_a_02",
@@ -1872,7 +2292,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#7B3F21",
+   "matiz": 20,
+   "fracaoAzul": 0.445
   },
   "pessoa_escritorio_a_03": {
    "id": "pessoa_escritorio_a_03",
@@ -1891,7 +2314,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#924E2A",
+   "matiz": 20,
+   "fracaoAzul": 0.001
   },
   "pessoa_escritorio_a_04": {
    "id": "pessoa_escritorio_a_04",
@@ -1910,7 +2336,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#AC5C31",
+   "matiz": 21,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_a_05": {
    "id": "pessoa_escritorio_a_05",
@@ -1929,7 +2358,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#76212A",
+   "matiz": 354,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_a_06": {
    "id": "pessoa_escritorio_a_06",
@@ -1948,7 +2380,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#904D2A",
+   "matiz": 21,
+   "fracaoAzul": 0.433
   },
   "pessoa_escritorio_a_07": {
    "id": "pessoa_escritorio_a_07",
@@ -1967,7 +2402,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#3F4969",
+   "matiz": 228,
+   "fracaoAzul": 0.757
   },
   "pessoa_escritorio_a_08": {
    "id": "pessoa_escritorio_a_08",
@@ -1986,7 +2424,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#C15415",
+   "matiz": 22,
+   "fracaoAzul": 0.04
   },
   "pessoa_escritorio_b_01": {
    "id": "pessoa_escritorio_b_01",
@@ -2005,7 +2446,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#A35932",
+   "matiz": 20,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_b_02": {
    "id": "pessoa_escritorio_b_02",
@@ -2024,7 +2468,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#91452D",
+   "matiz": 13,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_b_03": {
    "id": "pessoa_escritorio_b_03",
@@ -2043,7 +2490,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#7C4393",
+   "matiz": 283,
+   "fracaoAzul": 0.028
   },
   "pessoa_escritorio_b_04": {
    "id": "pessoa_escritorio_b_04",
@@ -2062,7 +2512,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#2C4276",
+   "matiz": 222,
+   "fracaoAzul": 0.659
   },
   "pessoa_escritorio_b_05": {
    "id": "pessoa_escritorio_b_05",
@@ -2081,7 +2534,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#A74D1E",
+   "matiz": 20,
+   "fracaoAzul": 0.352
   },
   "pessoa_escritorio_b_06": {
    "id": "pessoa_escritorio_b_06",
@@ -2100,7 +2556,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#E79E19",
+   "matiz": 38,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_b_07": {
    "id": "pessoa_escritorio_b_07",
@@ -2119,7 +2578,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#BD5462",
+   "matiz": 352,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_b_08": {
    "id": "pessoa_escritorio_b_08",
@@ -2138,7 +2600,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#E16D25",
+   "matiz": 23,
+   "fracaoAzul": 0.226
   },
   "pessoa_escritorio_c_01": {
    "id": "pessoa_escritorio_c_01",
@@ -2157,7 +2622,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#94502A",
+   "matiz": 21,
+   "fracaoAzul": 0.196
   },
   "pessoa_escritorio_c_02": {
    "id": "pessoa_escritorio_c_02",
@@ -2176,7 +2644,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#B26131",
+   "matiz": 22,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_c_03": {
    "id": "pessoa_escritorio_c_03",
@@ -2195,7 +2666,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#9F572D",
+   "matiz": 21,
+   "fracaoAzul": 0.48
   },
   "pessoa_escritorio_c_04": {
    "id": "pessoa_escritorio_c_04",
@@ -2214,7 +2688,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#8C4B28",
+   "matiz": 21,
+   "fracaoAzul": 0.0
   },
   "pessoa_escritorio_c_05": {
    "id": "pessoa_escritorio_c_05",
@@ -2233,7 +2710,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#A97412",
+   "matiz": 38,
+   "fracaoAzul": 0.288
   },
   "pessoa_escritorio_c_06": {
    "id": "pessoa_escritorio_c_06",
@@ -2252,7 +2732,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#424F86",
+   "matiz": 229,
+   "fracaoAzul": 0.681
   },
   "pessoa_escritorio_c_07": {
    "id": "pessoa_escritorio_c_07",
@@ -2271,7 +2754,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#954F2A",
+   "matiz": 21,
+   "fracaoAzul": 0.002
   },
   "pessoa_escritorio_c_08": {
    "id": "pessoa_escritorio_c_08",
@@ -2290,7 +2776,538 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "escritorio",
-   "tema": "escritorio"
+   "tema": "escritorio",
+   "corDominante": "#AB432A",
+   "matiz": 12,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_a_01": {
+   "id": "pessoa_estadio_a_01",
+   "caminho": "assets/multidao/pessoa_estadio_a_01.webp",
+   "largura": 313,
+   "altura": 512,
+   "pe": [
+    143,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#B1301D",
+   "matiz": 8,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_a_02": {
+   "id": "pessoa_estadio_a_02",
+   "caminho": "assets/multidao/pessoa_estadio_a_02.webp",
+   "largura": 346,
+   "altura": 512,
+   "pe": [
+    194,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#C34817",
+   "matiz": 16,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_a_03": {
+   "id": "pessoa_estadio_a_03",
+   "caminho": "assets/multidao/pessoa_estadio_a_03.webp",
+   "largura": 308,
+   "altura": 512,
+   "pe": [
+    170,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#AD602F",
+   "matiz": 23,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_a_04": {
+   "id": "pessoa_estadio_a_04",
+   "caminho": "assets/multidao/pessoa_estadio_a_04.webp",
+   "largura": 249,
+   "altura": 512,
+   "pe": [
+    122,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#AA4B24",
+   "matiz": 18,
+   "fracaoAzul": 0.027
+  },
+  "pessoa_estadio_a_05": {
+   "id": "pessoa_estadio_a_05",
+   "caminho": "assets/multidao/pessoa_estadio_a_05.webp",
+   "largura": 314,
+   "altura": 512,
+   "pe": [
+    172,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#904C28",
+   "matiz": 21,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_a_06": {
+   "id": "pessoa_estadio_a_06",
+   "caminho": "assets/multidao/pessoa_estadio_a_06.webp",
+   "largura": 297,
+   "altura": 512,
+   "pe": [
+    153,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_a",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#E15A75",
+   "matiz": 348,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_a_07": {
+   "id": "pessoa_estadio_a_07",
+   "caminho": "assets/multidao/pessoa_estadio_a_07.webp",
+   "largura": 294,
+   "altura": 512,
+   "pe": [
+    157,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_a",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#B34323",
+   "matiz": 14,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_a_08": {
+   "id": "pessoa_estadio_a_08",
+   "caminho": "assets/multidao/pessoa_estadio_a_08.webp",
+   "largura": 317,
+   "altura": 512,
+   "pe": [
+    166,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_a",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#BF512E",
+   "matiz": 15,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_b_01": {
+   "id": "pessoa_estadio_b_01",
+   "caminho": "assets/multidao/pessoa_estadio_b_01.webp",
+   "largura": 340,
+   "altura": 512,
+   "pe": [
+    154,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#A93421",
+   "matiz": 9,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_b_02": {
+   "id": "pessoa_estadio_b_02",
+   "caminho": "assets/multidao/pessoa_estadio_b_02.webp",
+   "largura": 224,
+   "altura": 512,
+   "pe": [
+    115,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#AB5C30",
+   "matiz": 21,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_b_03": {
+   "id": "pessoa_estadio_b_03",
+   "caminho": "assets/multidao/pessoa_estadio_b_03.webp",
+   "largura": 271,
+   "altura": 512,
+   "pe": [
+    125,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#7E3721",
+   "matiz": 15,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_b_04": {
+   "id": "pessoa_estadio_b_04",
+   "caminho": "assets/multidao/pessoa_estadio_b_04.webp",
+   "largura": 298,
+   "altura": 512,
+   "pe": [
+    162,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#B9551D",
+   "matiz": 21,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_b_05": {
+   "id": "pessoa_estadio_b_05",
+   "caminho": "assets/multidao/pessoa_estadio_b_05.webp",
+   "largura": 245,
+   "altura": 512,
+   "pe": [
+    127,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#A4552E",
+   "matiz": 19,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_b_06": {
+   "id": "pessoa_estadio_b_06",
+   "caminho": "assets/multidao/pessoa_estadio_b_06.webp",
+   "largura": 259,
+   "altura": 512,
+   "pe": [
+    127,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_b",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#5E2953",
+   "matiz": 312,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_b_07": {
+   "id": "pessoa_estadio_b_07",
+   "caminho": "assets/multidao/pessoa_estadio_b_07.webp",
+   "largura": 309,
+   "altura": 512,
+   "pe": [
+    173,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_b",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#854328",
+   "matiz": 15,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_b_08": {
+   "id": "pessoa_estadio_b_08",
+   "caminho": "assets/multidao/pessoa_estadio_b_08.webp",
+   "largura": 278,
+   "altura": 512,
+   "pe": [
+    138,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_b",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#A84D2D",
+   "matiz": 16,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_c_01": {
+   "id": "pessoa_estadio_c_01",
+   "caminho": "assets/multidao/pessoa_estadio_c_01.webp",
+   "largura": 329,
+   "altura": 512,
+   "pe": [
+    152,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#A43A22",
+   "matiz": 11,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_c_02": {
+   "id": "pessoa_estadio_c_02",
+   "caminho": "assets/multidao/pessoa_estadio_c_02.webp",
+   "largura": 328,
+   "altura": 512,
+   "pe": [
+    143,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#CD5919",
+   "matiz": 21,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_c_03": {
+   "id": "pessoa_estadio_c_03",
+   "caminho": "assets/multidao/pessoa_estadio_c_03.webp",
+   "largura": 327,
+   "altura": 512,
+   "pe": [
+    151,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#A55A32",
+   "matiz": 20,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_c_04": {
+   "id": "pessoa_estadio_c_04",
+   "caminho": "assets/multidao/pessoa_estadio_c_04.webp",
+   "largura": 351,
+   "altura": 512,
+   "pe": [
+    154,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#9E4F28",
+   "matiz": 19,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_c_05": {
+   "id": "pessoa_estadio_c_05",
+   "caminho": "assets/multidao/pessoa_estadio_c_05.webp",
+   "largura": 284,
+   "altura": 512,
+   "pe": [
+    138,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#BB5C37",
+   "matiz": 16,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_c_06": {
+   "id": "pessoa_estadio_c_06",
+   "caminho": "assets/multidao/pessoa_estadio_c_06.webp",
+   "largura": 382,
+   "altura": 512,
+   "pe": [
+    195,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#702D5A",
+   "matiz": 320,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_c_07": {
+   "id": "pessoa_estadio_c_07",
+   "caminho": "assets/multidao/pessoa_estadio_c_07.webp",
+   "largura": 280,
+   "altura": 512,
+   "pe": [
+    179,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_c",
+   "metodo": "alfa",
+   "faixa": "crianca",
+   "alturaRel": 0.65,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#B4422C",
+   "matiz": 11,
+   "fracaoAzul": 0.0
+  },
+  "pessoa_estadio_c_08": {
+   "id": "pessoa_estadio_c_08",
+   "caminho": "assets/multidao/pessoa_estadio_c_08.webp",
+   "largura": 277,
+   "altura": 512,
+   "pe": [
+    134,
+    512
+   ],
+   "categoria": "pessoa",
+   "grupo": "pessoa",
+   "tipo": "pessoa",
+   "folha": "pessoas_estadio_c",
+   "metodo": "alfa",
+   "faixa": "adulto",
+   "alturaRel": 1.0,
+   "mapa": "estadio",
+   "tema": "estadio",
+   "corDominante": "#D66D3D",
+   "matiz": 18,
+   "fracaoAzul": 0.0
   },
   "pessoa_praia_a_01": {
    "id": "pessoa_praia_a_01",
@@ -2309,7 +3326,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#CC6A28",
+   "matiz": 24,
+   "fracaoAzul": 0.0
   },
   "pessoa_praia_a_02": {
    "id": "pessoa_praia_a_02",
@@ -2328,7 +3348,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#C66F3A",
+   "matiz": 23,
+   "fracaoAzul": 0.127
   },
   "pessoa_praia_a_03": {
    "id": "pessoa_praia_a_03",
@@ -2347,7 +3370,10 @@
    "faixa": "crianca",
    "alturaRel": 0.65,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#C06732",
+   "matiz": 22,
+   "fracaoAzul": 0.001
   },
   "pessoa_praia_a_04": {
    "id": "pessoa_praia_a_04",
@@ -2366,7 +3392,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#C36B39",
+   "matiz": 22,
+   "fracaoAzul": 0.325
   },
   "pessoa_praia_a_05": {
    "id": "pessoa_praia_a_05",
@@ -2385,7 +3414,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#D0793E",
+   "matiz": 24,
+   "fracaoAzul": 0.321
   },
   "pessoa_praia_a_06": {
    "id": "pessoa_praia_a_06",
@@ -2404,7 +3436,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#D25730",
+   "matiz": 16,
+   "fracaoAzul": 0.0
   },
   "pessoa_praia_a_07": {
    "id": "pessoa_praia_a_07",
@@ -2423,7 +3458,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#C26C31",
+   "matiz": 24,
+   "fracaoAzul": 0.0
   },
   "pessoa_praia_a_08": {
    "id": "pessoa_praia_a_08",
@@ -2442,7 +3480,10 @@
    "faixa": "crianca",
    "alturaRel": 0.65,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#CD6033",
+   "matiz": 18,
+   "fracaoAzul": 0.411
   },
   "pessoa_praia_b_01": {
    "id": "pessoa_praia_b_01",
@@ -2461,7 +3502,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#D3773E",
+   "matiz": 23,
+   "fracaoAzul": 0.33
   },
   "pessoa_praia_b_02": {
    "id": "pessoa_praia_b_02",
@@ -2480,7 +3524,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#BB4F2E",
+   "matiz": 14,
+   "fracaoAzul": 0.054
   },
   "pessoa_praia_b_03": {
    "id": "pessoa_praia_b_03",
@@ -2499,7 +3546,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#C86D35",
+   "matiz": 23,
+   "fracaoAzul": 0.016
   },
   "pessoa_praia_b_04": {
    "id": "pessoa_praia_b_04",
@@ -2518,7 +3568,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#C24B2B",
+   "matiz": 13,
+   "fracaoAzul": 0.006
   },
   "pessoa_praia_b_05": {
    "id": "pessoa_praia_b_05",
@@ -2537,7 +3590,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#BE6D34",
+   "matiz": 24,
+   "fracaoAzul": 0.0
   },
   "pessoa_praia_b_06": {
    "id": "pessoa_praia_b_06",
@@ -2556,7 +3612,10 @@
    "faixa": "crianca",
    "alturaRel": 0.65,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#CE6F3A",
+   "matiz": 21,
+   "fracaoAzul": 0.0
   },
   "pessoa_praia_b_07": {
    "id": "pessoa_praia_b_07",
@@ -2575,7 +3634,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#C36835",
+   "matiz": 21,
+   "fracaoAzul": 0.018
   },
   "pessoa_praia_b_08": {
    "id": "pessoa_praia_b_08",
@@ -2594,7 +3656,10 @@
    "faixa": "adulto",
    "alturaRel": 1.0,
    "mapa": "praia",
-   "tema": "praia"
+   "tema": "praia",
+   "corDominante": "#C26A38",
+   "matiz": 21,
+   "fracaoAzul": 0.18
   },
   "praia_fundo": {
    "id": "praia_fundo",

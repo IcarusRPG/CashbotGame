@@ -40,13 +40,14 @@ export function indexarMapas(json) {
  */
 export function configPartida(idx, mapaId, difId) {
   const mapa = idx.mapa(mapaId);
-  if (!mapa?.jogavel) throw new Error(`mapa não jogável: ${mapaId}`);
+  if (!mapa?.dificuldades) throw new Error(`mapa sem dificuldades: ${mapaId}`);
   const dif = idx.dificuldade(difId) ?? idx.dificuldade(idx.dificuldadePadrao);
   const d = mapa.dificuldades[dif.id];
   return {
     numero: `${mapa.id}-${dif.id}`,     // usado na semente da cena
     mapa: mapa.id,
     nomeMapa: mapa.nome,
+    emMapa: mapa.em ?? `em ${mapa.nome}`,   // "no Estádio", "na Praia"
     dificuldade: dif.id,
     nomeDificuldade: dif.nome,
     cena: mapa.cena,
@@ -60,6 +61,7 @@ export function configPartida(idx, mapaId, difId) {
     dicas: d.dicas,
     tempo: d.tempo,
     iscasPertoDoCashbot: d.impostoresPerto ?? 0,
+    pessoasEscada: d.pessoasEscada ?? 0,
     escalaCashbot: 1,
   };
 }

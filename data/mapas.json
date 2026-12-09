@@ -16,6 +16,7 @@
     {
       "id": "escritorio",
       "nome": "Escritório",
+      "em": "no Escritório",
       "jogavel": true,
       "cena": "escritorio",
       "musica": "musica_escritorio",
@@ -29,6 +30,7 @@
     {
       "id": "cidade",
       "nome": "Cidade",
+      "em": "na Cidade",
       "jogavel": true,
       "cena": "cidade",
       "musica": "musica_cidade_praia",
@@ -42,6 +44,7 @@
     {
       "id": "praia",
       "nome": "Praia",
+      "em": "na Praia",
       "jogavel": true,
       "cena": "praia",
       "musica": "musica_cidade_praia",
@@ -52,7 +55,15 @@
         "dificil": { "pessoas": 60, "impostores": 16, "tipos": ["quase", "colorido", "fantasia"], "visivelMin": 0.55, "dicas": 1, "tempo": 90, "impostoresPerto": 0.5 }
       }
     },
-    { "id": "estadio", "nome": "Estádio", "jogavel": false, "musica": "musica_estadio", "cena": "estadio" },
+    {
+      "id": "estadio", "nome": "Estádio", "em": "no Estádio", "jogavel": true, "musica": "musica_estadio", "cena": "estadio",
+      "poses": ["acenando", "pipoca", "costas_olhando", "placa", "lupa", "coracao", "sentado", "dormindo"],
+      "dificuldades": {
+        "facil":   { "pessoas": 35, "impostores": 5,  "tipos": ["concorrencia", "colorido"], "visivelMin": 1,    "dicas": 3, "tempo": 120, "pessoasEscada": 2 },
+        "normal":  { "pessoas": 55, "impostores": 10, "tipos": ["colorido", "quase"],        "visivelMin": 0.75, "dicas": 2, "tempo": 100, "pessoasEscada": 4 },
+        "dificil": { "pessoas": 80, "impostores": 16, "tipos": ["quase", "colorido", "fantasia"], "visivelMin": 0.55, "dicas": 1, "tempo": 90, "pessoasEscada": 6, "impostoresPerto": 0.5 }
+      }
+    },
     { "id": "junina", "nome": "Festa Junina", "jogavel": false, "musica": "musica_junina", "cena": "junina" },
     { "id": "rodoviaria", "nome": "Rodoviária", "jogavel": false, "musica": "musica_rodoviaria", "cena": "rodoviaria" }
   ]

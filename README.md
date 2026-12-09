@@ -3,8 +3,8 @@
 Jogo web casual da CashCash: ache o Cashbot verdadeiro no meio da multidão e dos robôs parecidos.
 HTML + CSS + JavaScript puro (ES modules), Canvas 2D, sem build. Mobile-first.
 
-**Versão DEMO v2:** 3 mapas jogáveis (Escritório, Cidade, Praia), cada um em Fácil, Normal e
-Difícil (27 estrelas no total). Estádio, Festa Junina e Rodoviária aparecem com cadeado
+**Versão DEMO v2:** 4 mapas jogáveis (Escritório, Cidade, Praia, Estádio), cada um em Fácil, Normal e
+Difícil (36 estrelas no total). Festa Junina e Rodoviária aparecem com cadeado
 ("Liberado na próxima versão"). Só músicas instrumentais.
 
 Publicado em: https://game.icarusrpg.com.br/CashbotGame/ (o GitHub Pages da conta IcarusRPG usa esse domínio próprio; icarusrpg.github.io/CashbotGame redireciona para lá).
@@ -106,6 +106,26 @@ Notas:
 - **Pré-visualizar** monta a cena com a dificuldade escolhida; **Copiar JSON** / **Baixar JSON**
   e substitua `data/cenas/<cena>.json`. O rascunho fica no navegador até **Descartar**.
 
+### Estádio: cena do tipo arquibancada (`?editor=1&cena=estadio`)
+
+Fileiras retas vistas de frente. As pernas de quem está numa fileira somem atrás dos encostos da
+fileira da frente: a faixa de encosto é redesenhada por cima, recortada do próprio fundo.
+O JSON tem `tipo: "arquibancada"`, `fileiras` (encosto, `peY`, `alturaAdulto`, `lugares`),
+`escadas` (topo, base, alturas, `degraus`) e `frente` (objeto + fileira + x).
+
+- **L + 4 cliques:** nova fileira (cantos da faixa de encosto); arraste os vértices.
+- **Linha pontilhada:** arraste para mudar a linha do pé da fileira.
+- **A + roda:** altura do adulto da fileira (o fantasma mostra). "Copiar escala para as próximas"
+  aplica a altura da fileira selecionada às de cima, X% menor a cada uma.
+- **G + arrastar:** trecho de lugares. **E + 2 cliques:** escada. **D + clique:** degrau.
+- **F + clique:** objeto na fileira do clique; roda sobre ele muda a escala.
+
+Regras da montagem (em `js/arquibancada.js`): ninguém de roupa azul (some nas cadeiras); impostor
+azul só no Difícil; o Cashbot não recebe filtro de cor; sentado/dormindo só na escada; o pé de quem
+está na escada fica na borda de um degrau; cópias da mesma pessoa na mesma fileira ficam longe e
+espelhadas. A densidade sobe com a dificuldade (0,34 / 0,24 / 0,18 × altura do adulto entre
+torcedores); se não couber todo mundo sem esconder o Cashbot além do permitido, o console avisa.
+
 ## Assets
 
 As artes e músicas originais ficam fora do projeto, em `../img` e `../music` (só leitura).
@@ -132,11 +152,13 @@ css/estilo.css          visual (Baloo 2, verde e amarelo da marca)
 js/main.js              fluxo das telas, carregamento, compartilhar
 js/camera.js            zoom, arrasto, pinça, inércia
 js/cena.js              monta a cena (multidão, iscas, Cashbot, oclusão)
+js/arquibancada.js      cena do tipo arquibancada (Estádio): fileiras, encostos, escadas
 js/jogo.js              partida: tempo, toques, dicas, estrelas
 js/audio.js             músicas com crossfade, jingles e bipes (Web Audio)
 js/mapas.js             lê data/mapas.json e monta a configuração de cada partida
 js/progresso.js         recordes por mapa/dificuldade e volume no localStorage
 js/editor.js            editor de zonas (?editor=1)
+js/editor_arquibancada.js  ferramentas do editor para arquibancada
 js/rng.js, icones.js    sorteio com semente, ícones SVG
 data/                   mapas.json e cenas/*.json
 assets/                 gerado pelo script

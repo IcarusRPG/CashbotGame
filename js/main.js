@@ -2,7 +2,8 @@
 // Parâmetros de teste: ?mapa=escritorio&dif=facil (vai direto)  ?seed=abc  ?ver=1  ?debug=1  ?editor=1
 //                      ?zerar=1 (apaga o progresso da demo)
 import { Camera } from "./camera.js";
-import { Cena, indexarManifest, assetsDaFase } from "./cena.js";
+import { indexarManifest, assetsDaFase } from "./cena.js";
+import { criarCena } from "./arquibancada.js";
 import { Partida } from "./jogo.js";
 import { novaSemente } from "./rng.js";
 import { aplicarIcone, icones } from "./icones.js";
@@ -259,7 +260,7 @@ async function iniciarPartida(idMapa, idDif, semente = null) {
   const fundoInfo = app.idx.porCaminho.get(dadosCena.fundo);
   app.cam.definirFonte(app.imagens.get(dadosCena.fundo), fundoInfo.largura, fundoInfo.altura);
   const t0 = performance.now();
-  app.cena = new Cena({ fase, cena: dadosCena, idx: app.idx, imagens: app.imagens, semente: app.semente, visaoInicial: app.cam.visivel });
+  app.cena = criarCena({ fase, cena: dadosCena, idx: app.idx, imagens: app.imagens, semente: app.semente, visaoInicial: app.cam.visivel });
   app.cam.definirFonte(app.cena.canvas, app.cena.largura, app.cena.altura);
   console.info(`cena montada em ${Math.round(performance.now() - t0)} ms`, app.cena.resumo());
   app.cena.avisos.forEach((a) => console.warn(a));
@@ -381,7 +382,7 @@ function mostrarResultado(res) {
   const fase = app.fase;
   const ids = app.mapas.jogaveis.map((m) => m.id);
   const reg = progresso.registrarResultado(fase.mapa, fase.dificuldade, res, ids);
-  app.ultimoResultado = { ...res, ...reg, nomeMapa: fase.nomeMapa, nomeDificuldade: fase.nomeDificuldade };
+  app.ultimoResultado = { ...res, ...reg, nomeMapa: fase.nomeMapa, emMapa: fase.emMapa, nomeDificuldade: fase.nomeDificuldade };
   console.info("resultado", app.ultimoResultado);
 
   $("resultado-titulo").textContent = res.acertou ? "Achou o Cashbot!" : "O Cashbot escapou!";
@@ -409,7 +410,7 @@ function mostrarResultado(res) {
   mostrarTela("tela-resultado");
   // cada estrela "pinga" junto com a animação dela (atraso 0,25 + i·0,28 s no CSS)
   for (let i = 0; i < res.estrelas; i++) som.bipe("estrela", 0.35 + i * 0.28);
-  // completou os 3 mapas pela 1ª vez: o botão principal leva à tela final da demo
+  // completou todos os mapas jogáveis pela 1ª vez (quem já tinha os 3 vê de novo ao achar no Estádio): o botão principal leva à tela final da demo
   $("resultado-final").hidden = !reg.completouDemo;
   $("resultado-denovo").classList.toggle("botao--grande", !reg.completouDemo);
   $("resultado-denovo").classList.toggle("botao--claro", reg.completouDemo);
@@ -425,6 +426,9 @@ function subirDificuldade() {
 function mostrarFinal() {
   encerrarPartida();
   $("final-estrelas").textContent = `${progresso.totalEstrelas()}/${totalPossivel()}`;
+  // index.html antigo em cache (logo após publicar) não tem o id: procura pela classe
+  const titulo = $("final-titulo") ?? document.querySelector("#tela-final .cartao__titulo");
+  if (titulo) titulo.textContent = `Você achou o Cashbot nos ${app.mapas.jogaveis.length} mapas!`;
   const cta = app.mapas.cta ?? {};
   $("final-cta-texto").textContent = cta.texto ?? "";
   const link = $("final-cta");
@@ -488,11 +492,11 @@ function compartilharResultado() {
   const r = app.ultimoResultado;
   if (!r) return;
   const estrelas = "★".repeat(r.estrelas) + "☆".repeat(3 - r.estrelas);
-  compartilhar(`Achei o Cashbot em ${Math.round(r.tempoGasto)} s na ${r.nomeMapa} (${r.nomeDificuldade})! ${estrelas} —`);
+  compartilhar(`Achei o Cashbot em ${Math.round(r.tempoGasto)} s ${r.emMapa ?? `em ${r.nomeMapa}`} (${r.nomeDificuldade})! ${estrelas} —`);
 }
 
 function compartilharFinal() {
-  compartilhar(`Achei o Cashbot nos 3 mapas do Cadê o CashBot? e fiz ${progresso.totalEstrelas()} ★! —`);
+  compartilhar(`Achei o Cashbot nos ${app.mapas.jogaveis.length} mapas do Cadê o CashBot? e fiz ${progresso.totalEstrelas()} ★! —`);
 }
 
 // ------------------------------------------------------------------ depuração
@@ -634,7 +638,8 @@ async function iniciar() {
   await carregarImagens(ui, progressoCarregando);
 
   const mapaUrl = app.mapas.mapa(params.get("mapa"));
-  if (mapaUrl?.jogavel) {
+  // ?mapa= também abre um mapa em teste (com dificuldades, mas ainda com cadeado no cartão)
+  if (mapaUrl?.jogavel || mapaUrl?.dificuldades) {
     const dif = app.mapas.dificuldade(params.get("dif"))?.id ?? progresso.ultimaDificuldade(app.mapas.dificuldadePadrao);
     await iniciarPartida(mapaUrl.id, dif, params.get("seed"));
   } else {
